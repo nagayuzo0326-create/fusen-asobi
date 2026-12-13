@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ふうせんあそび">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=12">
 <link rel="icon" type="image/png" href="icon-512.png">
 <title>ふうせんあそび</title>
 <meta name="claude:search" content="A touch game for small children on an iPad with five modes: tap the balloon by colour, number or shape, trace a maze with a finger to bring a rabbit home, and drag shapes into matching holes. Short hiragana sentences and a voice give each instruction, and correct answers pop with confetti. Big shapes on a sky-blue background with rounded Japanese lettering. A toddler educational game, like a learning app with balloon pop, maze and shape sorter.">
@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 
 <style>
 .hero{display:flex;align-items:center;justify-content:center;gap:2vmin;margin-bottom:2vmin}
-.dal{width:clamp(110px,22vmin,200px);height:clamp(110px,22vmin,200px);background:none;padding:0;animation:wag 2.4s ease-in-out infinite;transform-origin:50% 90%}
+.dal{width:clamp(130px,27vmin,240px);height:clamp(130px,27vmin,240px);background:none;padding:0;animation:wag 2.4s ease-in-out infinite;transform-origin:50% 90%}
 .dal svg{width:100%;height:100%;display:block;filter:drop-shadow(0 5px 0 #0002)}
 .dal.jump{animation:jump .6s}
 @keyframes wag{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
@@ -55,20 +55,21 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 </style>
 <section id="home" class="scr on">
   <div class="hero"><button class="dal" id="dal" aria-label="ダルメシアン"><svg viewBox="0 0 200 200">
-<ellipse cx="44" cy="96" rx="22" ry="44" fill="#1d1d1f" transform="rotate(18 44 96)"/>
-<ellipse cx="156" cy="96" rx="22" ry="44" fill="#1d1d1f" transform="rotate(-18 156 96)"/>
-<ellipse cx="100" cy="104" rx="62" ry="60" fill="#fff" stroke="#d9dde3" stroke-width="3"/>
-<path d="M56 150q44 30 88 0l3 12q-47 32-94 0z" fill="#ef476f"/>
-<circle cx="100" cy="178" r="9" fill="#ffd23f" stroke="#e0a800" stroke-width="3"/>
-<g fill="#1d1d1f"><circle cx="70" cy="62" r="8"/><circle cx="86" cy="50" r="4.5"/><circle cx="130" cy="58" r="6"/><circle cx="148" cy="96" r="8"/><circle cx="56" cy="124" r="6.5"/><circle cx="142" cy="132" r="5"/><circle cx="112" cy="46" r="3.5"/><circle cx="50" cy="98" r="3.5"/></g>
-<ellipse cx="124" cy="98" rx="17" ry="15" fill="#1d1d1f"/>
-<circle cx="78" cy="98" r="9" fill="#1d1d1f"/><circle cx="81" cy="94" r="3.2" fill="#fff"/>
-<circle cx="124" cy="98" r="9" fill="#fff"/><circle cx="124" cy="98" r="7" fill="#1d1d1f"/><circle cx="127" cy="94" r="3" fill="#fff"/>
-<ellipse cx="100" cy="132" rx="28" ry="20" fill="#f6f7f9"/>
-<circle cx="70" cy="122" r="7" fill="#ffc2d1"/><circle cx="130" cy="122" r="7" fill="#ffc2d1"/>
-<path d="M100 140q6 18 14 4z" fill="#ff7096"/>
-<path d="M100 127v9M86 136q14 10 28 0" stroke="#1d1d1f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-<ellipse cx="100" cy="122" rx="12" ry="8.5" fill="#1d1d1f"/><ellipse cx="96" cy="119" rx="4" ry="2.4" fill="#fff" opacity=".6"/>
+<path d="M58 62C26 62 12 122 34 140C52 154 66 118 72 86Z" fill="#26262b"/>
+<path d="M142 62C174 62 188 122 166 140C148 154 134 118 128 86Z" fill="#26262b"/>
+<ellipse cx="100" cy="104" rx="64" ry="58" fill="#fff" stroke="#e3e6ea" stroke-width="3"/>
+<path d="M100 64c-3-8-14-7-14 1c0 6 8 10 14 15c6-5 14-9 14-15c0-8-11-9-14-1z" fill="#26262b"/>
+<g fill="#26262b"><circle cx="58" cy="94" r="5.5"/><circle cx="148" cy="88" r="4.5"/><circle cx="140" cy="140" r="4"/><circle cx="64" cy="142" r="3.5"/><circle cx="130" cy="60" r="3.5"/></g>
+<ellipse cx="74" cy="106" rx="13" ry="15" fill="#1d1d1f"/><ellipse cx="126" cy="106" rx="13" ry="15" fill="#1d1d1f"/>
+<circle cx="78" cy="100" r="5.5" fill="#fff"/><circle cx="130" cy="100" r="5.5" fill="#fff"/>
+<circle cx="70" cy="112" r="2.4" fill="#fff"/><circle cx="122" cy="112" r="2.4" fill="#fff"/>
+<ellipse cx="56" cy="128" rx="10" ry="6.5" fill="#ffb3c6" opacity=".85"/><ellipse cx="144" cy="128" rx="10" ry="6.5" fill="#ffb3c6" opacity=".85"/>
+<ellipse cx="100" cy="136" rx="24" ry="16" fill="#f4f5f7"/>
+<path d="M95 144q5 14 10 0z" fill="#ff7096"/>
+<path d="M100 133v6M89 139q11 10 22 0" stroke="#1d1d1f" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<path d="M89 125q11-7 22 0q-2 9-11 11q-9-2-11-11z" fill="#1d1d1f"/><ellipse cx="96" cy="125" rx="3.5" ry="2" fill="#fff" opacity=".6"/>
+<path d="M60 152q40 24 80 0l-40 38z" fill="#4cc9f0"/>
+<g fill="#fff" opacity=".85"><circle cx="80" cy="164" r="3"/><circle cx="100" cy="172" r="3"/><circle cx="120" cy="164" r="3"/><circle cx="100" cy="182" r="2.5"/></g>
 </svg></button><h1>ふうせんあそび</h1></div>
   <div class="modes">
     <button class="mode easy" data-m="color"><svg viewBox="0 0 100 70"><circle cx="25" cy="35" r="18" fill="#ef476f"/><circle cx="52" cy="35" r="18" fill="#ffd23f"/><circle cx="78" cy="35" r="18" fill="#118ab2"/></svg>いろ</button>
@@ -83,7 +84,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="kata"><svg viewBox="0 0 100 70"><rect x="6" y="12" width="36" height="42" rx="8" fill="#fff" stroke="#1d355733" stroke-width="3"/><text x="24" y="44" font-size="28" text-anchor="middle" fill="#1d3557" font-weight="900">あ</text><path d="M46 33h10l-4-4M56 33l-4 4" stroke="#1d3557" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="60" y="12" width="36" height="42" rx="8" fill="#ff8fc7"/><text x="78" y="44" font-size="28" text-anchor="middle" fill="#1d3557" font-weight="900">ア</text></svg>かたかな</button>
   </div>
   <button class="easybtn" id="easybtn">かんたん モード</button>
-  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v11</small></p>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v12</small></p>
 </section>
 
 <style>
