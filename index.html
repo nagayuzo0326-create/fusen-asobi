@@ -123,7 +123,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 window.onerror=function(m){var n=document.querySelector(".note");if(n)n.textContent="エラー: "+m;};
 </script>
 <script>
-{
+(function(){
 const HASP="PointerEvent" in window;
 const pt=e=>{const t=e.changedTouches&&e.changedTouches[0];return t?{clientX:t.clientX,clientY:t.clientY,target:e.target,pointerId:null}:e};
 function onP(el,kind,f){
@@ -157,8 +157,8 @@ const pick=(arr,n)=>shuffle(arr.slice()).slice(0,n);
 /* ---- sound ---- */
 let ac;
 function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}}
-function tone(f,t0,d,type="sine",v=.25){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t0+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t0);o.stop(ac.currentTime+t0+d)}
-function popSnd(){if(!ac)return;const n=ac.sampleRate*.12,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.6;s.buffer=b;s.connect(g).connect(ac.destination);s.start();chime()}
+function tone(f,t0,d,type="sine",v=.25){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t0+d);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+t0);o.stop(ac.currentTime+t0+d)}
+function popSnd(){if(!ac)return;const n=ac.sampleRate*.12,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.6;s.buffer=b;s.connect(g);g.connect(ac.destination);s.start();chime()}
 function chime(){[784,988,1319].forEach((f,i)=>tone(f,.08+i*.09,.25,"triangle",.18))}
 function boop(){tone(220,0,.18,"sine",.2);tone(180,.15,.22,"sine",.2)}
 function tick(i){tone(520+(i%8)*40,0,.06,"sine",.08)}
@@ -354,7 +354,7 @@ tap($("#more"),()=>start(mode));
 tap($("#home2"),()=>show("home"));
 document.addEventListener("gesturestart",e=>e.preventDefault());
 document.addEventListener("dblclick",e=>e.preventDefault());
-}
+})();
 </script>
 </body>
 </html>
