@@ -52,7 +52,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="maze2"><svg viewBox="0 0 100 70"><rect x="8" y="6" width="84" height="58" rx="6" fill="#e9f5db"/><path d="M8 20h30M50 6v28M22 34h40M74 20v30M8 48h30M50 48v16M62 34h18" stroke="#2d6a4f" stroke-width="4" stroke-linecap="round"/><g transform="translate(80 44) scale(.4)"><path d="M-13 -16 L13 -16 L3 34 Q0 39 -3 34 Z" fill="#f78c1f" transform="rotate(-20)"/><path d="M-6 -16 L-14 -38 M0 -18 L0 -42 M4 -17 L14 -36" stroke="#2b9348" stroke-width="7" stroke-linecap="round" transform="rotate(-20)"/></g></svg><span class="two"><small>むずかしい</small>めいろ</span></button>
     <button class="mode" data-m="puzzle"><svg viewBox="0 0 100 70"><circle cx="30" cy="22" r="13" fill="#1d355733"/><rect x="56" y="10" width="26" height="26" rx="3" fill="#1d355733"/><circle cx="34" cy="50" r="13" fill="#ef476f"/><path d="M48 52l12-8" stroke="#1d3557" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 4"/><rect x="58" y="22" width="26" height="26" rx="3" fill="#118ab2"/></svg>ぱずる</button>
   </div>
-  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v5</small></p>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v6</small></p>
 </section>
 
 <style>
@@ -251,21 +251,40 @@ function open(a,b){const w=mz.w;
 const ctr=p=>[geo.ox+(p.c+.5)*geo.cs,geo.oy+(p.r+.5)*geo.cs];
 function mazeRound(){
  const B=$("#board"),land=B.clientWidth>=B.clientHeight,hard=mode==="maze2";
- const lv=(hard?[[8,6],[10,7],[12,8]]:[[4,3],[5,4],[6,4]])[Math.min(score,2)];
+ const lv=(hard?[[7,5],[9,6],[11,7]]:[[4,3],[5,4],[6,4]])[Math.min(score,2)];
  mz=makeMaze(land?lv[0]:lv[1],land?lv[1]:lv[0]);
- mz.carrots=hard?placeCarrots(score===0?2:3):[];
- path=[{c:0,r:0}];
- drawMaze();
- setAsk(hard?"にんじんを ぜんぶ あつめて おうちに かえろう":"うさぎを おうちまで ゆびで つれていってね");
-}
-function placeCarrots(k){
- const {C,R,w}=mz,ends=[],rest=[];
- for(let r=0;r<R;r++)for(let c=0;c<C;c++){
-  if((c===0&&r===0)||(c===C-1&&r===R-1))continue;
-  const n=(c===C-1||w[r][c].r)+(c===0||w[r][c-1].r)+(r===R-1||w[r][c].b)+(r===0||w[r-1][c].b);
-  (n===3?ends:rest).push({c,r,got:false});
+ mz.carrots=[];
+ if(hard){
+  const sol=solvePath(),k=score===0?2:3;
+  for(let i=1;i<=k;i++){const j=Math.round(sol.length*i/(k+1)+(rnd(5)-2));mz.carrots.push(sol[Math.max(1,Math.min(sol.length-2,j))])}
+  mz.carrots=mz.carrots.filter((x,i,a)=>a.indexOf(x)===i);
+  addLoops(.14);
  }
- return shuffle(ends).concat(shuffle(rest)).slice(0,k);
+ path=[{c:0,r:0}];stuckSaid=false;
+ drawMaze();
+ setAsk(hard?"おなじ みちは とおれないよ。にんじんを あつめよう":"うさぎを おうちまで ゆびで つれていってね");
+}
+/* the unique route of the tree maze: carrots go on it, so a no-repeat route always exists */
+function solvePath(){
+ const {C,R}=mz,prev={},q=[{c:0,r:0}],key=p=>p.c+","+p.r;prev["0,0"]=null;
+ while(q.length){const p=q.shift();if(p.c===C-1&&p.r===R-1)break;
+  [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dc,dr])=>{const n={c:p.c+dc,r:p.r+dr};
+   if(n.c<0||n.r<0||n.c>=C||n.r>=R||key(n) in prev||!open(p,n))return;prev[key(n)]=p;q.push(n)})}
+ const out=[];let p={c:C-1,r:R-1};while(p){out.unshift(p);p=prev[key(p)]}return out;
+}
+/* knock out a few extra walls so there are side routes that skip carrots */
+function addLoops(f){const {C,R,w}=mz;
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+  if(c<C-1&&w[r][c].r&&Math.random()<f)w[r][c].r=0;
+  if(r<R-1&&w[r][c].b&&Math.random()<f)w[r][c].b=0}}
+let stuckSaid=false,lastBlock=0;
+const same=(a,b)=>a.c===b.c&&a.r===b.r;
+const onPath=n=>path.some(p=>same(p,n));
+function canStep(p,t){
+ if(!open(p,t))return false;
+ if(mode!=="maze2")return true;
+ if(path.length>1&&same(t,path[path.length-2]))return true;
+ return !onPath(t);
 }
 function drawMaze(){
  const B=$("#board"),W=B.clientWidth,H=B.clientHeight,{C,R,w}=mz;
@@ -274,28 +293,34 @@ function drawMaze(){
  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const x=ox+c*cs,y=oy+r*cs;
   if(w[r][c].r&&c<C-1)lines+=`M${x+cs} ${y}v${cs}`;if(w[r][c].b&&r<R-1)lines+=`M${x} ${y+cs}h${cs}`}
  const [gx,gy]=ctr({c:C-1,r:R-1});
- B.innerHTML=`<svg class="mz" width="${W}" height="${H}"><rect x="${ox}" y="${oy}" width="${cs*C}" height="${cs*R}" rx="${cs*.15}" fill="#e9f5db" stroke="#2d6a4f" stroke-width="${lw}"/><path d="${lines}" stroke="#2d6a4f" stroke-width="${lw}" stroke-linecap="round"/><polyline id="trail" fill="none" stroke="#ffd23f" stroke-width="${cs*.22}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><g transform="translate(${gx} ${gy}) scale(${cs/100})">${HOUSE}</g>${mz.carrots.map((k,i)=>{const [x,y]=ctr(k);return k.got?"":`<g id="cr${i}" transform="translate(${x} ${y}) scale(${cs/100})">${CARROT}</g>`}).join("")}<g id="hero"><g transform="scale(${cs/90})">${RABBIT}</g></g></svg>`;
+ B.innerHTML=`<svg class="mz" width="${W}" height="${H}"><rect x="${ox}" y="${oy}" width="${cs*C}" height="${cs*R}" rx="${cs*.15}" fill="#e9f5db" stroke="#2d6a4f" stroke-width="${lw}"/><path d="${lines}" stroke="#2d6a4f" stroke-width="${lw}" stroke-linecap="round"/><polyline id="trail" fill="none" stroke="#ffd23f" stroke-width="${cs*.22}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><g transform="translate(${gx} ${gy}) scale(${cs/100})">${HOUSE}</g>${mz.carrots.map((k,i)=>{const [x,y]=ctr(k);return `<g id="cr${i}" style="transition:opacity .25s" transform="translate(${x} ${y}) scale(${cs/100})">${CARROT}</g>`}).join("")}<g id="hero"><g transform="scale(${cs/90})">${RABBIT}</g></g></svg>`;
  paint();
 }
 function paint(){
  $("#trail").setAttribute("points",path.map(p=>ctr(p).join(",")).join(" "));
  const [x,y]=ctr(path[path.length-1]);$("#hero").style.transform=`translate(${x}px,${y}px)`;
+ mz.carrots.forEach((k,i)=>{const el=$("#cr"+i);if(el)el.style.opacity=onPath(k)?0:1});
 }
 function stepTo(n){
- const i=path.findIndex(p=>p.c===n.c&&p.r===n.r);
+ const before=mz.carrots.filter(onPath).length;
+ const i=path.findIndex(p=>same(p,n));
  if(i>=0)path.length=i+1;else path.push(n);
  tick(path.length);paint();
- const k=mz.carrots.find(k=>!k.got&&k.c===n.c&&k.r===n.r);
- if(k){k.got=true;const el=$("#cr"+mz.carrots.indexOf(k));if(el)el.remove();chime();
+ const got=mz.carrots.filter(onPath).length,left=mz.carrots.length-got;
+ if(got>before){chime();
   const rc=$("#board").getBoundingClientRect(),[x,y]=ctr(n);burstAt(rc.left+x,rc.top+y,"#f78c1f");
-  const left=mz.carrots.filter(k=>!k.got).length;
   say(left?`にんじん げっと！ あと ${left}こ`:"ぜんぶ あつめたね！ おうちに かえろう");}
- if(n.c===mz.C-1&&n.r===mz.R-1){
-  const left=mz.carrots.filter(k=>!k.got).length;
-  if(left){boop();say(`にんじんが あと ${left}こ あるよ`);return}
+ if(same(n,{c:mz.C-1,r:mz.R-1})){
+  if(left){boop();say(`にんじんが あと ${left}こ あるよ。もどって みよう`);return}
   drag=false;chime();fanfare();
   const rc=$("#board").getBoundingClientRect(),[x,y]=ctr(n);burstAt(rc.left+x,rc.top+y);
-  say(`おうちに ついたね！ ${PRAISE[rnd(5)]}`);win(round);
+  say(`おうちに ついたね！ ${PRAISE[rnd(5)]}`);win(round);return;
+ }
+ if(mode==="maze2"){
+  const free=[[1,0],[-1,0],[0,1],[0,-1]].some(([dc,dr])=>{const t={c:n.c+dc,r:n.r+dr};
+   return t.c>=0&&t.r>=0&&t.c<mz.C&&t.r<mz.R&&open(n,t)&&!onPath(t)});
+  if(!free&&!stuckSaid){stuckSaid=true;boop();say("とおれなく なっちゃった。きいろい みちを もどって みよう")}
+  if(free)stuckSaid=false;
  }
 }
 function mazeMove(e){
@@ -305,7 +330,9 @@ function mazeMove(e){
  for(let g=0;g<12&&drag;g++){const p=path[path.length-1];if(p.c===c&&p.r===r)break;
   const dc=Math.sign(c-p.c),dr=Math.sign(r-p.r),h={c:p.c+dc,r:p.r},v={c:p.c,r:p.r+dr};
   const tries=Math.abs(c-p.c)>=Math.abs(r-p.r)?[h,v]:[v,h];
-  const n=tries.find(t=>(t.c!==p.c||t.r!==p.r)&&open(p,t));if(!n)break;stepTo(n)}
+  const n=tries.find(t=>(t.c!==p.c||t.r!==p.r)&&canStep(p,t));
+  if(!n){if(mode==="maze2"&&tries.some(t=>(t.c!==p.c||t.r!==p.r)&&open(p,t)&&onPath(t))&&Date.now()-lastBlock>1200){lastBlock=Date.now();boop()}break}
+  stepTo(n)}
 }
 
 /* ---- puzzle ---- */
