@@ -14,7 +14,7 @@
 html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;overscroll-behavior:none}
 body{background:linear-gradient(var(--sky),var(--sky2) 75%,var(--grass) 75%);color:var(--ink);font:700 18px/1.4 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
-.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
+.scr{position:fixed;top:0;right:0;bottom:0;left:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
 .scr.on{display:flex}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 <style>
 #home h1{font-size:clamp(44px,9vmin,84px);font-weight:900;margin:0 0 4vmin;color:#fff;text-shadow:0 4px 0 var(--ink);letter-spacing:.04em}
 .modes{display:flex;flex-wrap:wrap;gap:3vmin;justify-content:center;max-width:900px}
-.mode{width:clamp(130px,22vmin,200px);aspect-ratio:1;border-radius:32px;background:#fff;box-shadow:0 8px 0 #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:clamp(22px,4vmin,34px);transition:transform .12s}
+.mode{width:clamp(130px,22vmin,200px);height:clamp(130px,22vmin,200px);border-radius:32px;background:#fff;box-shadow:0 8px 0 #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:clamp(22px,4vmin,34px);transition:transform .12s}
 .mode:active{transform:translateY(6px);box-shadow:0 2px 0 #0002}
 .mode svg{width:62%;height:auto}
 .note{margin-top:4vmin;font-size:15px;color:#fff;text-align:center}
@@ -79,7 +79,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .bit{position:fixed;width:14px;height:14px;border-radius:3px;pointer-events:none;z-index:50;animation:fly .9s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
 #board{flex:1;width:100%;position:relative;touch-action:none;margin-top:8px}
-#board svg.mz{position:absolute;inset:0}
+#board svg.mz{position:absolute;top:0;left:0}
 #hero{transition:transform .12s ease-out}
 .hole,.pc{position:absolute;display:block}
 .hole svg,.pc svg{width:100%;height:100%;display:block}
@@ -120,7 +120,19 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 </section>
 
 <script>
+window.onerror=function(m){var n=document.querySelector(".note");if(n)n.textContent="エラー: "+m;};
+</script>
+<script>
 {
+const HASP="PointerEvent" in window;
+const pt=e=>{const t=e.changedTouches&&e.changedTouches[0];return t?{clientX:t.clientX,clientY:t.clientY,target:e.target,pointerId:null}:e};
+function onP(el,kind,f){
+ if(HASP){({down:["pointerdown"],move:["pointermove"],up:["pointerup","pointercancel"]})[kind].forEach(t=>el.addEventListener(t,f));return}
+ const tt={down:["touchstart"],move:["touchmove"],up:["touchend","touchcancel"]}[kind],mm={down:"mousedown",move:"mousemove",up:"mouseup"}[kind];
+ tt.forEach(t=>el.addEventListener(t,e=>{if(e.cancelable)e.preventDefault();f(pt(e))},{passive:false}));
+ el.addEventListener(mm,f);
+}
+function tap(el,f){if(HASP){el.addEventListener("click",f);return}let tm=0;el.addEventListener("touchend",e=>{if(e.cancelable)e.preventDefault();tm=Date.now();f(e)},{passive:false});el.addEventListener("click",e=>{if(Date.now()-tm>600)f(e)})}
 const $=s=>document.querySelector(s);
 const GOALS={color:5,count:5,shape:5,maze:3,puzzle:3};
 const COLORS=[["あか","#ef476f"],["あお","#118ab2"],["きいろ","#ffd23f"],["みどり","#06a77d"],["ぴんく","#ff8fc7"],["むらさき","#8e5bd6"],["おれんじ","#f78c1f"]];
@@ -206,7 +218,7 @@ function balloonRound(){
   setAsk(`${f[0]}は いくつ あるかな？`);
  }
 }
-$("#field").addEventListener("pointerdown",e=>{
+onP($("#field"),"down",e=>{
  const b=e.target.closest(".bal");if(!b||busy)return;
  audio();
  if(b.dataset.k===cur){
@@ -223,7 +235,7 @@ $("#field").addEventListener("pointerdown",e=>{
 let mz,geo,path,drag=false;
 function makeMaze(C,R){
  const w=Array.from({length:R},()=>Array.from({length:C},()=>({r:1,b:1}))),seen=w.map(r=>r.map(()=>0)),st=[[0,0]];seen[0][0]=1;
- while(st.length){const [c,r]=st.at(-1);const nb=shuffle([[1,0],[-1,0],[0,1],[0,-1]]).map(([dc,dr])=>[c+dc,r+dr]).filter(([x,y])=>x>=0&&y>=0&&x<C&&y<R&&!seen[y][x]);
+ while(st.length){const [c,r]=st[st.length-1];const nb=shuffle([[1,0],[-1,0],[0,1],[0,-1]]).map(([dc,dr])=>[c+dc,r+dr]).filter(([x,y])=>x>=0&&y>=0&&x<C&&y<R&&!seen[y][x]);
   if(!nb.length){st.pop();continue}
   const [x,y]=nb[0];seen[y][x]=1;
   if(x>c)w[r][c].r=0;else if(x<c)w[y][x].r=0;else if(y>r)w[r][c].b=0;else w[y][x].b=0;
@@ -253,7 +265,7 @@ function drawMaze(){
 }
 function paint(){
  $("#trail").setAttribute("points",path.map(p=>ctr(p).join(",")).join(" "));
- const [x,y]=ctr(path.at(-1));$("#hero").style.transform=`translate(${x}px,${y}px)`;
+ const [x,y]=ctr(path[path.length-1]);$("#hero").style.transform=`translate(${x}px,${y}px)`;
 }
 function stepTo(n){
  const i=path.findIndex(p=>p.c===n.c&&p.r===n.r);
@@ -269,7 +281,7 @@ function mazeMove(e){
  const rc=$("#board").getBoundingClientRect();
  const c=Math.floor((e.clientX-rc.left-geo.ox)/geo.cs),r=Math.floor((e.clientY-rc.top-geo.oy)/geo.cs);
  if(c<0||r<0||c>=mz.C||r>=mz.R)return;
- for(let g=0;g<12&&drag;g++){const p=path.at(-1);if(p.c===c&&p.r===r)break;
+ for(let g=0;g<12&&drag;g++){const p=path[path.length-1];if(p.c===c&&p.r===r)break;
   const dc=Math.sign(c-p.c),dr=Math.sign(r-p.r),h={c:p.c+dc,r:p.r},v={c:p.c,r:p.r+dr};
   const tries=Math.abs(c-p.c)>=Math.abs(r-p.r)?[h,v]:[v,h];
   const n=tries.find(t=>(t.c!==p.c||t.r!==p.r)&&open(p,t));if(!n)break;stepTo(n)}
@@ -318,12 +330,13 @@ function pzUp(){
 
 /* ---- board events ---- */
 const B=$("#board");
-B.addEventListener("pointerdown",e=>{if(busy)return;audio();B.setPointerCapture(e.pointerId);
+onP(B,"down",e=>{if(busy)return;audio();try{if(e.pointerId!=null&&B.setPointerCapture)B.setPointerCapture(e.pointerId)}catch(x){}
  if(mode==="maze"){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e)});
-B.addEventListener("pointermove",e=>{if(mode==="maze"&&drag)mazeMove(e);else if(mode==="puzzle")pzMove(e)});
+onP(B,"move",e=>{if(mode==="maze"&&drag)mazeMove(e);else if(mode==="puzzle")pzMove(e)});
 const up=()=>{drag=false;if(mode==="puzzle")pzUp()};
-B.addEventListener("pointerup",up);B.addEventListener("pointercancel",up);
-new ResizeObserver(()=>{if(!$("#play").classList.contains("on"))return;if(mode==="maze"&&mz)drawMaze();else if(mode==="puzzle"&&pz)drawPuzzle()}).observe(B);
+onP(B,"up",up);
+const redraw=()=>{if(!$("#play").classList.contains("on"))return;if(mode==="maze"&&mz)drawMaze();else if(mode==="puzzle"&&pz)drawPuzzle()};
+if("ResizeObserver" in window){const ro=new ResizeObserver(redraw);ro.observe(B)}else window.addEventListener("resize",()=>setTimeout(redraw,300));
 
 /* ---- flow ---- */
 function round(){
@@ -334,11 +347,11 @@ function round(){
  if(mode==="maze")mazeRound();else if(mode==="puzzle")puzzleRound();else balloonRound();
 }
 function start(m){audio();mode=m;goal=GOALS[m];score=0;lastKey=null;mz=pz=null;show("play");stars();requestAnimationFrame(round)}
-document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>start(b.dataset.m)));
-$("#again").addEventListener("click",()=>{audio();say($("#ask").dataset.q)});
-$("#back").addEventListener("click",()=>{try{speechSynthesis.cancel()}catch(e){}busy=true;show("home")});
-$("#more").addEventListener("click",()=>start(mode));
-$("#home2").addEventListener("click",()=>show("home"));
+document.querySelectorAll(".mode").forEach(b=>tap(b,()=>start(b.dataset.m)));
+tap($("#again"),()=>{audio();say($("#ask").dataset.q)});
+tap($("#back"),()=>{try{speechSynthesis.cancel()}catch(e){}busy=true;show("home")});
+tap($("#more"),()=>start(mode));
+tap($("#home2"),()=>show("home"));
 document.addEventListener("gesturestart",e=>e.preventDefault());
 document.addEventListener("dblclick",e=>e.preventDefault());
 }
