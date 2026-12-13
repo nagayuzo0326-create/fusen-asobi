@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ふうせんあそび</title>
+<meta name="claude:search" content="A touch game for small children on an iPad with five modes: tap the balloon by colour, number or shape, trace a maze with a finger to bring a rabbit home, and drag shapes into matching holes. Short hiragana sentences and a voice give each instruction, and correct answers pop with confetti. Big shapes on a sky-blue background with rounded Japanese lettering. A toddler educational game, like a learning app with balloon pop, maze and shape sorter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#4fb8f0;--sky2:#9be0ff;--ink:#1d3557;--sun:#ffd23f;--grass:#5cc46b}
+*{box-sizing:border-box;min-width:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;overscroll-behavior:none}
+body{background:linear-gradient(var(--sky),var(--sky2) 75%,var(--grass) 75%);color:var(--ink);font:700 18px/1.4 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
+.scr.on{display:flex}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cloud{position:fixed;background:#fff;border-radius:999px;opacity:.85;animation:drift 40s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:55%;height:160%;left:15%;top:-70%}.cloud::after{width:40%;height:130%;left:50%;top:-45%}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.sunb{position:fixed;right:5vw;top:6vh;width:14vmin;height:14vmin;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2vmin #ffe27a88}
+</style>
+<div class="sunb"></div>
+<div class="cloud" style="width:22vmin;height:7vmin;top:14vh;animation-delay:-8s"></div>
+<div class="cloud" style="width:30vmin;height:9vmin;top:30vh;animation-duration:55s;animation-delay:-30s"></div>
+
+<style>
+#home h1{font-size:clamp(44px,9vmin,84px);font-weight:900;margin:0 0 4vmin;color:#fff;text-shadow:0 4px 0 var(--ink);letter-spacing:.04em}
+.modes{display:flex;flex-wrap:wrap;gap:3vmin;justify-content:center;max-width:900px}
+.mode{width:clamp(130px,22vmin,200px);aspect-ratio:1;border-radius:32px;background:#fff;box-shadow:0 8px 0 #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:clamp(22px,4vmin,34px);transition:transform .12s}
+.mode:active{transform:translateY(6px);box-shadow:0 2px 0 #0002}
+.mode svg{width:62%;height:auto}
+.note{margin-top:4vmin;font-size:15px;color:#fff;text-align:center}
+</style>
+<section id="home" class="scr on">
+  <h1>ふうせんあそび</h1>
+  <div class="modes">
+    <button class="mode" data-m="color"><svg viewBox="0 0 100 70"><circle cx="25" cy="35" r="18" fill="#ef476f"/><circle cx="52" cy="35" r="18" fill="#ffd23f"/><circle cx="78" cy="35" r="18" fill="#118ab2"/></svg>いろ</button>
+    <button class="mode" data-m="count"><svg viewBox="0 0 100 70"><text x="50" y="55" font-size="56" text-anchor="middle" fill="#06a77d" font-weight="900">123</text></svg>かず</button>
+    <button class="mode" data-m="shape"><svg viewBox="0 0 100 70"><polygon points="20,55 35,20 50,55" fill="#f78c1f"/><rect x="56" y="24" width="30" height="30" rx="3" fill="#8e5bd6"/></svg>かたち</button>
+    <button class="mode" data-m="maze"><svg viewBox="0 0 100 70"><rect x="8" y="6" width="84" height="58" rx="6" fill="#e9f5db"/><path d="M8 25h50M42 45h50M30 25v20M70 6v20" stroke="#2d6a4f" stroke-width="6" stroke-linecap="round"/><path d="M18 15h36v20h30v20" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>めいろ</button>
+    <button class="mode" data-m="puzzle"><svg viewBox="0 0 100 70"><circle cx="30" cy="22" r="13" fill="#1d355733"/><rect x="56" y="10" width="26" height="26" rx="3" fill="#1d355733"/><circle cx="34" cy="50" r="13" fill="#ef476f"/><path d="M48 52l12-8" stroke="#1d3557" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 4"/><rect x="58" y="22" width="26" height="26" rx="3" fill="#118ab2"/></svg>ぱずる</button>
+  </div>
+  <p class="note">おとが でます。ipadの おとを オンにしてね</p>
+</section>
+
+<style>
+#play{justify-content:flex-start}
+.top{width:100%;display:flex;align-items:center;gap:12px}
+.ib{width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 5px 0 #0002;display:grid;place-items:center;flex:none}
+.ib:active{transform:translateY(4px);box-shadow:0 1px 0 #0002}
+.ib svg{width:34px;height:34px}
+.ask{flex:1;text-align:center;font-size:clamp(22px,4.6vmin,42px);line-height:1.3;color:var(--ink);background:#fff;border-radius:24px;padding:10px 16px;box-shadow:0 5px 0 #0002;letter-spacing:.06em}
+.stars{display:flex;gap:4px;justify-content:center;margin-top:10px;height:40px}
+.stars span{font-size:34px;line-height:1;color:#ffffff88;transition:color .3s,transform .3s}
+.stars span.got{color:var(--sun);transform:scale(1.25);text-shadow:0 2px 0 #c98f00}
+.fruit{display:flex;flex-wrap:wrap;justify-content:center;gap:2vmin;margin-top:1vmin;background:#fff;border-radius:28px;padding:2vmin 4vmin;box-shadow:0 6px 0 #0002;min-height:12vmin}
+.fruit svg{width:11vmin;max-width:90px;height:auto;animation:popin .4s backwards}
+@keyframes popin{from{transform:scale(0)}}
+.field{flex:1;width:100%;display:flex;align-items:center;justify-content:space-evenly;padding-bottom:6vh}
+.bal{width:clamp(110px,22vmin,200px);background:none;padding:0;position:relative;animation:bob 2.6s ease-in-out infinite,rise .6s backwards;touch-action:none}
+.bal:nth-child(2){animation-delay:-.9s,.08s}.bal:nth-child(3){animation-delay:-1.7s,.16s}.bal:nth-child(4){animation-delay:-.4s,.24s}
+.bal svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 0 #0002)}
+@keyframes bob{50%{transform:translateY(-14px) rotate(2deg)}}
+@keyframes rise{from{transform:translateY(60vh)}}
+.no{animation:shake .45s!important}
+@keyframes shake{20%,60%{transform:translateX(-14px) rotate(-6deg)}40%,80%{transform:translateX(14px) rotate(6deg)}}
+.bal.pop{animation:pop .3s forwards}
+@keyframes pop{50%{transform:scale(1.35)}to{transform:scale(1.6);opacity:0}}
+.bit{position:fixed;width:14px;height:14px;border-radius:3px;pointer-events:none;z-index:50;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+#board{flex:1;width:100%;position:relative;touch-action:none;margin-top:8px}
+#board svg.mz{position:absolute;inset:0}
+#hero{transition:transform .12s ease-out}
+.hole,.pc{position:absolute;display:block}
+.hole svg,.pc svg{width:100%;height:100%;display:block}
+.pc{cursor:grab;filter:drop-shadow(0 6px 0 #0003);transition:left .35s,top .35s,transform .2s;z-index:2}
+.pc.drag{transition:none;transform:scale(1.12);z-index:9;filter:drop-shadow(0 12px 4px #0003)}
+.pc.placed{filter:none;pointer-events:none;animation:snap .35s}
+@keyframes snap{50%{transform:scale(1.15)}}
+.tray{position:absolute;left:0;right:0;bottom:0;border-radius:28px;background:#ffffff66}
+.shelf{position:absolute;left:0;right:0;top:0;border-radius:28px;background:#fff}
+</style>
+<section id="play" class="scr">
+  <div class="top">
+    <button class="ib" id="back" aria-label="もどる"><svg viewBox="0 0 24 24" fill="none" stroke="#1d3557" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="ask" id="ask"></div>
+    <button class="ib" id="again" aria-label="もういちど きく"><svg viewBox="0 0 24 24" fill="#1d3557"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8a5 5 0 010 8M18.5 5.5a8.5 8.5 0 010 13" stroke="#1d3557" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="stars" id="stars"></div>
+  <div class="fruit" id="fruit" hidden></div>
+  <div class="field" id="field"></div>
+  <div id="board" hidden></div>
+</section>
+
+<style>
+#done h2{font-size:clamp(48px,10vmin,96px);margin:0;color:#fff;text-shadow:0 5px 0 var(--ink);animation:popin .6s}
+.big{font-size:clamp(60px,13vmin,120px);color:var(--sun);text-shadow:0 5px 0 #c98f00;letter-spacing:.1em;animation:popin .6s .2s backwards}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:3vmin;margin-top:4vmin}
+.pill{padding:18px 34px;border-radius:999px;background:#fff;font-size:clamp(22px,4vmin,32px);box-shadow:0 6px 0 #0002}
+.pill.go{background:var(--sun)}
+.pill:active{transform:translateY(5px);box-shadow:0 1px 0 #0002}
+</style>
+<section id="done" class="scr">
+  <h2>すごーい！</h2>
+  <div class="big" id="bigstars"></div>
+  <div class="row">
+    <button class="pill go" id="more">もういっかい</button>
+    <button class="pill" id="home2">ほかの あそび</button>
+  </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const GOALS={color:5,count:5,shape:5,maze:3,puzzle:3};
+const COLORS=[["あか","#ef476f"],["あお","#118ab2"],["きいろ","#ffd23f"],["みどり","#06a77d"],["ぴんく","#ff8fc7"],["むらさき","#8e5bd6"],["おれんじ","#f78c1f"]];
+const SHAPES={
+ "まる":'<circle cx="50" cy="50" r="22" fill="#fff"/>',
+ "さんかく":'<polygon points="50,25 76,70 24,70" fill="#fff"/>',
+ "しかく":'<rect x="28" y="29" width="44" height="42" rx="4" fill="#fff"/>',
+ "ほし":'<polygon points="50,22 57,42 78,42 61,55 67,76 50,63 33,76 39,55 22,42 43,42" fill="#fff"/>',
+ "はーと":'<path d="M50 74C30 60 22 50 22 40a13 13 0 0128-4 13 13 0 0128 4c0 10-8 20-28 34z" fill="#fff"/>'
+};
+const FRUITS=[["りんご",'<circle cx="50" cy="56" r="32" fill="#e63946"/><path d="M50 26q2-14 12-16" stroke="#6b3e1e" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="66" cy="20" rx="12" ry="6" fill="#5cc46b" transform="rotate(-25 66 20)"/>'],
+ ["みかん",'<circle cx="50" cy="56" r="32" fill="#f78c1f"/><circle cx="50" cy="26" r="5" fill="#3a7d44"/>'],
+ ["いちご",'<path d="M20 38q30-12 60 0Q72 86 50 92 28 86 20 38z" fill="#ef233c"/><path d="M30 34l10-12 10 10 10-10 10 12z" fill="#2b9348"/><g fill="#ffe8a3"><circle cx="38" cy="52" r="2.5"/><circle cx="56" cy="50" r="2.5"/><circle cx="47" cy="66" r="2.5"/><circle cx="62" cy="68" r="2.5"/><circle cx="40" cy="76" r="2.5"/></g>']];
+const NUM=["","いち","に","さん","よん","ご"];
+const PRAISE=["やったね！","せいかい！","すごいね！","ぴんぽーん！","じょうず！"];
+
+let mode,score,cur,opts,busy,lastKey,goal;
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(arr,n)=>shuffle(arr.slice()).slice(0,n);
+
+/* ---- sound ---- */
+let ac;
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}}
+function tone(f,t0,d,type="sine",v=.25){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t0+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t0);o.stop(ac.currentTime+t0+d)}
+function popSnd(){if(!ac)return;const n=ac.sampleRate*.12,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.6;s.buffer=b;s.connect(g).connect(ac.destination);s.start();chime()}
+function chime(){[784,988,1319].forEach((f,i)=>tone(f,.08+i*.09,.25,"triangle",.18))}
+function boop(){tone(220,0,.18,"sine",.2);tone(180,.15,.22,"sine",.2)}
+function tick(i){tone(520+(i%8)*40,0,.06,"sine",.08)}
+function fanfare(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.13,.3,"triangle",.2))}
+
+/* ---- voice ---- */
+let voice;
+function pickVoice(){try{const v=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.startsWith("ja"));voice=v.find(v=>/Kyoko|O-ren|Hattori/.test(v.name))||v[0]}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.9;u.pitch=1.25;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---- drawing ---- */
+function balloon(fill,inner){
+ return `<svg viewBox="0 0 100 150"><path d="M50 108q-6 14 4 24t-2 18" stroke="#ffffffcc" stroke-width="2" fill="none"/><ellipse cx="50" cy="52" rx="44" ry="50" fill="${fill}"/><path d="M44 101l6 8 6-8z" fill="${fill}"/><ellipse cx="32" cy="30" rx="9" ry="14" fill="#fff" opacity=".45" transform="rotate(25 32 30)"/>${inner||""}</svg>`}
+const numInner=n=>`<text x="50" y="72" font-size="56" text-anchor="middle" fill="#fff" font-weight="900" font-family="Zen Maru Gothic,sans-serif" stroke="#0003" stroke-width="2" paint-order="stroke">${n}</text>`;
+const RABBIT='<ellipse cx="-12" cy="-30" rx="8" ry="20" fill="#fff" stroke="#c9c9c9" stroke-width="2"/><ellipse cx="12" cy="-30" rx="8" ry="20" fill="#fff" stroke="#c9c9c9" stroke-width="2"/><ellipse cx="-12" cy="-30" rx="3.5" ry="13" fill="#ffb3c6"/><ellipse cx="12" cy="-30" rx="3.5" ry="13" fill="#ffb3c6"/><circle r="25" fill="#fff" stroke="#c9c9c9" stroke-width="2"/><circle cx="-9" cy="-3" r="3.5" fill="#1d3557"/><circle cx="9" cy="-3" r="3.5" fill="#1d3557"/><ellipse cx="0" cy="6" rx="4" ry="3" fill="#ff7096"/><circle cx="-15" cy="8" r="5" fill="#ffc2d1"/><circle cx="15" cy="8" r="5" fill="#ffc2d1"/>';
+const HOUSE='<polygon points="-36,-4 0,-36 36,-4" fill="#ef476f"/><rect x="-27" y="-6" width="54" height="38" rx="3" fill="#ffd23f"/><rect x="-8" y="10" width="16" height="22" rx="7" fill="#9c6644"/><rect x="-22" y="2" width="11" height="10" fill="#9be0ff"/>';
+
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id))}
+function stars(){$("#stars").innerHTML=Array.from({length:goal},(_,i)=>`<span class="${i<score?"got":""}">★</span>`).join("")}
+function setAsk(q){$("#ask").textContent=q;$("#ask").dataset.q=q;setTimeout(()=>say(q),350)}
+
+function burstAt(cx,cy,color){
+ const cs=["#ef476f","#ffd23f","#06a77d","#118ab2","#ff8fc7","#fff",color||"#ffd23f"];
+ for(let i=0;i<26;i++){const b=document.createElement("div");b.className="bit";const a=Math.random()*Math.PI*2,d=80+Math.random()*160;
+  b.style.cssText=`left:${cx}px;top:${cy}px;background:${cs[i%cs.length]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+60}px;${i%3?"border-radius:50%":""}`;
+  document.body.appendChild(b);setTimeout(()=>b.remove(),950)}
+}
+function burst(el,color){const r=el.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/3,color)}
+
+function win(next){
+ busy=true;score++;stars();
+ setTimeout(()=>{if(score>=goal){show("done");$("#bigstars").textContent="★".repeat(goal);fanfare();say("すごーい！ ぜんぶ できたね！")}else next()},1600);
+}
+
+/* ---- balloon games ---- */
+function balloonRound(){
+ const field=$("#field"),fruit=$("#fruit");
+ fruit.hidden=mode!=="count";
+ if(mode==="color"){
+  do{opts=pick(COLORS,score<2?3:4)}while(opts[0][0]===lastKey);
+  cur=opts[rnd(opts.length)][0];lastKey=cur;
+  field.innerHTML=opts.map(o=>`<button class="bal" data-k="${o[0]}">${balloon(o[1])}</button>`).join("");
+  setAsk(`${cur}の ふうせんを さわってね`);
+ }else if(mode==="shape"){
+  do{opts=pick(Object.keys(SHAPES),3)}while(opts[0]===lastKey);
+  cur=opts[rnd(3)];lastKey=cur;
+  const cols=pick(COLORS,3);
+  field.innerHTML=opts.map((o,i)=>`<button class="bal" data-k="${o}">${balloon(cols[i][1],SHAPES[o])}</button>`).join("");
+  setAsk(`${cur}の ふうせんを さわってね`);
+ }else{
+  let n;do{n=1+rnd(5)}while(n===lastKey);lastKey=n;cur=String(n);
+  const f=FRUITS[rnd(FRUITS.length)],cols=pick(COLORS,3);
+  opts=shuffle([n,...shuffle([1,2,3,4,5].filter(x=>x!==n)).slice(0,2)]);
+  fruit.innerHTML=Array.from({length:n},(_,i)=>`<svg viewBox="0 0 100 100" style="animation-delay:${i*.12}s">${f[1]}</svg>`).join("");
+  field.innerHTML=opts.map((o,i)=>`<button class="bal" data-k="${o}">${balloon(cols[i][1],numInner(o))}</button>`).join("");
+  setAsk(`${f[0]}は いくつ あるかな？`);
+ }
+}
+$("#field").addEventListener("pointerdown",e=>{
+ const b=e.target.closest(".bal");if(!b||busy)return;
+ audio();
+ if(b.dataset.k===cur){
+  b.classList.add("pop");popSnd();burst(b,b.querySelector("ellipse").getAttribute("fill"));
+  say(mode==="count"?`${NUM[cur]}！ ${PRAISE[rnd(5)]}`:PRAISE[rnd(5)]);
+  win(round);
+ }else{
+  b.classList.remove("no");void b.offsetWidth;b.classList.add("no");boop();
+  say(mode==="count"?"ちがうよ。いっしょに かぞえてみよう":`ちがうよ。${cur}は どれかな？`);
+ }
+});
+
+/* ---- maze ---- */
+let mz,geo,path,drag=false;
+function makeMaze(C,R){
+ const w=Array.from({length:R},()=>Array.from({length:C},()=>({r:1,b:1}))),seen=w.map(r=>r.map(()=>0)),st=[[0,0]];seen[0][0]=1;
+ while(st.length){const [c,r]=st.at(-1);const nb=shuffle([[1,0],[-1,0],[0,1],[0,-1]]).map(([dc,dr])=>[c+dc,r+dr]).filter(([x,y])=>x>=0&&y>=0&&x<C&&y<R&&!seen[y][x]);
+  if(!nb.length){st.pop();continue}
+  const [x,y]=nb[0];seen[y][x]=1;
+  if(x>c)w[r][c].r=0;else if(x<c)w[y][x].r=0;else if(y>r)w[r][c].b=0;else w[y][x].b=0;
+  st.push([x,y])}
+ return {C,R,w};
+}
+function open(a,b){const w=mz.w;
+ if(b.r===a.r&&b.c===a.c+1)return!w[a.r][a.c].r;if(b.r===a.r&&b.c===a.c-1)return!w[b.r][b.c].r;
+ if(b.c===a.c&&b.r===a.r+1)return!w[a.r][a.c].b;if(b.c===a.c&&b.r===a.r-1)return!w[b.r][b.c].b;return false}
+const ctr=p=>[geo.ox+(p.c+.5)*geo.cs,geo.oy+(p.r+.5)*geo.cs];
+function mazeRound(){
+ const B=$("#board"),land=B.clientWidth>=B.clientHeight,lv=[[4,3],[5,4],[6,4]][Math.min(score,2)];
+ mz=makeMaze(land?lv[0]:lv[1],land?lv[1]:lv[0]);
+ path=[{c:0,r:0}];
+ drawMaze();
+ setAsk("うさぎを おうちまで ゆびで つれていってね");
+}
+function drawMaze(){
+ const B=$("#board"),W=B.clientWidth,H=B.clientHeight,{C,R,w}=mz;
+ const cs=Math.floor(Math.min(W/C,H/R)*.97),ox=(W-cs*C)/2,oy=(H-cs*R)/2;geo={cs,ox,oy};
+ const lw=Math.max(8,cs*.13);let lines="";
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const x=ox+c*cs,y=oy+r*cs;
+  if(w[r][c].r&&c<C-1)lines+=`M${x+cs} ${y}v${cs}`;if(w[r][c].b&&r<R-1)lines+=`M${x} ${y+cs}h${cs}`}
+ const [gx,gy]=ctr({c:C-1,r:R-1});
+ B.innerHTML=`<svg class="mz" width="${W}" height="${H}"><rect x="${ox}" y="${oy}" width="${cs*C}" height="${cs*R}" rx="${cs*.15}" fill="#e9f5db" stroke="#2d6a4f" stroke-width="${lw}"/><path d="${lines}" stroke="#2d6a4f" stroke-width="${lw}" stroke-linecap="round"/><polyline id="trail" fill="none" stroke="#ffd23f" stroke-width="${cs*.22}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><g transform="translate(${gx} ${gy}) scale(${cs/100})">${HOUSE}</g><g id="hero"><g transform="scale(${cs/90})">${RABBIT}</g></g></svg>`;
+ paint();
+}
+function paint(){
+ $("#trail").setAttribute("points",path.map(p=>ctr(p).join(",")).join(" "));
+ const [x,y]=ctr(path.at(-1));$("#hero").style.transform=`translate(${x}px,${y}px)`;
+}
+function stepTo(n){
+ const i=path.findIndex(p=>p.c===n.c&&p.r===n.r);
+ if(i>=0)path.length=i+1;else path.push(n);
+ tick(path.length);paint();
+ if(n.c===mz.C-1&&n.r===mz.R-1){
+  drag=false;chime();fanfare();
+  const rc=$("#board").getBoundingClientRect(),[x,y]=ctr(n);burstAt(rc.left+x,rc.top+y);
+  say(`おうちに ついたね！ ${PRAISE[rnd(5)]}`);win(round);
+ }
+}
+function mazeMove(e){
+ const rc=$("#board").getBoundingClientRect();
+ const c=Math.floor((e.clientX-rc.left-geo.ox)/geo.cs),r=Math.floor((e.clientY-rc.top-geo.oy)/geo.cs);
+ if(c<0||r<0||c>=mz.C||r>=mz.R)return;
+ for(let g=0;g<12&&drag;g++){const p=path.at(-1);if(p.c===c&&p.r===r)break;
+  const dc=Math.sign(c-p.c),dr=Math.sign(r-p.r),h={c:p.c+dc,r:p.r},v={c:p.c,r:p.r+dr};
+  const tries=Math.abs(c-p.c)>=Math.abs(r-p.r)?[h,v]:[v,h];
+  const n=tries.find(t=>(t.c!==p.c||t.r!==p.r)&&open(p,t));if(!n)break;stepTo(n)}
+}
+
+/* ---- puzzle ---- */
+let pz;
+function puzzleRound(){
+ const ks=pick(Object.keys(SHAPES),score===0?3:4),cols=pick(COLORS,ks.length);
+ pz={items:ks.map((k,i)=>({k,col:cols[i][1],done:false})),order:(()=>{let o;do{o=shuffle(ks.map((_,i)=>i))}while(o.some((v,i)=>v===i));return o})()};
+ drawPuzzle();
+ setAsk("おなじ かたちの ところに いれてね");
+}
+function shapeSvg(k,fill){return `<svg viewBox="18 18 64 64">${SHAPES[k].replace('#fff',fill)}</svg>`}
+function drawPuzzle(){
+ const B=$("#board"),W=B.clientWidth,H=B.clientHeight,n=pz.items.length;
+ const S=Math.min(W/(n+.8),H/2.6,220);pz.S=S;
+ const hy=(H/2-S)/2,py=H/2+(H/2-S)/2;
+ const hx=i=>W*(i+1)/(n+1)-S/2;
+ pz.items.forEach((it,i)=>{it.hx=hx(i);it.hy=hy;it.px=hx(pz.order[i]);it.py=py});
+ B.innerHTML=`<div class="shelf" style="height:${H/2-6}px"></div><div class="tray" style="height:${H/2-6}px"></div>`+
+  pz.items.map((it,i)=>`<div class="hole" style="left:${it.hx}px;top:${it.hy}px;width:${S}px;height:${S}px">${shapeSvg(it.k,"#1d355730")}</div>`).join("")+
+  pz.items.map((it,i)=>`<div class="pc${it.done?" placed":""}" data-i="${i}" style="left:${it.done?it.hx:it.px}px;top:${it.done?it.hy:it.py}px;width:${S}px;height:${S}px">${shapeSvg(it.k,it.col)}</div>`).join("");
+}
+let dp=null;
+function pzDown(e){
+ const el=e.target.closest(".pc");if(!el||el.classList.contains("placed"))return;
+ const rc=$("#board").getBoundingClientRect();
+ dp={el,it:pz.items[el.dataset.i],dx:e.clientX-rc.left-parseFloat(el.style.left),dy:e.clientY-rc.top-parseFloat(el.style.top)};
+ el.classList.add("drag");tick(3);
+}
+function pzMove(e){if(!dp)return;const rc=$("#board").getBoundingClientRect();
+ dp.el.style.left=(e.clientX-rc.left-dp.dx)+"px";dp.el.style.top=(e.clientY-rc.top-dp.dy)+"px"}
+function pzUp(){
+ if(!dp)return;const {el,it}=dp;dp=null;el.classList.remove("drag");
+ const x=parseFloat(el.style.left),y=parseFloat(el.style.top),S=pz.S,near=h=>Math.hypot(x-h.hx,y-h.hy)<S*.55;
+ if(near(it)){
+  it.done=true;el.style.left=it.hx+"px";el.style.top=it.hy+"px";el.classList.add("placed");chime();say(`${it.k}！`);
+  if(pz.items.every(t=>t.done)){setTimeout(()=>{fanfare();burst($("#board"));say(`ぜんぶ はいったね！ ${PRAISE[rnd(5)]}`)},400);win(round)}
+ }else{
+  if(pz.items.some(h=>h!==it&&!h.done&&near(h))){boop();say(`そこじゃないよ。${it.k}の ところは どこかな？`)}
+  el.style.left=it.px+"px";el.style.top=it.py+"px";
+  if(pz.items.some(h=>h!==it&&near(h))){el.classList.remove("no");void el.offsetWidth;el.classList.add("no")}
+ }
+}
+
+/* ---- board events ---- */
+const B=$("#board");
+B.addEventListener("pointerdown",e=>{if(busy)return;audio();B.setPointerCapture(e.pointerId);
+ if(mode==="maze"){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e)});
+B.addEventListener("pointermove",e=>{if(mode==="maze"&&drag)mazeMove(e);else if(mode==="puzzle")pzMove(e)});
+const up=()=>{drag=false;if(mode==="puzzle")pzUp()};
+B.addEventListener("pointerup",up);B.addEventListener("pointercancel",up);
+new ResizeObserver(()=>{if(!$("#play").classList.contains("on"))return;if(mode==="maze"&&mz)drawMaze();else if(mode==="puzzle"&&pz)drawPuzzle()}).observe(B);
+
+/* ---- flow ---- */
+function round(){
+ busy=false;
+ const isB=mode==="maze"||mode==="puzzle";
+ $("#field").hidden=isB;$("#board").hidden=!isB;$("#fruit").hidden=true;
+ $("#field").style.display=isB?"none":"";
+ if(mode==="maze")mazeRound();else if(mode==="puzzle")puzzleRound();else balloonRound();
+}
+function start(m){audio();mode=m;goal=GOALS[m];score=0;lastKey=null;mz=pz=null;show("play");stars();requestAnimationFrame(round)}
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>start(b.dataset.m)));
+$("#again").addEventListener("click",()=>{audio();say($("#ask").dataset.q)});
+$("#back").addEventListener("click",()=>{try{speechSynthesis.cancel()}catch(e){}busy=true;show("home")});
+$("#more").addEventListener("click",()=>start(mode));
+$("#home2").addEventListener("click",()=>show("home"));
+document.addEventListener("gesturestart",e=>e.preventDefault());
+document.addEventListener("dblclick",e=>e.preventDefault());
+}
+</script>
+</body>
+</html>
