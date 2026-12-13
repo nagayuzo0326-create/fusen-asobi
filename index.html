@@ -34,9 +34,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 <div class="cloud" style="width:30vmin;height:9vmin;top:30vh;animation-duration:55s;animation-delay:-30s"></div>
 
 <style>
-#home h1{font-size:clamp(44px,9vmin,84px);font-weight:900;margin:0 0 4vmin;color:#fff;text-shadow:0 4px 0 var(--ink);letter-spacing:.04em}
-.modes{display:flex;flex-wrap:wrap;gap:3vmin;justify-content:center;max-width:900px}
-.mode{width:clamp(130px,22vmin,200px);height:clamp(130px,22vmin,200px);border-radius:32px;background:#fff;box-shadow:0 8px 0 #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:clamp(22px,4vmin,34px);transition:transform .12s}
+#home h1{font-size:clamp(40px,8vmin,76px);font-weight:900;margin:0 0 3vmin;color:#fff;text-shadow:0 4px 0 var(--ink);letter-spacing:.04em}
+.modes{display:flex;flex-wrap:wrap;gap:2.4vmin;justify-content:center;max-width:1040px}
+.mode{width:clamp(110px,18vmin,180px);height:clamp(110px,18vmin,180px);border-radius:32px;background:#fff;box-shadow:0 8px 0 #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:clamp(22px,4vmin,34px);transition:transform .12s}
 .mode:active{transform:translateY(6px);box-shadow:0 2px 0 #0002}
 .mode svg{width:62%;height:auto}
 .two{display:flex;flex-direction:column;align-items:center;line-height:1.05}.two small{font-size:.55em}
@@ -47,6 +47,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
   <div class="modes">
     <button class="mode" data-m="color"><svg viewBox="0 0 100 70"><circle cx="25" cy="35" r="18" fill="#ef476f"/><circle cx="52" cy="35" r="18" fill="#ffd23f"/><circle cx="78" cy="35" r="18" fill="#118ab2"/></svg>いろ</button>
     <button class="mode" data-m="count"><svg viewBox="0 0 100 70"><text x="50" y="55" font-size="56" text-anchor="middle" fill="#06a77d" font-weight="900">123</text></svg>かず</button>
+    <button class="mode" data-m="count2"><svg viewBox="0 0 100 70"><text x="50" y="55" font-size="50" text-anchor="middle" fill="#118ab2" font-weight="900">6-10</text></svg><span class="two"><small>おおきい</small>かず</span></button>
     <button class="mode" data-m="shape"><svg viewBox="0 0 100 70"><polygon points="20,55 35,20 50,55" fill="#f78c1f"/><rect x="56" y="24" width="30" height="30" rx="3" fill="#8e5bd6"/></svg>かたち</button>
     <button class="mode" data-m="maze"><svg viewBox="0 0 100 70"><rect x="8" y="6" width="84" height="58" rx="6" fill="#e9f5db"/><path d="M8 25h50M42 45h50M30 25v20M70 6v20" stroke="#2d6a4f" stroke-width="6" stroke-linecap="round"/><path d="M18 15h36v20h30v20" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>めいろ</button>
     <button class="mode" data-m="maze2"><svg viewBox="0 0 100 70"><rect x="8" y="6" width="84" height="58" rx="6" fill="#e9f5db"/><path d="M8 20h30M50 6v28M22 34h40M74 20v30M8 48h30M50 48v16M62 34h18" stroke="#2d6a4f" stroke-width="4" stroke-linecap="round"/><g transform="translate(80 44) scale(.4)"><path d="M-13 -16 L13 -16 L3 34 Q0 39 -3 34 Z" fill="#f78c1f" transform="rotate(-20)"/><path d="M-6 -16 L-14 -38 M0 -18 L0 -42 M4 -17 L14 -36" stroke="#2b9348" stroke-width="7" stroke-linecap="round" transform="rotate(-20)"/></g></svg><span class="two"><small>むずかしい</small>めいろ</span></button>
@@ -54,7 +55,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="word"><svg viewBox="0 0 100 70"><rect x="6" y="14" width="26" height="30" rx="6" fill="#ffd23f"/><rect x="37" y="14" width="26" height="30" rx="6" fill="#ff8fc7"/><rect x="68" y="14" width="26" height="30" rx="6" fill="#9be0ff"/><text x="19" y="37" font-size="20" text-anchor="middle" fill="#1d3557" font-weight="900">い</text><text x="50" y="37" font-size="20" text-anchor="middle" fill="#1d3557" font-weight="900">ぬ</text><text x="81" y="37" font-size="20" text-anchor="middle" fill="#1d3557" font-weight="900">ね</text><path d="M14 56h72" stroke="#1d355733" stroke-width="5" stroke-linecap="round"/></svg>ことば</button>
     <button class="mode" data-m="qty"><svg viewBox="0 0 100 70"><rect x="14" y="40" width="14" height="24" rx="3" fill="#ef476f"/><rect x="34" y="22" width="14" height="42" rx="3" fill="#ffd23f"/><rect x="54" y="8" width="14" height="56" rx="3" fill="#06a77d"/><circle cx="84" cy="54" r="10" fill="#118ab2"/></svg>くらべる</button>
   </div>
-  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v8</small></p>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v9</small></p>
 </section>
 
 <style>
@@ -70,6 +71,13 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .fruit{display:flex;flex-wrap:wrap;justify-content:center;gap:2vmin;margin-top:1vmin;background:#fff;border-radius:28px;padding:2vmin 4vmin;box-shadow:0 6px 0 #0002;min-height:12vmin}
 .fruit svg{width:11vmin;max-width:90px;height:auto;animation:popin .4s backwards}
 @keyframes popin{from{transform:scale(0)}}
+.fruit.big{flex-direction:column;align-items:center}
+.r5{display:flex;justify-content:flex-start;width:calc(5 * 9vmin + 4 * 1.5vmin);max-width:530px}
+.r5 svg{width:9vmin;max-width:90px;margin-right:1.5vmin}.r5 svg:last-child{margin-right:0}
+.r5+.r5{margin-top:1vmin}
+.scat{width:min(60vw,40vh);height:min(60vw,40vh)}
+.fruit .scat svg{width:100%;height:100%;max-width:none;animation:none}
+.fr{cursor:pointer;transition:opacity .2s}.fr.cnt{opacity:.3}
 .field{flex:1;width:100%;display:flex;align-items:center;justify-content:space-evenly;padding-bottom:6vh}
 .bal{width:clamp(110px,22vmin,200px);background:none;padding:0;position:relative;animation:bob 2.6s ease-in-out infinite,rise .6s backwards;touch-action:none}
 .bal:nth-child(2){animation-delay:-.9s,.08s}.bal:nth-child(3){animation-delay:-1.7s,.16s}.bal:nth-child(4){animation-delay:-.4s,.24s}
@@ -158,7 +166,7 @@ function onP(el,kind,f){
 }
 function tap(el,f){if(window.PointerEvent){el.addEventListener("click",f);return}let tm=0;el.addEventListener("touchend",e=>{if(e.cancelable)e.preventDefault();tm=Date.now();f(e)},{passive:false});el.addEventListener("click",e=>{if(Date.now()-tm>600)f(e)})}
 const $=s=>document.querySelector(s);
-const GOALS={color:5,count:5,shape:5,maze:3,maze2:3,puzzle:3,word:5,qty:6};
+const GOALS={color:5,count:5,count2:5,shape:5,maze:3,maze2:3,puzzle:3,word:5,qty:6};
 const isMaze=()=>mode==="maze"||mode==="maze2";
 const COLORS=[["あか","#ef476f"],["あお","#118ab2"],["きいろ","#ffd23f"],["みどり","#06a77d"],["ぴんく","#ff8fc7"],["むらさき","#8e5bd6"],["おれんじ","#f78c1f"]];
 const SHAPES={
@@ -171,7 +179,9 @@ const SHAPES={
 const FRUITS=[["りんご",'<circle cx="50" cy="56" r="32" fill="#e63946"/><path d="M50 26q2-14 12-16" stroke="#6b3e1e" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="66" cy="20" rx="12" ry="6" fill="#5cc46b" transform="rotate(-25 66 20)"/>'],
  ["みかん",'<circle cx="50" cy="56" r="32" fill="#f78c1f"/><circle cx="50" cy="26" r="5" fill="#3a7d44"/>'],
  ["いちご",'<path d="M20 38q30-12 60 0Q72 86 50 92 28 86 20 38z" fill="#ef233c"/><path d="M30 34l10-12 10 10 10-10 10 12z" fill="#2b9348"/><g fill="#ffe8a3"><circle cx="38" cy="52" r="2.5"/><circle cx="56" cy="50" r="2.5"/><circle cx="47" cy="66" r="2.5"/><circle cx="62" cy="68" r="2.5"/><circle cx="40" cy="76" r="2.5"/></g>']];
-const NUM=["","いち","に","さん","よん","ご"];
+const NUM=["","いち","に","さん","よん","ご","ろく","なな","はち","きゅう","じゅう"];
+const isCount=()=>mode==="count"||mode==="count2";
+let tapped=0;
 const PRAISE=["やったね！","せいかい！","すごいね！","ぴんぽーん！","じょうず！"];
 
 let mode,score,cur,opts,busy,lastKey,goal;
@@ -223,7 +233,7 @@ function win(next){
 /* ---- balloon games ---- */
 function balloonRound(){
  const field=$("#field"),fruit=$("#fruit");
- fruit.hidden=mode!=="count";
+ fruit.hidden=!isCount();tapped=0;
  if(mode==="color"){
   do{opts=pick(COLORS,score<2?3:4)}while(opts[0][0]===lastKey);
   cur=opts[rnd(opts.length)][0];lastKey=cur;
@@ -236,24 +246,35 @@ function balloonRound(){
   field.innerHTML=opts.map((o,i)=>`<button class="bal" data-k="${o}">${balloon(cols[i][1],SHAPES[o])}</button>`).join("");
   setAsk(`${cur}の ふうせんを さわってね`);
  }else{
-  let n;do{n=1+rnd(5)}while(n===lastKey);lastKey=n;cur=String(n);
+  const big=mode==="count2",lo=big?6:1,hi=big?10:5;
+  let n;do{n=lo+rnd(hi-lo+1)}while(n===lastKey);lastKey=n;cur=String(n);
   const f=FRUITS[rnd(FRUITS.length)],cols=pick(COLORS,3);
-  opts=shuffle([n,...shuffle([1,2,3,4,5].filter(x=>x!==n)).slice(0,2)]);
-  fruit.innerHTML=Array.from({length:n},(_,i)=>`<svg viewBox="0 0 100 100" style="animation-delay:${i*.12}s">${f[1]}</svg>`).join("");
+  const near=[];for(let x=Math.max(1,n-2);x<=n+2;x++)if(x!==n&&(!big||(x>=5&&x<=10)))near.push(x);
+  opts=shuffle([n,...shuffle(big?near:[1,2,3,4,5].filter(x=>x!==n)).slice(0,2)]);
+  const one=i=>`<svg class="fr" viewBox="0 0 100 100" style="animation-delay:${i*.08}s">${f[1]}</svg>`;
+  const all=Array.from({length:n},(_,i)=>i);
+  fruit.className="fruit"+(big?" big":"");
+  if(!big)fruit.innerHTML=all.map(one).join("");
+  else if(score<3)fruit.innerHTML=`<div class="r5">${all.slice(0,5).map(one).join("")}</div><div class="r5">${all.slice(5).map(one).join("")}</div>`;
+  else fruit.innerHTML=`<div class="scat">${groupSvg(n,21,f[1]).replace(/<g transform/g,'<g class="fr" transform')}</div>`;
   field.innerHTML=opts.map((o,i)=>`<button class="bal" data-k="${o}">${balloon(cols[i][1],numInner(o))}</button>`).join("");
   setAsk(`${f[0]}は いくつ あるかな？`);
  }
 }
+onP($("#fruit"),"down",e=>{
+ const t=e.target.closest&&e.target.closest(".fr");if(!t||busy||t.classList.contains("cnt"))return;
+ audio();t.classList.add("cnt");tapped++;tick(tapped);say(NUM[tapped]||String(tapped));
+});
 onP($("#field"),"down",e=>{
  const b=e.target.closest(".bal");if(!b||busy)return;
  audio();
  if(b.dataset.k===cur){
   b.classList.add("pop");popSnd();burst(b,b.querySelector("ellipse").getAttribute("fill"));
-  say(mode==="count"?`${NUM[cur]}！ ${PRAISE[rnd(5)]}`:PRAISE[rnd(5)]);
+  say(isCount()?`${NUM[cur]}！ ${PRAISE[rnd(5)]}`:PRAISE[rnd(5)]);
   win(round);
  }else{
   b.classList.remove("no");void b.offsetWidth;b.classList.add("no");boop();
-  say(mode==="count"?"ちがうよ。いっしょに かぞえてみよう":`ちがうよ。${cur}は どれかな？`);
+  say(isCount()?(mode==="count2"&&score<3?"ちがうよ。ごの まとまりを よく みてね。さわって かぞえても いいよ":"ちがうよ。えを さわって いっしょに かぞえよう"):`ちがうよ。${cur}は どれかな？`);
  }
 });
 
