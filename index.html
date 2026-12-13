@@ -39,6 +39,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .mode{width:clamp(130px,22vmin,200px);height:clamp(130px,22vmin,200px);border-radius:32px;background:#fff;box-shadow:0 8px 0 #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:clamp(22px,4vmin,34px);transition:transform .12s}
 .mode:active{transform:translateY(6px);box-shadow:0 2px 0 #0002}
 .mode svg{width:62%;height:auto}
+.two{display:flex;flex-direction:column;align-items:center;line-height:1.05}.two small{font-size:.55em}
 .note{margin-top:4vmin;font-size:15px;color:#fff;text-align:center}
 </style>
 <section id="home" class="scr on">
@@ -48,9 +49,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="count"><svg viewBox="0 0 100 70"><text x="50" y="55" font-size="56" text-anchor="middle" fill="#06a77d" font-weight="900">123</text></svg>かず</button>
     <button class="mode" data-m="shape"><svg viewBox="0 0 100 70"><polygon points="20,55 35,20 50,55" fill="#f78c1f"/><rect x="56" y="24" width="30" height="30" rx="3" fill="#8e5bd6"/></svg>かたち</button>
     <button class="mode" data-m="maze"><svg viewBox="0 0 100 70"><rect x="8" y="6" width="84" height="58" rx="6" fill="#e9f5db"/><path d="M8 25h50M42 45h50M30 25v20M70 6v20" stroke="#2d6a4f" stroke-width="6" stroke-linecap="round"/><path d="M18 15h36v20h30v20" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>めいろ</button>
+    <button class="mode" data-m="maze2"><svg viewBox="0 0 100 70"><rect x="8" y="6" width="84" height="58" rx="6" fill="#e9f5db"/><path d="M8 20h30M50 6v28M22 34h40M74 20v30M8 48h30M50 48v16M62 34h18" stroke="#2d6a4f" stroke-width="4" stroke-linecap="round"/><g transform="translate(80 44) scale(.4)"><path d="M-13 -16 L13 -16 L3 34 Q0 39 -3 34 Z" fill="#f78c1f" transform="rotate(-20)"/><path d="M-6 -16 L-14 -38 M0 -18 L0 -42 M4 -17 L14 -36" stroke="#2b9348" stroke-width="7" stroke-linecap="round" transform="rotate(-20)"/></g></svg><span class="two"><small>むずかしい</small>めいろ</span></button>
     <button class="mode" data-m="puzzle"><svg viewBox="0 0 100 70"><circle cx="30" cy="22" r="13" fill="#1d355733"/><rect x="56" y="10" width="26" height="26" rx="3" fill="#1d355733"/><circle cx="34" cy="50" r="13" fill="#ef476f"/><path d="M48 52l12-8" stroke="#1d3557" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 4"/><rect x="58" y="22" width="26" height="26" rx="3" fill="#118ab2"/></svg>ぱずる</button>
   </div>
-  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v4</small></p>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v5</small></p>
 </section>
 
 <style>
@@ -133,7 +135,8 @@ function onP(el,kind,f){
 }
 function tap(el,f){if(window.PointerEvent){el.addEventListener("click",f);return}let tm=0;el.addEventListener("touchend",e=>{if(e.cancelable)e.preventDefault();tm=Date.now();f(e)},{passive:false});el.addEventListener("click",e=>{if(Date.now()-tm>600)f(e)})}
 const $=s=>document.querySelector(s);
-const GOALS={color:5,count:5,shape:5,maze:3,puzzle:3};
+const GOALS={color:5,count:5,shape:5,maze:3,maze2:3,puzzle:3};
+const isMaze=()=>mode==="maze"||mode==="maze2";
 const COLORS=[["あか","#ef476f"],["あお","#118ab2"],["きいろ","#ffd23f"],["みどり","#06a77d"],["ぴんく","#ff8fc7"],["むらさき","#8e5bd6"],["おれんじ","#f78c1f"]];
 const SHAPES={
  "まる":'<circle cx="50" cy="50" r="22" fill="#fff"/>',
@@ -174,6 +177,7 @@ function balloon(fill,inner){
  return `<svg viewBox="0 0 100 150"><path d="M50 108q-6 14 4 24t-2 18" stroke="#ffffffcc" stroke-width="2" fill="none"/><ellipse cx="50" cy="52" rx="44" ry="50" fill="${fill}"/><path d="M44 101l6 8 6-8z" fill="${fill}"/><ellipse cx="32" cy="30" rx="9" ry="14" fill="#fff" opacity=".45" transform="rotate(25 32 30)"/>${inner||""}</svg>`}
 const numInner=n=>`<text x="50" y="72" font-size="56" text-anchor="middle" fill="#fff" font-weight="900" font-family="Zen Maru Gothic,sans-serif" stroke="#0003" stroke-width="2" paint-order="stroke">${n}</text>`;
 const RABBIT='<ellipse cx="-12" cy="-30" rx="8" ry="20" fill="#fff" stroke="#c9c9c9" stroke-width="2"/><ellipse cx="12" cy="-30" rx="8" ry="20" fill="#fff" stroke="#c9c9c9" stroke-width="2"/><ellipse cx="-12" cy="-30" rx="3.5" ry="13" fill="#ffb3c6"/><ellipse cx="12" cy="-30" rx="3.5" ry="13" fill="#ffb3c6"/><circle r="25" fill="#fff" stroke="#c9c9c9" stroke-width="2"/><circle cx="-9" cy="-3" r="3.5" fill="#1d3557"/><circle cx="9" cy="-3" r="3.5" fill="#1d3557"/><ellipse cx="0" cy="6" rx="4" ry="3" fill="#ff7096"/><circle cx="-15" cy="8" r="5" fill="#ffc2d1"/><circle cx="15" cy="8" r="5" fill="#ffc2d1"/>';
+const CARROT='<path d="M-13 -16 L13 -16 L3 34 Q0 39 -3 34 Z" fill="#f78c1f" transform="rotate(-20)"/><path d="M-6 -16 L-14 -38 M0 -18 L0 -42 M4 -17 L14 -36" stroke="#2b9348" stroke-width="7" stroke-linecap="round" transform="rotate(-20)"/>';
 const HOUSE='<polygon points="-36,-4 0,-36 36,-4" fill="#ef476f"/><rect x="-27" y="-6" width="54" height="38" rx="3" fill="#ffd23f"/><rect x="-8" y="10" width="16" height="22" rx="7" fill="#9c6644"/><rect x="-22" y="2" width="11" height="10" fill="#9be0ff"/>';
 
 function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id))}
@@ -246,11 +250,22 @@ function open(a,b){const w=mz.w;
  if(b.c===a.c&&b.r===a.r+1)return!w[a.r][a.c].b;if(b.c===a.c&&b.r===a.r-1)return!w[b.r][b.c].b;return false}
 const ctr=p=>[geo.ox+(p.c+.5)*geo.cs,geo.oy+(p.r+.5)*geo.cs];
 function mazeRound(){
- const B=$("#board"),land=B.clientWidth>=B.clientHeight,lv=[[4,3],[5,4],[6,4]][Math.min(score,2)];
+ const B=$("#board"),land=B.clientWidth>=B.clientHeight,hard=mode==="maze2";
+ const lv=(hard?[[8,6],[10,7],[12,8]]:[[4,3],[5,4],[6,4]])[Math.min(score,2)];
  mz=makeMaze(land?lv[0]:lv[1],land?lv[1]:lv[0]);
+ mz.carrots=hard?placeCarrots(score===0?2:3):[];
  path=[{c:0,r:0}];
  drawMaze();
- setAsk("うさぎを おうちまで ゆびで つれていってね");
+ setAsk(hard?"にんじんを ぜんぶ あつめて おうちに かえろう":"うさぎを おうちまで ゆびで つれていってね");
+}
+function placeCarrots(k){
+ const {C,R,w}=mz,ends=[],rest=[];
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+  if((c===0&&r===0)||(c===C-1&&r===R-1))continue;
+  const n=(c===C-1||w[r][c].r)+(c===0||w[r][c-1].r)+(r===R-1||w[r][c].b)+(r===0||w[r-1][c].b);
+  (n===3?ends:rest).push({c,r,got:false});
+ }
+ return shuffle(ends).concat(shuffle(rest)).slice(0,k);
 }
 function drawMaze(){
  const B=$("#board"),W=B.clientWidth,H=B.clientHeight,{C,R,w}=mz;
@@ -259,7 +274,7 @@ function drawMaze(){
  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const x=ox+c*cs,y=oy+r*cs;
   if(w[r][c].r&&c<C-1)lines+=`M${x+cs} ${y}v${cs}`;if(w[r][c].b&&r<R-1)lines+=`M${x} ${y+cs}h${cs}`}
  const [gx,gy]=ctr({c:C-1,r:R-1});
- B.innerHTML=`<svg class="mz" width="${W}" height="${H}"><rect x="${ox}" y="${oy}" width="${cs*C}" height="${cs*R}" rx="${cs*.15}" fill="#e9f5db" stroke="#2d6a4f" stroke-width="${lw}"/><path d="${lines}" stroke="#2d6a4f" stroke-width="${lw}" stroke-linecap="round"/><polyline id="trail" fill="none" stroke="#ffd23f" stroke-width="${cs*.22}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><g transform="translate(${gx} ${gy}) scale(${cs/100})">${HOUSE}</g><g id="hero"><g transform="scale(${cs/90})">${RABBIT}</g></g></svg>`;
+ B.innerHTML=`<svg class="mz" width="${W}" height="${H}"><rect x="${ox}" y="${oy}" width="${cs*C}" height="${cs*R}" rx="${cs*.15}" fill="#e9f5db" stroke="#2d6a4f" stroke-width="${lw}"/><path d="${lines}" stroke="#2d6a4f" stroke-width="${lw}" stroke-linecap="round"/><polyline id="trail" fill="none" stroke="#ffd23f" stroke-width="${cs*.22}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><g transform="translate(${gx} ${gy}) scale(${cs/100})">${HOUSE}</g>${mz.carrots.map((k,i)=>{const [x,y]=ctr(k);return k.got?"":`<g id="cr${i}" transform="translate(${x} ${y}) scale(${cs/100})">${CARROT}</g>`}).join("")}<g id="hero"><g transform="scale(${cs/90})">${RABBIT}</g></g></svg>`;
  paint();
 }
 function paint(){
@@ -270,7 +285,14 @@ function stepTo(n){
  const i=path.findIndex(p=>p.c===n.c&&p.r===n.r);
  if(i>=0)path.length=i+1;else path.push(n);
  tick(path.length);paint();
+ const k=mz.carrots.find(k=>!k.got&&k.c===n.c&&k.r===n.r);
+ if(k){k.got=true;const el=$("#cr"+mz.carrots.indexOf(k));if(el)el.remove();chime();
+  const rc=$("#board").getBoundingClientRect(),[x,y]=ctr(n);burstAt(rc.left+x,rc.top+y,"#f78c1f");
+  const left=mz.carrots.filter(k=>!k.got).length;
+  say(left?`にんじん げっと！ あと ${left}こ`:"ぜんぶ あつめたね！ おうちに かえろう");}
  if(n.c===mz.C-1&&n.r===mz.R-1){
+  const left=mz.carrots.filter(k=>!k.got).length;
+  if(left){boop();say(`にんじんが あと ${left}こ あるよ`);return}
   drag=false;chime();fanfare();
   const rc=$("#board").getBoundingClientRect(),[x,y]=ctr(n);burstAt(rc.left+x,rc.top+y);
   say(`おうちに ついたね！ ${PRAISE[rnd(5)]}`);win(round);
@@ -330,20 +352,20 @@ function pzUp(){
 /* ---- board events ---- */
 const B=$("#board");
 onP(B,"down",e=>{if(busy)return;audio();try{if(e.pointerId!=null&&B.setPointerCapture)B.setPointerCapture(e.pointerId)}catch(x){}
- if(mode==="maze"){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e)});
-onP(B,"move",e=>{if(mode==="maze"&&drag)mazeMove(e);else if(mode==="puzzle")pzMove(e)});
+ if(isMaze()){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e)});
+onP(B,"move",e=>{if(isMaze()&&drag)mazeMove(e);else if(mode==="puzzle")pzMove(e)});
 const up=()=>{drag=false;if(mode==="puzzle")pzUp()};
 onP(B,"up",up);
-const redraw=()=>{if(!$("#play").classList.contains("on"))return;if(mode==="maze"&&mz)drawMaze();else if(mode==="puzzle"&&pz)drawPuzzle()};
+const redraw=()=>{if(!$("#play").classList.contains("on"))return;if(isMaze()&&mz)drawMaze();else if(mode==="puzzle"&&pz)drawPuzzle()};
 if("ResizeObserver" in window){const ro=new ResizeObserver(redraw);ro.observe(B)}else window.addEventListener("resize",()=>setTimeout(redraw,300));
 
 /* ---- flow ---- */
 function round(){
  busy=false;
- const isB=mode==="maze"||mode==="puzzle";
+ const isB=isMaze()||mode==="puzzle";
  $("#field").hidden=isB;$("#board").hidden=!isB;$("#fruit").hidden=true;
  $("#field").style.display=isB?"none":"";
- if(mode==="maze")mazeRound();else if(mode==="puzzle")puzzleRound();else balloonRound();
+ if(isMaze())mazeRound();else if(mode==="puzzle")puzzleRound();else balloonRound();
 }
 function start(m){audio();mode=m;goal=GOALS[m];score=0;lastKey=null;mz=pz=null;show("play");stars();requestAnimationFrame(round)}
 document.querySelectorAll(".mode").forEach(b=>tap(b,()=>start(b.dataset.m)));
