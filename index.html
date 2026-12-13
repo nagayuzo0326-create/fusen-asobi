@@ -52,8 +52,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="maze2"><svg viewBox="0 0 100 70"><rect x="8" y="6" width="84" height="58" rx="6" fill="#e9f5db"/><path d="M8 20h30M50 6v28M22 34h40M74 20v30M8 48h30M50 48v16M62 34h18" stroke="#2d6a4f" stroke-width="4" stroke-linecap="round"/><g transform="translate(80 44) scale(.4)"><path d="M-13 -16 L13 -16 L3 34 Q0 39 -3 34 Z" fill="#f78c1f" transform="rotate(-20)"/><path d="M-6 -16 L-14 -38 M0 -18 L0 -42 M4 -17 L14 -36" stroke="#2b9348" stroke-width="7" stroke-linecap="round" transform="rotate(-20)"/></g></svg><span class="two"><small>むずかしい</small>めいろ</span></button>
     <button class="mode" data-m="puzzle"><svg viewBox="0 0 100 70"><circle cx="30" cy="22" r="13" fill="#1d355733"/><rect x="56" y="10" width="26" height="26" rx="3" fill="#1d355733"/><circle cx="34" cy="50" r="13" fill="#ef476f"/><path d="M48 52l12-8" stroke="#1d3557" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 4"/><rect x="58" y="22" width="26" height="26" rx="3" fill="#118ab2"/></svg>ぱずる</button>
     <button class="mode" data-m="word"><svg viewBox="0 0 100 70"><rect x="6" y="14" width="26" height="30" rx="6" fill="#ffd23f"/><rect x="37" y="14" width="26" height="30" rx="6" fill="#ff8fc7"/><rect x="68" y="14" width="26" height="30" rx="6" fill="#9be0ff"/><text x="19" y="37" font-size="20" text-anchor="middle" fill="#1d3557" font-weight="900">い</text><text x="50" y="37" font-size="20" text-anchor="middle" fill="#1d3557" font-weight="900">ぬ</text><text x="81" y="37" font-size="20" text-anchor="middle" fill="#1d3557" font-weight="900">ね</text><path d="M14 56h72" stroke="#1d355733" stroke-width="5" stroke-linecap="round"/></svg>ことば</button>
+    <button class="mode" data-m="qty"><svg viewBox="0 0 100 70"><rect x="14" y="40" width="14" height="24" rx="3" fill="#ef476f"/><rect x="34" y="22" width="14" height="42" rx="3" fill="#ffd23f"/><rect x="54" y="8" width="14" height="56" rx="3" fill="#06a77d"/><circle cx="84" cy="54" r="10" fill="#118ab2"/></svg>くらべる</button>
   </div>
-  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v7</small></p>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v8</small></p>
 </section>
 
 <style>
@@ -101,6 +102,17 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .tile:nth-child(3n+2){background:#ff8fc7;box-shadow:0 6px 0 #d1609a}.tile:nth-child(3n){background:#9be0ff;box-shadow:0 6px 0 #4fa8d0}
 .tile:active{transform:translateY(4px)}
 .tile.used{visibility:hidden}
+.optrow{display:flex;justify-content:center;flex-wrap:nowrap}
+.opt{background:#fff;border-radius:28px;box-shadow:0 6px 0 #0002;margin:0 1.5vmin;padding:2%;position:relative;animation:popin .35s backwards}
+.opt:nth-child(2){animation-delay:.08s}.opt:nth-child(3){animation-delay:.16s}
+.opt svg{width:100%;height:100%;display:block}
+.opt.tall{width:min(26vw,38vh);height:min(34vw,50vh)}
+.opt.wide{width:min(40vw,52vh);height:min(40vw,52vh)}
+.opt.sq{width:min(44vw,46vh);height:min(44vw,46vh)}
+.opt.right{box-shadow:0 0 0 8px var(--sun),0 6px 0 #0002}
+.opt.hid svg{visibility:hidden}
+.opt.hid::after{content:"？";position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;font-size:min(16vw,20vh);color:#4fb8f0;font-weight:900}
+.tile.num{background:#fff;box-shadow:0 6px 0 #0002}
 .shelf{position:absolute;left:0;right:0;top:0;border-radius:28px;background:#fff}
 </style>
 <section id="play" class="scr">
@@ -146,7 +158,7 @@ function onP(el,kind,f){
 }
 function tap(el,f){if(window.PointerEvent){el.addEventListener("click",f);return}let tm=0;el.addEventListener("touchend",e=>{if(e.cancelable)e.preventDefault();tm=Date.now();f(e)},{passive:false});el.addEventListener("click",e=>{if(Date.now()-tm>600)f(e)})}
 const $=s=>document.querySelector(s);
-const GOALS={color:5,count:5,shape:5,maze:3,maze2:3,puzzle:3,word:5};
+const GOALS={color:5,count:5,shape:5,maze:3,maze2:3,puzzle:3,word:5,qty:6};
 const isMaze=()=>mode==="maze"||mode==="maze2";
 const COLORS=[["あか","#ef476f"],["あお","#118ab2"],["きいろ","#ffd23f"],["みどり","#06a77d"],["ぴんく","#ff8fc7"],["むらさき","#8e5bd6"],["おれんじ","#f78c1f"]];
 const SHAPES={
@@ -431,10 +443,77 @@ function wordTap(e){
  }
 }
 
+/* ---- qty (量感) ---- */
+let qz,qseq;
+const PALETTE=["#ef476f","#ffd23f","#06a77d","#118ab2","#8e5bd6","#f78c1f","#ff8fc7"];
+function scatter(n,size,seed){ /* non-overlapping spots in a 100x100 card */
+ const g=n<=6?3:4,cells=shuffle(Array.from({length:g*g},(_,i)=>i)).slice(0,n),cw=100/g;
+ return cells.map(i=>({x:(i%g+.5)*cw+(Math.random()-.5)*(cw-size)*.6,y:(Math.floor(i/g)+.5)*cw+(Math.random()-.5)*(cw-size)*.6}));
+}
+function groupSvg(n,size,pic){return '<svg viewBox="0 0 100 100">'+scatter(n,size).map(p=>`<g transform="translate(${p.x-size/2} ${p.y-size/2}) scale(${size/100})">${pic}</g>`).join("")+'</svg>'}
+const pencil=(h,col,b)=>`<svg viewBox="0 0 100 130"><path d="M10 124h80" stroke="#1d355722" stroke-width="3"/><rect x="38" y="${122-b-h}" width="24" height="${h}" rx="3" fill="${col}"/><polygon points="38,${122-b-h} 62,${122-b-h} 50,${102-b-h}" fill="#f5d6a0"/><polygon points="45.5,${110-b-h} 54.5,${110-b-h} 50,${102-b-h}" fill="#1d3557"/></svg>`;
+const glass=(lv,col)=>`<svg viewBox="0 0 100 130"><path d="M26 22l6 98h36l6-98" fill="#ffffff" stroke="#9bb" stroke-width="3"/><path d="M${26+6*(1-lv)} ${120-98*lv}h${48-12*(1-lv)}l-${6*lv} ${98*lv}h-36z" fill="${col}" opacity=".85"/><path d="M26 22l6 98h36l6-98" fill="none" stroke="#7aa" stroke-width="4" stroke-linejoin="round"/></svg>`;
+const ball=(r,col)=>`<svg viewBox="0 0 100 130"><path d="M4 124h92" stroke="#1d355722" stroke-width="3"/><circle cx="50" cy="${122-r}" r="${r}" fill="${col}"/><ellipse cx="${50-r*.35}" cy="${122-r*1.4}" rx="${r*.22}" ry="${r*.3}" fill="#fff" opacity=".45"/></svg>`;
+function closeVals(k,lo,hi,minGap){ /* k distinct values in [lo,hi] at least minGap apart */
+ for(let t=0;t<200;t++){const v=Array.from({length:k},()=>lo+Math.random()*(hi-lo));v.sort((a,b)=>a-b);
+  if(v.every((x,i)=>i===0||x-v[i-1]>=minGap)&&v[k-1]-v[k-2]<minGap*2.2)return shuffle(v)}
+ return shuffle(Array.from({length:k},(_,i)=>lo+i*minGap));
+}
+function qtyRound(){
+ if(score===0||!qseq)qseq=shuffle(["more","long","juice","big","flash"]).concat(["more"]);
+ const L=score,type=qseq[score],B=$("#board");let html="",ask="",ans,opts=[],flash=0,cls="tall";
+ if(type==="more"){
+  cls="wide";
+  const gap=L<2?3:L<4?2:1,a=2+rnd(L<2?3:L<4?4:6),b=a+gap,big=L>=2;
+  const pic=[FRUITS[0][1],FRUITS[2][1],'<polygon points="50,8 61,38 93,38 67,57 77,89 50,70 23,89 33,57 7,38 39,38" fill="#ffd23f"/>'][rnd(3)];
+  const sets=shuffle([{n:a,s:big?26:20},{n:b,s:big?15:20}]);
+  ans=sets[0].n>sets[1].n?0:1;
+  opts=sets.map(t=>groupSvg(t.n,t.s,pic));
+  flash=L>=3?2200-(L-3)*400:0;
+  ask=flash?"ぱっと みて！ どっちが おおい？":"どっちが おおい？";
+ }else if(type==="long"){
+  const k=L<2?2:3,v=closeVals(k,30,90,L<2?22:L<4?12:7),off=L>=4;
+  ans=v.indexOf(Math.max(...v));
+  opts=v.map((h,i)=>pencil(h,PALETTE[(i*2+rnd(2))%7],off?rnd(16):0));
+  ask="いちばん ながいのは どれ？";
+ }else if(type==="juice"){
+  const k=L<2?2:3,v=closeVals(k,.2,.92,L<2?.25:L<4?.14:.08),col=["#f78c1f","#ef476f","#8e5bd6"][rnd(3)];
+  const most=Math.random()<.5||L<2;
+  ans=v.indexOf(most?Math.max(...v):Math.min(...v));
+  opts=v.map(x=>glass(x,col));
+  ask=most?"じゅーすが いちばん おおいのは どれ？":"じゅーすが いちばん すくないのは どれ？";
+ }else if(type==="big"){
+  const k=L<2?2:3,v=closeVals(k,14,44,L<2?10:L<4?6:4),big=Math.random()<.5||L<2;
+  ans=v.indexOf(big?Math.max(...v):Math.min(...v));
+  opts=v.map((r,i)=>ball(r,PALETTE[(i+rnd(7))%7]));
+  ask=big?"いちばん おおきいのは どれ？":"いちばん ちいさいのは どれ？";
+ }else{ /* flash dots: how many at a glance */
+  const max=L<2?4:L<4?6:8,n=2+rnd(max-1);
+  let ch=shuffle([n,...shuffle([1,2,3,4,5,6,7,8,9].filter(x=>x!==n&&Math.abs(x-n)<=2)).slice(0,2)]);
+  B.innerHTML=`<div class="wd"><div class="opt sq" id="dots">${groupSvg(n,16,'<circle cx="50" cy="50" r="46" fill="#ef476f"/>')}</div><div class="tiles">${ch.map((c,i)=>`<button class="tile num" data-i="${i}">${c}</button>`).join("")}</div></div>`;
+  qz={type,ans:ch.indexOf(n),flash:1600-L*150,n};
+  setAsk("ぱっと みて いくつ？");cover();return;
+ }
+ B.innerHTML=`<div class="wd"><div class="optrow">${opts.map((o,i)=>`<button class="opt ${cls}" data-i="${i}">${o}</button>`).join("")}</div></div>`;
+ qz={type,ans,flash};setAsk(ask);if(flash)cover();
+}
+function cover(){const t=qz.flash;document.querySelectorAll("#board .opt").forEach(o=>o.classList.remove("hid"));
+ clearTimeout(qz.tm);qz.tm=setTimeout(()=>document.querySelectorAll("#board .opt").forEach(o=>o.classList.add("hid")),t)}
+function qtyTap(e){
+ const t=e.target.closest&&(e.target.closest(".opt[data-i]")||e.target.closest(".tile"));if(!t)return;
+ if(+t.dataset.i===qz.ans){
+  clearTimeout(qz.tm);document.querySelectorAll("#board .opt").forEach(o=>o.classList.remove("hid"));
+  t.classList.add("right");chime();burst(t);say(qz.type==="flash"?`${NUM[qz.n]||qz.n}！ ${PRAISE[rnd(5)]}`:PRAISE[rnd(5)]);win(round);
+ }else{
+  t.classList.remove("no");void t.offsetWidth;t.classList.add("no");boop();
+  if(qz.flash){say("もう いちど みてね");qz.flash+=400;cover()}else say("よく みて くらべてね");
+ }
+}
+
 /* ---- board events ---- */
 const B=$("#board");
 onP(B,"down",e=>{if(busy)return;audio();try{if(e.pointerId!=null&&B.setPointerCapture)B.setPointerCapture(e.pointerId)}catch(x){}
- if(isMaze()){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e);else if(mode==="word")wordTap(e)});
+ if(isMaze()){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e);else if(mode==="word")wordTap(e);else if(mode==="qty")qtyTap(e)});
 onP(B,"move",e=>{if(isMaze()&&drag)mazeMove(e);else if(mode==="puzzle")pzMove(e)});
 const up=()=>{drag=false;if(mode==="puzzle")pzUp()};
 onP(B,"up",up);
@@ -444,10 +523,10 @@ if("ResizeObserver" in window){const ro=new ResizeObserver(redraw);ro.observe(B)
 /* ---- flow ---- */
 function round(){
  busy=false;
- const isB=isMaze()||mode==="puzzle"||mode==="word";
+ const isB=isMaze()||mode==="puzzle"||mode==="word"||mode==="qty";
  $("#field").hidden=isB;$("#board").hidden=!isB;$("#fruit").hidden=true;
  $("#field").style.display=isB?"none":"";
- if(isMaze())mazeRound();else if(mode==="puzzle")puzzleRound();else if(mode==="word")wordRound();else balloonRound();
+ if(isMaze())mazeRound();else if(mode==="puzzle")puzzleRound();else if(mode==="word")wordRound();else if(mode==="qty")qtyRound();else balloonRound();
 }
 function start(m){audio();mode=m;goal=GOALS[m];score=0;lastKey=null;mz=pz=null;show("play");stars();requestAnimationFrame(round)}
 document.querySelectorAll(".mode").forEach(b=>tap(b,()=>start(b.dataset.m)));
