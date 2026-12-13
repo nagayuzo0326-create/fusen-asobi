@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="maze"><svg viewBox="0 0 100 70"><rect x="8" y="6" width="84" height="58" rx="6" fill="#e9f5db"/><path d="M8 25h50M42 45h50M30 25v20M70 6v20" stroke="#2d6a4f" stroke-width="6" stroke-linecap="round"/><path d="M18 15h36v20h30v20" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>めいろ</button>
     <button class="mode" data-m="puzzle"><svg viewBox="0 0 100 70"><circle cx="30" cy="22" r="13" fill="#1d355733"/><rect x="56" y="10" width="26" height="26" rx="3" fill="#1d355733"/><circle cx="34" cy="50" r="13" fill="#ef476f"/><path d="M48 52l12-8" stroke="#1d3557" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 4"/><rect x="58" y="22" width="26" height="26" rx="3" fill="#118ab2"/></svg>ぱずる</button>
   </div>
-  <p class="note">おとが でます。ipadの おとを オンにしてね</p>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v4</small></p>
 </section>
 
 <style>
@@ -124,15 +124,14 @@ window.onerror=function(m){var n=document.querySelector(".note");if(n)n.textCont
 </script>
 <script>
 (function(){
-const HASP="PointerEvent" in window;
 const pt=e=>{const t=e.changedTouches&&e.changedTouches[0];return t?{clientX:t.clientX,clientY:t.clientY,target:e.target,pointerId:null}:e};
 function onP(el,kind,f){
- if(HASP){({down:["pointerdown"],move:["pointermove"],up:["pointerup","pointercancel"]})[kind].forEach(t=>el.addEventListener(t,f));return}
+ if(window.PointerEvent){({down:["pointerdown"],move:["pointermove"],up:["pointerup","pointercancel"]})[kind].forEach(t=>el.addEventListener(t,f));return}
  const tt={down:["touchstart"],move:["touchmove"],up:["touchend","touchcancel"]}[kind],mm={down:"mousedown",move:"mousemove",up:"mouseup"}[kind];
  tt.forEach(t=>el.addEventListener(t,e=>{if(e.cancelable)e.preventDefault();f(pt(e))},{passive:false}));
  el.addEventListener(mm,f);
 }
-function tap(el,f){if(HASP){el.addEventListener("click",f);return}let tm=0;el.addEventListener("touchend",e=>{if(e.cancelable)e.preventDefault();tm=Date.now();f(e)},{passive:false});el.addEventListener("click",e=>{if(Date.now()-tm>600)f(e)})}
+function tap(el,f){if(window.PointerEvent){el.addEventListener("click",f);return}let tm=0;el.addEventListener("touchend",e=>{if(e.cancelable)e.preventDefault();tm=Date.now();f(e)},{passive:false});el.addEventListener("click",e=>{if(Date.now()-tm>600)f(e)})}
 const $=s=>document.querySelector(s);
 const GOALS={color:5,count:5,shape:5,maze:3,puzzle:3};
 const COLORS=[["あか","#ef476f"],["あお","#118ab2"],["きいろ","#ffd23f"],["みどり","#06a77d"],["ぴんく","#ff8fc7"],["むらさき","#8e5bd6"],["おれんじ","#f78c1f"]];
