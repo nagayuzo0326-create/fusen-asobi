@@ -82,9 +82,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="word"><svg viewBox="0 0 100 70"><rect x="6" y="14" width="26" height="30" rx="6" fill="#ffd23f"/><rect x="37" y="14" width="26" height="30" rx="6" fill="#ff8fc7"/><rect x="68" y="14" width="26" height="30" rx="6" fill="#9be0ff"/><text x="19" y="37" font-size="20" text-anchor="middle" fill="#1d3557" font-weight="900">い</text><text x="50" y="37" font-size="20" text-anchor="middle" fill="#1d3557" font-weight="900">ぬ</text><text x="81" y="37" font-size="20" text-anchor="middle" fill="#1d3557" font-weight="900">ね</text><path d="M14 56h72" stroke="#1d355733" stroke-width="5" stroke-linecap="round"/></svg>ことば</button>
     <button class="mode" data-m="qty"><svg viewBox="0 0 100 70"><rect x="14" y="40" width="14" height="24" rx="3" fill="#ef476f"/><rect x="34" y="22" width="14" height="42" rx="3" fill="#ffd23f"/><rect x="54" y="8" width="14" height="56" rx="3" fill="#06a77d"/><circle cx="84" cy="54" r="10" fill="#118ab2"/></svg>くらべる</button>
     <button class="mode" data-m="kata"><svg viewBox="0 0 100 70"><rect x="6" y="12" width="36" height="42" rx="8" fill="#fff" stroke="#1d355733" stroke-width="3"/><text x="24" y="44" font-size="28" text-anchor="middle" fill="#1d3557" font-weight="900">あ</text><path d="M46 33h10l-4-4M56 33l-4 4" stroke="#1d3557" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="60" y="12" width="36" height="42" rx="8" fill="#ff8fc7"/><text x="78" y="44" font-size="28" text-anchor="middle" fill="#1d3557" font-weight="900">ア</text></svg>かたかな</button>
+    <button class="mode" data-m="tsumiki"><svg viewBox="0 0 100 70"><g transform="translate(22 4)"><rect width="56" height="56" fill="#fff" stroke="#1d355733" stroke-width="2"/><polygon points="0,0 28,0 28,28" fill="#d64545"/><polygon points="0,0 0,28 28,28" fill="#fff"/><polygon points="28,0 56,0 56,28" fill="#1f7ac9"/><polygon points="28,0 28,28 56,28" fill="#f2d000"/><rect x="0" y="28" width="28" height="28" fill="#f2d000"/><polygon points="28,28 56,28 56,56" fill="#d64545"/><path d="M0 28h56M28 0v56" stroke="#1d355722" stroke-width="1.5"/></g></svg>つみき</button>
   </div>
   <button class="easybtn" id="easybtn">かんたん モード</button>
-  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v13</small></p>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v14</small></p>
 </section>
 
 <style>
@@ -139,6 +140,18 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .tile:nth-child(3n+2){background:#ff8fc7;box-shadow:0 6px 0 #d1609a}.tile:nth-child(3n){background:#9be0ff;box-shadow:0 6px 0 #4fa8d0}
 .tile:active{transform:translateY(4px)}
 .tile.used{visibility:hidden}
+.nk{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+.nkrow{display:flex;align-items:center;justify-content:center;flex-direction:column}
+.nk.land .nkrow{flex-direction:row}
+.nkgoal{background:#fff;border-radius:20px;padding:10px 12px 12px;box-shadow:0 5px 0 #0002;margin:1vmin 3vmin;text-align:center}
+.nkgoal svg,.nkwork svg{display:block}
+.lbl{font-size:16px;margin-bottom:4px}
+.nkwork{background:#fff;border-radius:20px;padding:12px;box-shadow:0 5px 0 #0002;margin:1vmin 3vmin}
+.nkwork svg{touch-action:none}
+.pal{display:flex;flex-wrap:wrap;justify-content:center}
+.face{padding:0;margin:0 1vmin;background:#fff;border-radius:10px;box-shadow:0 5px 0 #0002;overflow:hidden;border:4px solid #fff}
+.face svg{width:100%;height:100%;display:block}
+.face.on{border-color:var(--ink);transform:translateY(-6px)}
 .tile.right{box-shadow:0 0 0 7px #fff,0 6px 0 #0002}
 .pic.kana{display:flex;align-items:center;justify-content:center;font-size:min(24vh,28vw);font-weight:900;color:var(--ink);line-height:1}
 .optrow{display:flex;justify-content:center;flex-wrap:nowrap}
@@ -197,7 +210,7 @@ function onP(el,kind,f){
 }
 function tap(el,f){if(window.PointerEvent){el.addEventListener("click",f);return}let tm=0;el.addEventListener("touchend",e=>{if(e.cancelable)e.preventDefault();tm=Date.now();f(e)},{passive:false});el.addEventListener("click",e=>{if(Date.now()-tm>600)f(e)})}
 const $=s=>document.querySelector(s);
-const GOALS={color:5,count:5,count2:5,shape:5,maze:3,maze2:3,puzzle:3,word:5,qty:6,kata:6};
+const GOALS={color:5,count:5,count2:5,shape:5,maze:3,maze2:3,puzzle:3,word:5,qty:6,kata:6,tsumiki:5};
 const isMaze=()=>mode==="maze"||mode==="maze2";
 const COLORS=[["あか","#ef476f"],["あお","#118ab2"],["きいろ","#ffd23f"],["みどり","#06a77d"],["ぴんく","#ff8fc7"],["むらさき","#8e5bd6"],["おれんじ","#f78c1f"]];
 const SHAPES={
@@ -589,23 +602,91 @@ function kataTap(e){
  }
 }
 
+/* ---- tsumiki (Nikitin pattern blocks) ---- */
+const TC={R:"#d64545",B:"#1f7ac9",Y:"#f2d000",W:"#ffffff"};
+const FACES=[{t:"R"},{t:"B"},{t:"Y"},{t:"W"},{t:"RW"},{t:"BY"}];
+const FNAME={R:"あか",B:"あお",Y:"きいろ",W:"しろ",RW:"あかと しろ",BY:"あおと きいろ"};
+const TRI=["0,0 1,0 1,1","1,0 1,1 0,1","0,0 1,1 0,1","0,0 1,0 0,1"]; /* first colour: up-right, down-right, down-left, up-left */
+const OPP=[2,3,0,1];
+function tileSvg(t,x,y,s){
+ if(!t)return `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#ffffff55"/>`;
+ if(t.t.length===1)return `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${TC[t.t]}"/>`;
+ const a=TC[t.t[0]],b=TC[t.t[1]],pt=r=>TRI[r].split(" ").map(q=>{const [u,v]=q.split(",");return (x+u*s)+","+(y+v*s)}).join(" ");
+ return `<polygon points="${pt(t.r)}" fill="${a}"/><polygon points="${pt(OPP[t.r])}" fill="${b}"/>`;
+}
+const MIR=[3,2,1,0]; /* left-right mirror of a diagonal */
+const T=(t,r)=>({t,r:r||0});
+const PRESET={
+ photo:[[T("RW",0),T("RW",2),T("BY",0)],[T("BY",2),T("RW",0),T("RW",2)],[T("BY",0),T("BY",2),T("RW",0)]],
+ diamond:[[T("RW",1),T("RW",2)],[T("RW",0),T("RW",3)]],
+ easy:[[T("R"),T("B")],[T("Y"),T("RW",0)]]
+};
+function symPattern(n,kinds){ /* left-right symmetric so it looks like a picture */
+ const g=Array.from({length:n},()=>Array(n).fill(null)),h=Math.floor(n/2);
+ for(let r=0;r<n;r++){
+  for(let c=0;c<h;c++){const t=kinds[rnd(kinds.length)];g[r][c]=t.length>1?T(t,rnd(4)):T(t);
+   const m=g[r][c];g[r][n-1-c]=m.t.length>1?T(m.t,MIR[m.r]):T(m.t)}
+  if(n%2)g[r][h]=T("RBYW"[rnd(4)]);
+ }
+ return g;
+}
+let tk;
+function tsumikiRound(){
+ const L=score;let goal;
+ if(L===0)goal=PRESET.easy;else if(L===1)goal=PRESET.diamond;else if(L===2)goal=symPattern(3,["R","Y","RW","RW"]);
+ else if(L===3)goal=PRESET.photo;else goal=symPattern(3,["RW","BY","RW","BY","B"]);
+ const n=goal.length;
+ tk={goal,n,work:goal.map(r=>r.map(()=>null)),sel:4,tipped:false};
+ drawTsumiki();
+ setAsk("おてほんと おなじに してね");
+}
+function gridSvg(g,size,id){
+ const n=g.length,s=size/n;let h="";
+ g.forEach((row,r)=>row.forEach((t,c)=>{h+=`<g data-c="${r},${c}">${tileSvg(t,c*s,r*s,s)}</g>`}));
+ for(let i=1;i<n;i++)h+=`<path d="M${i*s} 0V${size}M0 ${i*s}H${size}" stroke="#1d355730" stroke-width="2"/>`;
+ return `<svg ${id?`id="${id}"`:""} viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><rect width="${size}" height="${size}" fill="none" stroke="#1d3557" stroke-width="4"/>${h}</svg>`;
+}
+function drawTsumiki(){
+ const B=$("#board"),W=B.clientWidth,H=B.clientHeight,land=W>H*1.1;
+ const G=Math.floor(land?Math.min(H*.66,W*.4):Math.min(W*.62,H*.36)),Tz=Math.floor(G*.7),P=Math.floor(Math.min(land?H*.17:H*.1,W/8.5));
+ B.innerHTML=`<div class="nk ${land?"land":""}"><div class="nkrow"><div class="nkgoal"><div class="lbl">おてほん</div>${gridSvg(tk.goal,Tz)}</div>
+ <div class="nkwork">${gridSvg(tk.work,G,"work")}</div></div>
+ <div class="pal">${FACES.map((f,i)=>`<button class="face${i===tk.sel?" on":""}" data-f="${i}" style="width:${P}px;height:${P}px"><svg viewBox="0 0 ${P} ${P}">${tileSvg(f.t.length>1?T(f.t,0):f,0,0,P)}<rect width="${P}" height="${P}" fill="none" stroke="#1d355744" stroke-width="2"/></svg></button>`).join("")}</div></div>`;
+}
+function tsumikiTap(e){
+ const f=e.target.closest&&e.target.closest(".face");
+ if(f){tk.sel=+f.dataset.f;document.querySelectorAll(".face").forEach(x=>x.classList.toggle("on",x===f));tick(2);say(FNAME[FACES[tk.sel].t]);return}
+ const cell=e.target.closest&&e.target.closest("#work [data-c]");if(!cell)return;
+ const [r,c]=cell.dataset.c.split(",").map(Number),cur=tk.work[r][c],ft=FACES[tk.sel].t;
+ if(cur&&cur.t===ft&&ft.length>1)cur.r=(cur.r+1)%4;
+ else{tk.work[r][c]=ft.length>1?T(ft,0):T(ft);
+  if(ft.length>1&&!tk.tipped){tk.tipped=true;setTimeout(()=>say("ななめの つみきは、もう いちど さわると くるっと まわるよ"),250)}}
+ tick(r*3+c);
+ const s=$("#work"),size=+s.getAttribute("width");
+ cell.innerHTML=tileSvg(tk.work[r][c],c*size/tk.n,r*size/tk.n,size/tk.n);
+ const same=(a,b)=>a&&b&&a.t===b.t&&(a.t.length===1||a.r===b.r);
+ if(tk.goal.every((row,i)=>row.every((g,j)=>same(g,tk.work[i][j])))){
+  fanfare();burst(s);say(`おてほんと おなじ！ ${PRAISE[rnd(5)]}`);win(round);
+ }
+}
+
 /* ---- board events ---- */
 const B=$("#board");
 onP(B,"down",e=>{if(busy)return;audio();try{if(e.pointerId!=null&&B.setPointerCapture)B.setPointerCapture(e.pointerId)}catch(x){}
- if(isMaze()){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e);else if(mode==="word")wordTap(e);else if(mode==="qty")qtyTap(e);else if(mode==="kata")kataTap(e)});
+ if(isMaze()){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e);else if(mode==="word")wordTap(e);else if(mode==="qty")qtyTap(e);else if(mode==="kata")kataTap(e);else if(mode==="tsumiki")tsumikiTap(e)});
 onP(B,"move",e=>{if(isMaze()&&drag)mazeMove(e);else if(mode==="puzzle")pzMove(e)});
 const up=()=>{drag=false;if(mode==="puzzle")pzUp()};
 onP(B,"up",up);
-const redraw=()=>{if(!$("#play").classList.contains("on"))return;if(isMaze()&&mz)drawMaze();else if(mode==="puzzle"&&pz)drawPuzzle()};
+const redraw=()=>{if(!$("#play").classList.contains("on"))return;if(isMaze()&&mz)drawMaze();else if(mode==="puzzle"&&pz)drawPuzzle();else if(mode==="tsumiki"&&tk)drawTsumiki()};
 if("ResizeObserver" in window){const ro=new ResizeObserver(redraw);ro.observe(B)}else window.addEventListener("resize",()=>setTimeout(redraw,300));
 
 /* ---- flow ---- */
 function round(){
  busy=false;
- const isB=isMaze()||mode==="puzzle"||mode==="word"||mode==="qty"||mode==="kata";
+ const isB=isMaze()||mode==="puzzle"||mode==="word"||mode==="qty"||mode==="kata"||mode==="tsumiki";
  $("#field").hidden=isB;$("#board").hidden=!isB;$("#fruit").hidden=true;
  $("#field").style.display=isB?"none":"";
- if(isMaze())mazeRound();else if(mode==="puzzle")puzzleRound();else if(mode==="word")wordRound();else if(mode==="qty")qtyRound();else if(mode==="kata")kataRound();else balloonRound();
+ if(isMaze())mazeRound();else if(mode==="puzzle")puzzleRound();else if(mode==="word")wordRound();else if(mode==="qty")qtyRound();else if(mode==="kata")kataRound();else if(mode==="tsumiki")tsumikiRound();else balloonRound();
 }
 function start(m){audio();mode=m;goal=GOALS[m];score=0;lastKey=null;mz=pz=null;show("play");stars();requestAnimationFrame(round)}
 document.querySelectorAll(".mode").forEach(b=>tap(b,()=>start(b.dataset.m)));
