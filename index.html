@@ -85,7 +85,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="tsumiki"><svg viewBox="0 0 100 70"><g transform="translate(22 4)"><rect width="56" height="56" fill="#fff" stroke="#1d355733" stroke-width="2"/><polygon points="0,0 28,0 28,28" fill="#d64545"/><polygon points="0,0 0,28 28,28" fill="#fff"/><polygon points="28,0 56,0 56,28" fill="#1f7ac9"/><polygon points="28,0 28,28 56,28" fill="#f2d000"/><rect x="0" y="28" width="28" height="28" fill="#f2d000"/><polygon points="28,28 56,28 56,56" fill="#d64545"/><path d="M0 28h56M28 0v56" stroke="#1d355722" stroke-width="1.5"/></g></svg>つみき</button>
   </div>
   <button class="easybtn" id="easybtn">かんたん モード</button>
-  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v14</small></p>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v15</small></p>
 </section>
 
 <style>
@@ -135,6 +135,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .pic svg{width:100%;height:100%;display:block}
 .slots,.tiles{display:flex;flex-wrap:wrap;justify-content:center}
 .slots span{width:min(13vh,15vw);height:min(13vh,15vw);margin:0 1vmin;border-radius:20px;border:4px dashed #ffffffcc;background:#ffffff40;display:flex;align-items:center;justify-content:center;font-size:min(9vh,10vw);font-weight:900;color:var(--ink)}
+.slots span.shown{color:#ef476f}
 .slots span.on{border:4px solid #fff;background:#fff;animation:popin .25s}
 .tile{width:min(13vh,15vw);height:min(13vh,15vw);margin:1vmin;border-radius:20px;background:var(--sun);box-shadow:0 6px 0 #c98f00;font-size:min(9vh,10vw);font-weight:900;color:var(--ink);padding:0;line-height:1}
 .tile:nth-child(3n+2){background:#ff8fc7;box-shadow:0 6px 0 #d1609a}.tile:nth-child(3n){background:#9be0ff;box-shadow:0 6px 0 #4fa8d0}
@@ -183,13 +184,19 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #done h2{font-size:clamp(48px,10vmin,96px);margin:0;color:#fff;text-shadow:0 5px 0 var(--ink);animation:popin .6s}
 .big{font-size:clamp(60px,13vmin,120px);color:var(--sun);text-shadow:0 5px 0 #c98f00;letter-spacing:.1em;animation:popin .6s .2s backwards}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:3vmin;margin-top:4vmin}
+.big span.miss,.stars span.miss{color:#1d355740;text-shadow:none}
+.rate{margin-top:2vmin;background:#fff;border-radius:24px;padding:14px 28px;text-align:center;box-shadow:0 5px 0 #0002;animation:popin .5s .3s backwards}
+.rate b{display:block;font-size:clamp(22px,4vmin,34px)}.rate span{display:block;font-size:clamp(30px,6vmin,56px);color:#ef476f;font-weight:900}
+.ans{animation:glow .5s 4 alternate!important}
+@keyframes glow{to{transform:scale(1.15);filter:drop-shadow(0 0 14px #fff) drop-shadow(0 0 6px #ffd23f)}}
 .pill{padding:18px 34px;border-radius:999px;background:#fff;font-size:clamp(22px,4vmin,32px);box-shadow:0 6px 0 #0002}
 .pill.go{background:var(--sun)}
 .pill:active{transform:translateY(5px);box-shadow:0 1px 0 #0002}
 </style>
 <section id="done" class="scr">
-  <h2>すごーい！</h2>
+  <h2 id="donettl">すごーい！</h2>
   <div class="big" id="bigstars"></div>
+  <div class="rate" id="rate" hidden></div>
   <div class="row">
     <button class="pill go" id="more">もういっかい</button>
     <button class="pill" id="home2">ほかの あそび</button>
@@ -228,7 +235,9 @@ const isCount=()=>mode==="count"||mode==="count2";
 let tapped=0;
 const PRAISE=["やったね！","せいかい！","すごいね！","ぴんぽーん！","じょうず！"];
 
-let mode,score,cur,opts,busy,lastKey,goal;
+let mode,score,cur,opts,busy,lastKey,goal,results=[],streak=0;
+const CHOICE=["color","count","count2","shape","word","qty","kata"];
+const isChoice=()=>CHOICE.indexOf(mode)>=0;
 const rnd=n=>Math.floor(Math.random()*n);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=(arr,n)=>shuffle(arr.slice()).slice(0,n);
@@ -258,7 +267,7 @@ const CARROT='<path d="M-13 -16 L13 -16 L3 34 Q0 39 -3 34 Z" fill="#f78c1f" tran
 const HOUSE='<polygon points="-36,-4 0,-36 36,-4" fill="#ef476f"/><rect x="-27" y="-6" width="54" height="38" rx="3" fill="#ffd23f"/><rect x="-8" y="10" width="16" height="22" rx="7" fill="#9c6644"/><rect x="-22" y="2" width="11" height="10" fill="#9be0ff"/>';
 
 function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id))}
-function stars(){$("#stars").innerHTML=Array.from({length:goal},(_,i)=>`<span class="${i<score?"got":""}">★</span>`).join("")}
+function stars(){$("#stars").innerHTML=Array.from({length:goal},(_,i)=>`<span class="${results[i]===true?"got":results[i]===false?"miss":""}">★</span>`).join("")}
 function setAsk(q){$("#ask").textContent=q;$("#ask").dataset.q=q;setTimeout(()=>say(q),350)}
 
 function burstAt(cx,cy,color){
@@ -270,8 +279,23 @@ function burstAt(cx,cy,color){
 function burst(el,color){const r=el.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/3,color)}
 
 function win(next){
- busy=true;score++;stars();
- setTimeout(()=>{if(score>=goal){show("done");$("#bigstars").textContent="★".repeat(goal);fanfare();say("すごーい！ ぜんぶ できたね！")}else next()},1600);
+ busy=true;streak=0;results.push(true);score++;stars();
+ setTimeout(()=>{if(score>=goal)finish();else next()},1600);
+}
+/* two wrong taps in a row: the question counts as wrong, show the answer, move on */
+function missed(){streak++;if(streak<2)return false;busy=true;streak=0;return true}
+function fail(next){
+ results.push(false);score++;stars();
+ setTimeout(()=>{if(score>=goal)finish();else next()},2600);
+}
+function finish(){
+ show("done");const ok=results.filter(Boolean).length,all=ok===goal;
+ $("#bigstars").innerHTML=results.map(r=>`<span class="${r?"":"miss"}">★</span>`).join("");
+ $("#donettl").textContent=all?"すごーい！":"よく がんばったね！";
+ if(isChoice()){const pc=Math.round(ok/goal*100);
+  $("#rate").innerHTML=`<b>${goal}もん ちゅう ${ok}もん せいかい</b><span>せいかいりつ ${pc}%</span>`;$("#rate").hidden=false;
+  fanfare();say(all?"すごーい！ ぜんぶ せいかい！":`${goal}もん ちゅう ${ok}もん せいかい！ よく がんばったね`);
+ }else{$("#rate").hidden=true;fanfare();say("すごーい！ ぜんぶ できたね！")}
 }
 
 /* ---- balloon games ---- */
@@ -318,6 +342,8 @@ onP($("#field"),"down",e=>{
   win(round);
  }else{
   b.classList.remove("no");void b.offsetWidth;b.classList.add("no");boop();
+  if(missed()){const a=document.querySelector(`.bal[data-k="${cur}"]`);if(a)a.classList.add("ans");
+   say(`ざんねん。こたえは ${isCount()?NUM[cur]:cur} だよ`);fail(round);return}
   say(isCount()?(mode==="count2"&&score<3?"ちがうよ。ごの まとまりを よく みてね。さわって かぞえても いいよ":"ちがうよ。えを さわって いっしょに かぞえよう"):`ちがうよ。${cur}は どれかな？`);
  }
 });
@@ -500,10 +526,13 @@ function wordTap(e){
  const ch=wd.tiles[t.dataset.i],need=wd.letters[wd.pos];
  if(ch===need){
   t.classList.add("used");const sl=$("#sl"+wd.pos);sl.textContent=ch;sl.classList.add("on");wd.pos++;tick(wd.pos*2);
+  streak=0;
   if(wd.pos===wd.letters.length){chime();burst($(".pic"));say(`${wd.w}！ ${PRAISE[rnd(5)]}`);win(round)}
   else say(ch);
  }else{
   t.classList.remove("no");void t.offsetWidth;t.classList.add("no");boop();
+  if(missed()){for(let i=wd.pos;i<wd.letters.length;i++){const sl=$("#sl"+i);sl.textContent=wd.letters[i];sl.classList.add("on","shown")}
+   say(`ざんねん。こたえは ${wd.w} だよ`);fail(round);return}
   say(wd.pos===0?`ちがうよ。${wd.w}の はじめの もじは どれかな？`:`ちがうよ。${wd.letters.slice(0,wd.pos).join("")}、の つぎは？`);
  }
 }
@@ -571,6 +600,9 @@ function qtyTap(e){
   t.classList.add("right");chime();burst(t);say(qz.type==="flash"?`${NUM[qz.n]||qz.n}！ ${PRAISE[rnd(5)]}`:PRAISE[rnd(5)]);win(round);
  }else{
   t.classList.remove("no");void t.offsetWidth;t.classList.add("no");boop();
+  if(missed()){clearTimeout(qz.tm);document.querySelectorAll("#board .opt").forEach(o=>o.classList.remove("hid"));
+   const a=document.querySelector(`#board [data-i="${qz.ans}"]`);if(a)a.classList.add("right","ans");
+   say(qz.type==="flash"?`ざんねん。こたえは ${NUM[qz.n]||qz.n} だよ`:"ざんねん。こたえは これ だよ");fail(round);return}
   if(qz.flash){say("もう いちど みてね");qz.flash+=400;cover()}else say("よく みて くらべてね");
  }
 }
@@ -598,6 +630,8 @@ function kataTap(e){
   t.classList.add("right");chime();burst(t);say(`${kt.h}！ ${PRAISE[rnd(5)]}`);win(round);
  }else{
   t.classList.remove("no");void t.offsetWidth;t.classList.add("no");boop();
+  if(missed()){const a=document.querySelector(`#board .tile[data-i="${kt.ch.indexOf(kt.k)}"]`);if(a)a.classList.add("right","ans");
+   say(`ざんねん。${kt.h}は ${kt.k} だよ`);fail(round);return}
   const w=kt.ch[t.dataset.i];say(`それは ${HIRA[KATA.indexOf(w)]} だよ。${kt.h}は どれかな？`);
  }
 }
@@ -682,13 +716,13 @@ if("ResizeObserver" in window){const ro=new ResizeObserver(redraw);ro.observe(B)
 
 /* ---- flow ---- */
 function round(){
- busy=false;
+ busy=false;streak=0;
  const isB=isMaze()||mode==="puzzle"||mode==="word"||mode==="qty"||mode==="kata"||mode==="tsumiki";
  $("#field").hidden=isB;$("#board").hidden=!isB;$("#fruit").hidden=true;
  $("#field").style.display=isB?"none":"";
  if(isMaze())mazeRound();else if(mode==="puzzle")puzzleRound();else if(mode==="word")wordRound();else if(mode==="qty")qtyRound();else if(mode==="kata")kataRound();else if(mode==="tsumiki")tsumikiRound();else balloonRound();
 }
-function start(m){audio();mode=m;goal=GOALS[m];score=0;lastKey=null;mz=pz=null;show("play");stars();requestAnimationFrame(round)}
+function start(m){audio();mode=m;goal=GOALS[m];score=0;results=[];streak=0;lastKey=null;mz=pz=null;show("play");stars();requestAnimationFrame(round)}
 document.querySelectorAll(".mode").forEach(b=>tap(b,()=>start(b.dataset.m)));
 tap($("#again"),()=>{audio();say($("#ask").dataset.q)});
 tap($("#back"),()=>{try{speechSynthesis.cancel()}catch(e){}busy=true;show("home")});
