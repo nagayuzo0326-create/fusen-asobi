@@ -86,7 +86,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="shiri"><svg viewBox="0 0 100 70"><rect x="6" y="10" width="34" height="46" rx="6" fill="#fff" stroke="#c98a4b" stroke-width="3"/><circle cx="23" cy="28" r="9" fill="#ef476f"/><path d="M23 19q2-5 6-6" stroke="#6b3e1e" stroke-width="2.5" fill="none"/><text x="23" y="50" font-size="10" text-anchor="middle" fill="#1d3557" font-weight="900">りんご</text><path d="M44 33h10l-4-4M54 33l-4 4" stroke="#1d3557" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="60" y="10" width="34" height="46" rx="6" fill="#fff" stroke="#ffd23f" stroke-width="3"/><circle cx="77" cy="28" r="10" fill="#5a4a42"/><circle cx="77" cy="30" r="6" fill="#c9b8a8"/><text x="77" y="50" font-size="10" text-anchor="middle" fill="#1d3557" font-weight="900">ごりら</text></svg>しりとり</button>
   </div>
   <button class="easybtn" id="easybtn">かんたん モード</button>
-  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v16</small></p>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v17</small></p>
 </section>
 
 <style>
@@ -727,23 +727,29 @@ function tail(w){let i=w.length-1;while(i>0&&w[i]==="ー")i--;const c=w[i];retur
 let sh;
 const free=l=>SW.filter(x=>x[0][0]===l&&!sh.used[x[0]]);
 function shPlay(card,who){sh.used[card[0]]=1;sh.chain.push({c:card,who})}
+/* plan the whole game up front: dog, kid, dog, kid ... every word follows the rule */
+function planChain(n){
+ for(let t=0;t<50;t++){
+  const path=[],used={};
+  const dfs=w=>{path.push(w);used[w[0]]=1;if(path.length===n)return true;
+   const nx=shuffle(SW.filter(x=>x[0][0]===tail(w[0])&&!used[x[0]]));
+   for(const x of nx)if(dfs(x))return true;
+   path.pop();delete used[w[0]];return false};
+  if(dfs(SW[rnd(SW.length)]))return path;
+ }
+ return null;
+}
 function shiriRound(){
- if(score===0||!sh)sh={chain:[],used:{}};
- /* the dog plays: must start with the last letter, and must leave the child a move */
- const need=sh.chain.length?tail(sh.chain[sh.chain.length-1].c[0]):null;
- const good=c=>!sh.used[c[0]]&&free(tail(c[0])).filter(x=>x[0]!==c[0]).length>0;
- let dog=need?free(need).filter(good):[],restart=false;
- if(!dog.length){restart=!!need;dog=SW.filter(good)}
- if(!dog.length){sh.used={};dog=SW.filter(good)}
- shPlay(dog[rnd(dog.length)],"dog");
- const L=tail(sh.chain[sh.chain.length-1].c[0]);
- const ok=free(L),ans=ok[rnd(ok.length)];
- const wrong=pick(SW.filter(x=>x[0][0]!==L&&!sh.used[x[0]]),2);
+ if(score===0||!sh){sh={chain:[],used:{}};sh.plan=planChain(goal*2)}
+ const dogCard=sh.plan[score*2],ans=sh.plan[score*2+1];
+ shPlay(dogCard,"dog");
+ const L=tail(dogCard[0]);
+ const wrong=pick(SW.filter(x=>x[0][0]!==L&&!sh.used[x[0]]&&x!==ans),2);
  sh.hand=shuffle([ans].concat(wrong));sh.ans=ans;sh.L=L;sh.showWords=score<3;
  drawShiri(true);
- const dw=sh.chain[sh.chain.length-1].c[0];
  setAsk(`「${L}」から はじまるのは どれ？`);
- setTimeout(()=>say(`${restart?"わんわんは つづけられないから、あたらしく はじめるね。":""}わんわんは、${dw}。${L} から はじまるのは どれかな？`),400);
+ const prev=sh.chain.length>1?sh.chain[sh.chain.length-2].c[0]:null;
+ setTimeout(()=>say(`${prev?prev+"、の "+tail(prev)+"。":""}わんわんは、${dogCard[0]}。${L} から はじまるのは どれかな？`),400);
 }
 function cardHtml(c,opt){const w=c[0];
  return `<div class="sc ${opt.cls||""}"${opt.i!=null?` data-i="${opt.i}"`:""}><div class="em">${c[1]}</div>${opt.word===false?"":`<div class="sw">${opt.hlFirst?`<b>${w[0]}</b>${w.slice(1)}`:w.slice(0,-1)+`<b>${w.slice(-1)}</b>`}</div>`}</div>`}
