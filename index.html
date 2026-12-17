@@ -84,9 +84,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="kata"><svg viewBox="0 0 100 70"><rect x="6" y="12" width="36" height="42" rx="8" fill="#fff" stroke="#1d355733" stroke-width="3"/><text x="24" y="44" font-size="28" text-anchor="middle" fill="#1d3557" font-weight="900">あ</text><path d="M46 33h10l-4-4M56 33l-4 4" stroke="#1d3557" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="60" y="12" width="36" height="42" rx="8" fill="#ff8fc7"/><text x="78" y="44" font-size="28" text-anchor="middle" fill="#1d3557" font-weight="900">ア</text></svg>かたかな</button>
     <button class="mode" data-m="tsumiki"><svg viewBox="0 0 100 70"><g transform="translate(22 4)"><rect width="56" height="56" fill="#fff" stroke="#1d355733" stroke-width="2"/><polygon points="0,0 28,0 28,28" fill="#d64545"/><polygon points="0,0 0,28 28,28" fill="#fff"/><polygon points="28,0 56,0 56,28" fill="#1f7ac9"/><polygon points="28,0 28,28 56,28" fill="#f2d000"/><rect x="0" y="28" width="28" height="28" fill="#f2d000"/><polygon points="28,28 56,28 56,56" fill="#d64545"/><path d="M0 28h56M28 0v56" stroke="#1d355722" stroke-width="1.5"/></g></svg>つみき</button>
     <button class="mode" data-m="shiri"><svg viewBox="0 0 100 70"><rect x="6" y="10" width="34" height="46" rx="6" fill="#fff" stroke="#c98a4b" stroke-width="3"/><circle cx="23" cy="28" r="9" fill="#ef476f"/><path d="M23 19q2-5 6-6" stroke="#6b3e1e" stroke-width="2.5" fill="none"/><text x="23" y="50" font-size="10" text-anchor="middle" fill="#1d3557" font-weight="900">りんご</text><path d="M44 33h10l-4-4M54 33l-4 4" stroke="#1d3557" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="60" y="10" width="34" height="46" rx="6" fill="#fff" stroke="#ffd23f" stroke-width="3"/><circle cx="77" cy="28" r="10" fill="#5a4a42"/><circle cx="77" cy="30" r="6" fill="#c9b8a8"/><text x="77" y="50" font-size="10" text-anchor="middle" fill="#1d3557" font-weight="900">ごりら</text></svg>しりとり</button>
+    <button class="mode" data-m="mole"><svg viewBox="0 0 100 70"><ellipse cx="50" cy="60" rx="36" ry="9" fill="#5a3e2b"/><path d="M28 60V38a22 22 0 0144 0v22z" fill="#8d6748"/><ellipse cx="50" cy="46" rx="13" ry="10" fill="#e0b48a"/><circle cx="42" cy="34" r="3" fill="#1d1d1f"/><circle cx="58" cy="34" r="3" fill="#1d1d1f"/><ellipse cx="50" cy="42" rx="5" ry="3.5" fill="#ff7096"/><rect x="66" y="6" width="26" height="12" rx="4" fill="#ef476f" transform="rotate(25 79 12)"/><rect x="74" y="16" width="5" height="22" rx="2" fill="#9c6644" transform="rotate(25 76 27)"/></svg>もぐら</button>
+    <button class="mode" data-m="diff"><svg viewBox="0 0 100 70"><rect x="4" y="10" width="44" height="48" rx="6" fill="#9be0ff"/><rect x="52" y="10" width="44" height="48" rx="6" fill="#9be0ff"/><rect x="4" y="44" width="44" height="14" fill="#5cc46b"/><rect x="52" y="44" width="44" height="14" fill="#5cc46b"/><circle cx="36" cy="22" r="6" fill="#ffd23f"/><circle cx="84" cy="22" r="6" fill="#f78c1f"/><circle cx="18" cy="40" r="7" fill="#ef476f"/><circle cx="66" cy="40" r="7" fill="#ef476f"/><circle cx="84" cy="22" r="11" fill="none" stroke="#ef476f" stroke-width="3"/></svg>まちがいさがし</button>
   </div>
   <button class="easybtn" id="easybtn">かんたん モード</button>
-  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v17</small></p>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v18</small></p>
 </section>
 
 <style>
@@ -142,6 +144,26 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .tile:nth-child(3n+2){background:#ff8fc7;box-shadow:0 6px 0 #d1609a}.tile:nth-child(3n){background:#9be0ff;box-shadow:0 6px 0 #4fa8d0}
 .tile:active{transform:translateY(4px)}
 .tile.used{visibility:hidden}
+.mw{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+.mtop{display:flex;align-items:center;width:min(90vw,560px)}
+.tbar{flex:1;height:18px;background:#ffffff66;border-radius:9px;overflow:hidden}.tbar i{display:block;height:100%;width:100%;background:var(--sun);border-radius:9px}
+.mcount{margin-left:14px;min-width:64px;text-align:center;background:#fff;border-radius:16px;padding:4px 12px;font-size:28px;box-shadow:0 4px 0 #0002}
+.mg{display:grid;grid-template-columns:repeat(3,min(26vw,19vh));grid-gap:min(3vw,3vh)}
+.mh{position:relative;width:min(26vw,19vh);height:min(26vw,19vh)}
+.mwin{position:absolute;left:6%;right:6%;top:0;bottom:16%;overflow:hidden}
+.mo{position:absolute;left:0;right:0;bottom:0;height:100%;transform:translateY(105%);transition:transform .16s ease-out;cursor:pointer}
+.mo.up{transform:translateY(8%)}
+.mo svg{width:100%;height:100%;display:block}
+.mo .mdog,.mo.dog .mol{display:none}.mo.dog .mdog{display:block}
+.mo .ex{display:none}.mo.hit .ex{display:inline}.mo.hit .eo{display:none}
+.mound{position:absolute;left:-4%;right:-4%;bottom:2%;height:30%;background:#5a3e2b;border-radius:50%;box-shadow:inset 0 6px 0 #3d2a1d;z-index:-1}
+.mwin{z-index:1}
+.dfw{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+.dfw.land{flex-direction:row}
+.scene{width:min(92vw,62vh);height:auto;border-radius:18px;box-shadow:0 0 0 6px #fff,0 8px 0 6px #0002;cursor:pointer}
+.dfw.land .scene{width:min(46vw,100vh)}
+.mk{animation:popin .3s}
+.hint{animation:glow .5s 4 alternate}
 .shiri{justify-content:space-around}
 .chain,.hand{display:flex;align-items:center;justify-content:center}
 .sc{background:#fff;border-radius:22px;box-shadow:0 6px 0 #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;border:5px solid #fff}
@@ -233,7 +255,7 @@ function onP(el,kind,f){
 }
 function tap(el,f){if(window.PointerEvent){el.addEventListener("click",f);return}let tm=0;el.addEventListener("touchend",e=>{if(e.cancelable)e.preventDefault();tm=Date.now();f(e)},{passive:false});el.addEventListener("click",e=>{if(Date.now()-tm>600)f(e)})}
 const $=s=>document.querySelector(s);
-const GOALS={color:5,count:5,count2:5,shape:5,maze:3,maze2:3,puzzle:3,word:5,qty:6,kata:6,tsumiki:5,shiri:6};
+const GOALS={color:5,count:5,count2:5,shape:5,maze:3,maze2:3,puzzle:3,word:5,qty:6,kata:6,tsumiki:5,shiri:6,mole:1,diff:3};
 const isMaze=()=>mode==="maze"||mode==="maze2";
 const COLORS=[["あか","#ef476f"],["あお","#118ab2"],["きいろ","#ffd23f"],["みどり","#06a77d"],["ぴんく","#ff8fc7"],["むらさき","#8e5bd6"],["おれんじ","#f78c1f"]];
 const SHAPES={
@@ -772,10 +794,115 @@ function shiriTap(e){
  }
 }
 
+/* ---- whack-a-mole ---- */
+const MOLE='<svg viewBox="0 0 100 100"><ellipse cx="22" cy="92" rx="10" ry="7" fill="#ffb3a7"/><ellipse cx="78" cy="92" rx="10" ry="7" fill="#ffb3a7"/><path d="M14 100V52a36 36 0 0172 0v48z" fill="#8d6748"/><ellipse cx="50" cy="68" rx="24" ry="19" fill="#e0b48a"/><g class="eo"><circle cx="37" cy="46" r="5.5" fill="#1d1d1f"/><circle cx="63" cy="46" r="5.5" fill="#1d1d1f"/><circle cx="39" cy="44" r="1.8" fill="#fff"/><circle cx="65" cy="44" r="1.8" fill="#fff"/></g><g class="ex" stroke="#1d1d1f" stroke-width="3.5" stroke-linecap="round"><path d="M32 41l10 10M42 41L32 51M58 41l10 10M68 41L58 51"/></g><ellipse cx="50" cy="60" rx="8" ry="6" fill="#ff7096"/><path d="M50 66v5M43 72q7 5 14 0" stroke="#5a3e2b" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M26 62l-14-3M26 68l-14 2M74 62l14-3M74 68l14 2" stroke="#5a3e2b" stroke-width="1.6"/></svg>';
+let ml;
+function moleRound(){
+ $("#stars").style.visibility="hidden";
+ const dog=$("#dal svg").outerHTML;
+ $("#board").innerHTML=`<div class="mw"><div class="mtop"><div class="tbar"><i id="tfill"></i></div><div class="mcount" id="mcount">0</div></div><div class="mg">${Array.from({length:9},(_,i)=>`<div class="mh"><div class="mwin"><div class="mo" data-h="${i}"><div class="mol">${MOLE}</div><div class="mdog">${dog}</div></div></div><div class="mound"></div></div>`).join("")}</div></div>`;
+ ml={hits:0,miss:0,dur:30000,on:true,busy:{},g:Math.random()};const g=ml.g;
+ setAsk("もぐらを たたこう！");setTimeout(()=>say("もぐらを たたこう！ わんわんは たたかないでね"),400);
+ setTimeout(()=>{if(!moleLive(g))return;ml.t0=Date.now();moleTick(g);moleSpawn(g)},2600);
+}
+const moleLive=g=>ml&&ml.on&&ml.g===g&&mode==="mole"&&$("#play").classList.contains("on");
+function moleTick(g){if(!moleLive(g))return;const e=(Date.now()-ml.t0)/ml.dur;$("#tfill").style.width=Math.max(0,100-e*100)+"%";
+ if(e>=1){moleEnd();return}requestAnimationFrame(()=>moleTick(g))}
+function moleSpawn(g){
+ if(!moleLive(g))return;
+ const e=Math.min(1,(Date.now()-ml.t0)/ml.dur),freeH=[...Array(9).keys()].filter(i=>!ml.busy[i]);
+ if(freeH.length){
+  const h=freeH[rnd(freeH.length)],el=document.querySelector(`.mo[data-h="${h}"]`),isDog=e>.15&&Math.random()<.22;
+  ml.busy[h]=1;el.className="mo up"+(isDog?" dog":"");el.dataset.hit="";
+  setTimeout(()=>{if(!el.dataset.hit)el.classList.remove("up");setTimeout(()=>{ml.busy[h]=0},250)},1500-850*e);
+ }
+ setTimeout(()=>moleSpawn(g),(950-500*e)*(.7+Math.random()*.6));
+}
+function moleTap(e){
+ const el=e.target.closest&&e.target.closest(".mo.up");if(!el||el.dataset.hit||!ml.t0)return;
+ el.dataset.hit="1";
+ if(el.classList.contains("dog")){ml.miss++;boop();say("わんわんは たたかないで！");el.classList.add("no")}
+ else{ml.hits++;popSnd();el.classList.add("hit");$("#mcount").textContent=ml.hits;const r=el.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/3,"#ffd23f")}
+ setTimeout(()=>el.classList.remove("up"),380);
+}
+function moleEnd(){
+ ml.on=false;let best=0;try{best=+localStorage.getItem("fusen-mole")||0;if(ml.hits>best)localStorage.setItem("fusen-mole",ml.hits)}catch(x){}
+ const rec=ml.hits>best;
+ show("done");$("#donettl").textContent="おしまい！";$("#bigstars").textContent="";
+ $("#rate").innerHTML=`<b>もぐらを ${ml.hits}ひき たたいたよ</b><span>${rec?"しんきろく！":"きろく "+Math.max(best,ml.hits)+"ひき"}</span>`;$("#rate").hidden=false;
+ fanfare();say(`もぐらを ${ml.hits}ひき たたいたよ！${rec?" しんきろく！":""}`);
+}
+
+/* ---- spot the difference ---- */
+const DCOL=["#ef476f","#ffd23f","#118ab2","#8e5bd6","#f78c1f","#ff8fc7","#06a77d"];
+function sceneItems(){
+ const c=()=>DCOL[rnd(DCOL.length)];
+ return [
+  {k:"sun",b:[156,8,32,32],col:["#ffd23f","#f78c1f"][rnd(2)],d:o=>`<circle cx="172" cy="24" r="13" fill="${o.col}"/><g stroke="${o.col}" stroke-width="3" stroke-linecap="round"><path d="M172 4v-3M172 44v3M152 24h-3M192 24h3M158 10l-2-2M186 38l2 2M186 10l2-2M158 38l-2 2"/></g>`},
+  {k:"cloud",b:[22,12,40,22],nocol:1,d:o=>`<g fill="#fff"><circle cx="34" cy="26" r="9"/><circle cx="46" cy="21" r="11"/><circle cx="56" cy="27" r="8"/><rect x="30" y="26" width="30" height="8" rx="4"/></g>`},
+  {k:"cloud2",b:[96,8,34,18],nocol:1,d:o=>`<g fill="#fff"><circle cx="106" cy="18" r="7"/><circle cx="116" cy="15" r="9"/><rect x="100" y="18" width="26" height="7" rx="3.5"/></g>`},
+  {k:"bird",b:[80,26,20,12],nocol:1,d:o=>`<path d="M82 32q4-5 8 0q4-5 8 0" stroke="#1d3557" stroke-width="2.2" fill="none" stroke-linecap="round"/>`},
+  {k:"house",b:[22,58,54,42],col:c(),d:o=>`<rect x="24" y="60" width="50" height="40" fill="${o.col}"/>`},
+  {k:"roof",b:[16,34,66,28],col:c(),d:o=>`<polygon points="18,62 49,36 80,62" fill="${o.col}"/>`},
+  {k:"door",b:[42,76,16,24],col:c(),d:o=>`<rect x="44" y="78" width="12" height="22" rx="5" fill="${o.col}"/><circle cx="53" cy="90" r="1.3" fill="#1d3557"/>`},
+  {k:"win",b:[27,66,14,14],nocol:1,d:o=>`<rect x="29" y="68" width="10" height="10" fill="#9be0ff" stroke="#fff" stroke-width="1.5"/>`},
+  {k:"trunk",b:[116,70,14,32],nocol:1,always:1,d:o=>`<rect x="119" y="70" width="8" height="32" fill="#8d6748"/>`},
+  {k:"crown",b:[100,36,46,44],col:"#2b9348",d:o=>`<circle cx="123" cy="58" r="21" fill="${o.col}"/>`},
+  {k:"apple1",b:[108,46,10,10],col:"#ef233c",d:o=>`<circle cx="113" cy="51" r="3.6" fill="${o.col}"/>`},
+  {k:"apple2",b:[128,56,10,10],col:"#ef233c",d:o=>`<circle cx="133" cy="61" r="3.6" fill="${o.col}"/>`},
+  {k:"apple3",b:[116,64,10,10],col:"#ef233c",d:o=>`<circle cx="121" cy="69" r="3.6" fill="${o.col}"/>`},
+  {k:"balloon",b:[160,44,20,40],col:c(),d:o=>`<path d="M170 64q-3 10 2 20" stroke="#fff" stroke-width="1.2" fill="none"/><ellipse cx="170" cy="54" rx="8" ry="10" fill="${o.col}"/>`},
+  {k:"flower1",b:[86,100,18,22],col:c(),d:o=>flower(95,110,o.col)},
+  {k:"flower2",b:[142,104,18,22],col:c(),d:o=>flower(151,114,o.col)},
+  {k:"flower3",b:[176,98,18,22],col:c(),d:o=>flower(185,108,o.col)},
+  {k:"bfly",b:[54,108,18,14],col:c(),d:o=>`<g fill="${o.col}"><ellipse cx="59" cy="113" rx="5" ry="4"/><ellipse cx="67" cy="113" rx="5" ry="4"/><ellipse cx="60" cy="119" rx="3.5" ry="3"/><ellipse cx="66" cy="119" rx="3.5" ry="3"/></g><rect x="62.3" y="110" width="1.4" height="12" fill="#1d3557"/>`},
+  {k:"ball",b:[10,112,16,16],col:c(),d:o=>`<circle cx="18" cy="120" r="7" fill="${o.col}"/><path d="M11 120h14" stroke="#fff" stroke-width="2"/>`}
+ ];
+}
+function flower(x,y,col){return `<path d="M${x} ${y}v12" stroke="#2b9348" stroke-width="2"/><g fill="${col}"><circle cx="${x}" cy="${y-5}" r="3.6"/><circle cx="${x+5}" cy="${y}" r="3.6"/><circle cx="${x}" cy="${y+5}" r="3.6"/><circle cx="${x-5}" cy="${y}" r="3.6"/></g><circle cx="${x}" cy="${y}" r="2.6" fill="#ffd23f"/>`}
+function sceneSvg(items,id){
+ return `<svg id="${id}" class="scene" viewBox="0 0 200 140"><rect width="200" height="140" fill="#bfe9ff"/><rect y="100" width="200" height="40" fill="#7ed37f"/>${items.map(o=>o.hide?"":o.d(o)).join("")}<g class="marks"></g></svg>`;
+}
+let df;
+function diffRound(){
+ const A=sceneItems(),n=[3,4,5][Math.min(score,2)];
+ const H=A.find(o=>o.k==="house"),D=A.find(o=>o.k==="door"),Rf=A.find(o=>o.k==="roof");
+ while(D.col===H.col)D.col=DCOL[rnd(DCOL.length)];while(Rf.col===H.col)Rf.col=DCOL[rnd(DCOL.length)];
+ const B=A.map(o=>Object.assign({},o));
+ const cand=shuffle(B.filter(o=>!o.always)).slice(0,n);
+ cand.forEach(o=>{
+  if(o.nocol||Math.random()<.4)o.hide=true;
+  else{const hc=B.find(q=>q.k==="house").col,dc=B.find(q=>q.k==="door").col;const others=DCOL.concat(["#2b9348","#ef233c"]).filter(x=>x!==o.col&&!((o.k==="door"||o.k==="roof")&&x===hc)&&!(o.k==="house"&&x===dc));o.col=others[rnd(others.length)];if(o.k==="crown")o.col="#a7c957"}
+ });
+ df={diffs:cand.map(o=>o.b),found:[],wrong:0};
+ const land=$("#board").clientWidth>$("#board").clientHeight*1.2;
+ $("#board").innerHTML=`<div class="dfw ${land?"land":""}">${sceneSvg(A,"scA")}${sceneSvg(B,"scB")}</div>`;
+ diffAsk(land);
+}
+function diffAsk(land){const left=df.diffs.length-df.found.length;
+ setAsk(`ちがうところ あと ${left}つ`)}
+function diffTap(e){
+ const sv=e.target.closest&&e.target.closest("svg.scene");if(!sv)return;
+ const r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*200,y=(e.clientY-r.top)/r.height*140;
+ const pad=6,i=df.diffs.findIndex((b,j)=>df.found.indexOf(j)<0&&x>=b[0]-pad&&x<=b[0]+b[2]+pad&&y>=b[1]-pad&&y<=b[1]+b[3]+pad);
+ if(i>=0){
+  df.found.push(i);df.wrong=0;const b=df.diffs[i],cx=b[0]+b[2]/2,cy=b[1]+b[3]/2,rad=Math.max(b[2],b[3])/2+5;
+  document.querySelectorAll(".scene .marks").forEach(m=>m.insertAdjacentHTML("beforeend",`<circle class="mk" cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="#ef476f" stroke-width="3"/>`));
+  chime();burstAt(e.clientX,e.clientY,"#ef476f");
+  if(df.found.length===df.diffs.length){fanfare();say(`ぜんぶ みつけたね！ ${PRAISE[rnd(5)]}`);win(round)}
+  else{say(`みつけた！ あと ${df.diffs.length-df.found.length}つ`);diffAsk()}
+ }else{
+  boop();df.wrong++;
+  if(df.wrong>=3){df.wrong=0;const j=df.diffs.findIndex((_,k)=>df.found.indexOf(k)<0),b=df.diffs[j];
+   document.querySelectorAll(".scene .marks").forEach(m=>m.insertAdjacentHTML("beforeend",`<circle class="hint" cx="${b[0]+b[2]/2}" cy="${b[1]+b[3]/2}" r="${Math.max(b[2],b[3])/2+12}" fill="#ffd23f55"/>`));
+   say("ひかっている ところを よく みてね");setTimeout(()=>document.querySelectorAll(".scene .hint").forEach(h=>h.remove()),2500)}
+ }
+}
+
 /* ---- board events ---- */
 const B=$("#board");
 onP(B,"down",e=>{if(busy)return;audio();try{if(e.pointerId!=null&&B.setPointerCapture)B.setPointerCapture(e.pointerId)}catch(x){}
- if(isMaze()){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e);else if(mode==="word")wordTap(e);else if(mode==="qty")qtyTap(e);else if(mode==="kata")kataTap(e);else if(mode==="tsumiki")tsumikiTap(e);else if(mode==="shiri")shiriTap(e)});
+ if(isMaze()){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e);else if(mode==="word")wordTap(e);else if(mode==="qty")qtyTap(e);else if(mode==="kata")kataTap(e);else if(mode==="tsumiki")tsumikiTap(e);else if(mode==="shiri")shiriTap(e);else if(mode==="mole")moleTap(e);else if(mode==="diff")diffTap(e)});
 onP(B,"move",e=>{if(isMaze()&&drag)mazeMove(e);else if(mode==="puzzle")pzMove(e)});
 const up=()=>{drag=false;if(mode==="puzzle")pzUp()};
 onP(B,"up",up);
@@ -785,12 +912,12 @@ if("ResizeObserver" in window){const ro=new ResizeObserver(redraw);ro.observe(B)
 /* ---- flow ---- */
 function round(){
  busy=false;streak=0;
- const isB=isMaze()||mode==="puzzle"||mode==="word"||mode==="qty"||mode==="kata"||mode==="tsumiki"||mode==="shiri";
+ const isB=isMaze()||mode==="puzzle"||mode==="word"||mode==="qty"||mode==="kata"||mode==="tsumiki"||mode==="shiri"||mode==="mole"||mode==="diff";
  $("#field").hidden=isB;$("#board").hidden=!isB;$("#fruit").hidden=true;
  $("#field").style.display=isB?"none":"";
- if(isMaze())mazeRound();else if(mode==="puzzle")puzzleRound();else if(mode==="word")wordRound();else if(mode==="qty")qtyRound();else if(mode==="kata")kataRound();else if(mode==="tsumiki")tsumikiRound();else if(mode==="shiri")shiriRound();else balloonRound();
+ if(isMaze())mazeRound();else if(mode==="puzzle")puzzleRound();else if(mode==="word")wordRound();else if(mode==="qty")qtyRound();else if(mode==="kata")kataRound();else if(mode==="tsumiki")tsumikiRound();else if(mode==="shiri")shiriRound();else if(mode==="mole")moleRound();else if(mode==="diff")diffRound();else balloonRound();
 }
-function start(m){audio();mode=m;goal=GOALS[m];score=0;results=[];streak=0;lastKey=null;mz=pz=null;show("play");stars();requestAnimationFrame(round)}
+function start(m){audio();$("#stars").style.visibility="";if(ml)ml.on=false;mode=m;goal=GOALS[m];score=0;results=[];streak=0;lastKey=null;mz=pz=null;show("play");stars();requestAnimationFrame(round)}
 document.querySelectorAll(".mode").forEach(b=>tap(b,()=>start(b.dataset.m)));
 tap($("#again"),()=>{audio();say($("#ask").dataset.q)});
 tap($("#back"),()=>{try{speechSynthesis.cancel()}catch(e){}busy=true;show("home")});
