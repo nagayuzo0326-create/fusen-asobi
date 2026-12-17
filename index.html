@@ -89,7 +89,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="treasure"><svg viewBox="0 0 100 70"><rect x="14" y="30" width="56" height="34" rx="4" fill="#b5651d"/><path d="M14 30q28-26 56 0z" fill="#d98a3a" transform="rotate(-14 14 30)"/><rect x="38" y="36" width="8" height="10" rx="2" fill="#ffd23f"/><polygon points="78,22 86,32 78,44 70,32" fill="#4fb8f0"/><circle cx="84" cy="56" r="8" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/></svg>たからさがし</button>
   </div>
   <button class="easybtn" id="easybtn">かんたん モード</button>
-  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v19</small></p>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v20</small></p>
 </section>
 
 <style>
@@ -864,12 +864,12 @@ function sceneItems(){
   {k:"cloud",b:[22,12,40,22],nocol:1,d:o=>`<g fill="#fff"><circle cx="34" cy="26" r="9"/><circle cx="46" cy="21" r="11"/><circle cx="56" cy="27" r="8"/><rect x="30" y="26" width="30" height="8" rx="4"/></g>`},
   {k:"cloud2",b:[96,8,34,18],nocol:1,d:o=>`<g fill="#fff"><circle cx="106" cy="18" r="7"/><circle cx="116" cy="15" r="9"/><rect x="100" y="18" width="26" height="7" rx="3.5"/></g>`},
   {k:"bird",b:[80,26,20,12],nocol:1,d:o=>`<path d="M82 32q4-5 8 0q4-5 8 0" stroke="#1d3557" stroke-width="2.2" fill="none" stroke-linecap="round"/>`},
-  {k:"house",b:[22,58,54,42],col:c(),d:o=>`<rect x="24" y="60" width="50" height="40" fill="${o.col}"/>`},
+  {k:"house",nohide:1,b:[22,58,54,42],col:c(),d:o=>`<rect x="24" y="60" width="50" height="40" fill="${o.col}"/>`},
   {k:"roof",b:[16,34,66,28],col:c(),d:o=>`<polygon points="18,62 49,36 80,62" fill="${o.col}"/>`},
   {k:"door",b:[42,76,16,24],col:c(),d:o=>`<rect x="44" y="78" width="12" height="22" rx="5" fill="${o.col}"/><circle cx="53" cy="90" r="1.3" fill="#1d3557"/>`},
   {k:"win",b:[27,66,14,14],nocol:1,d:o=>`<rect x="29" y="68" width="10" height="10" fill="#9be0ff" stroke="#fff" stroke-width="1.5"/>`},
   {k:"trunk",b:[116,70,14,32],nocol:1,always:1,d:o=>`<rect x="119" y="70" width="8" height="32" fill="#8d6748"/>`},
-  {k:"crown",b:[100,36,46,44],col:"#2b9348",d:o=>`<circle cx="123" cy="58" r="21" fill="${o.col}"/>`},
+  {k:"crown",nohide:1,b:[100,36,46,44],col:"#2b9348",d:o=>`<circle cx="123" cy="58" r="21" fill="${o.col}"/>`},
   {k:"apple1",b:[108,46,10,10],col:"#ef233c",d:o=>`<circle cx="113" cy="51" r="3.6" fill="${o.col}"/>`},
   {k:"apple2",b:[128,56,10,10],col:"#ef233c",d:o=>`<circle cx="133" cy="61" r="3.6" fill="${o.col}"/>`},
   {k:"apple3",b:[116,64,10,10],col:"#ef233c",d:o=>`<circle cx="121" cy="69" r="3.6" fill="${o.col}"/>`},
@@ -882,23 +882,92 @@ function sceneItems(){
  ];
 }
 function flower(x,y,col){return `<path d="M${x} ${y}v12" stroke="#2b9348" stroke-width="2"/><g fill="${col}"><circle cx="${x}" cy="${y-5}" r="3.6"/><circle cx="${x+5}" cy="${y}" r="3.6"/><circle cx="${x}" cy="${y+5}" r="3.6"/><circle cx="${x-5}" cy="${y}" r="3.6"/></g><circle cx="${x}" cy="${y}" r="2.6" fill="#ffd23f"/>`}
-function sceneSvg(items,id){
- return `<svg id="${id}" class="scene" viewBox="0 0 200 140"><rect width="200" height="140" fill="#bfe9ff"/><rect y="100" width="200" height="40" fill="#7ed37f"/>${items.map(o=>o.hide?"":o.d(o)).join("")}<g class="marks"></g></svg>`;
+const star5=(x,y,r,col)=>{let p="";for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,q=i%2?r*.45:r;p+=(x+Math.cos(a)*q).toFixed(1)+","+(y+Math.sin(a)*q).toFixed(1)+" "}return `<polygon points="${p}" fill="${col}"/>`};
+const fish=(x,y,col,f)=>`<g transform="translate(${x} ${y}) scale(${f?-1:1} 1)"><path d="M8 0l9-6v12z" fill="${col}"/><ellipse cx="0" cy="0" rx="10" ry="6" fill="${col}"/><circle cx="-5" cy="-1.5" r="1.6" fill="#1d3557"/></g>`;
+const shell=(x,y,col)=>`<path d="M${x-7} ${y+4}a7 7 0 0114 0z" fill="${col}"/><path d="M${x} ${y+4}v-6M${x-4} ${y+4}l-1-5M${x+4} ${y+4}l1-5" stroke="#fff8" stroke-width="1"/>`;
+const pine=(x,y,col)=>`<rect x="${x-2}" y="${y+22}" width="4" height="8" fill="#8d6748"/><polygon points="${x},${y} ${x+13},${y+24} ${x-13},${y+24}" fill="${col}"/><polygon points="${x},${y} ${x+6},${y+11} ${x-6},${y+11}" fill="#fff"/>`;
+function sceneTheme(th){
+ const c=()=>DCOL[rnd(DCOL.length)];
+ if(th==="sea")return {bg:`<rect width="200" height="140" fill="#bfe9ff"/><rect y="72" width="200" height="40" fill="#4fb8f0"/><path d="M0 74q10-4 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".7"/><rect y="110" width="200" height="30" fill="#f6dcb4"/><ellipse cx="168" cy="73" rx="24" ry="6" fill="#f6dcb4"/>`,items:[
+  {k:"sun",b:[8,6,30,30],col:"#ffd23f",d:o=>`<circle cx="22" cy="20" r="12" fill="${o.col}"/>`},
+  {k:"cloud",b:[70,10,40,20],nocol:1,d:o=>`<g fill="#fff"><circle cx="80" cy="22" r="8"/><circle cx="92" cy="17" r="10"/><rect x="76" y="22" width="28" height="7" rx="3.5"/></g>`},
+  {k:"bird",b:[126,16,22,12],nocol:1,d:o=>`<path d="M128 22q4-5 8 0q4-5 8 0" stroke="#1d3557" stroke-width="2.2" fill="none" stroke-linecap="round"/>`},
+  {k:"bird2",b:[44,30,18,10],nocol:1,d:o=>`<path d="M46 35q3-4 6 0q3-4 6 0" stroke="#1d3557" stroke-width="2" fill="none" stroke-linecap="round"/>`},
+  {k:"mast",b:[78,30,4,32],always:1,d:o=>`<rect x="79" y="30" width="2" height="34" fill="#6b3e1e"/>`},
+  {k:"sail",b:[80,30,22,30],col:c(),d:o=>`<polygon points="82,32 82,60 102,60" fill="${o.col}"/>`},
+  {k:"sail2",b:[64,40,16,20],col:c(),d:o=>`<polygon points="78,40 78,60 64,60" fill="${o.col}"/>`},
+  {k:"hull",nohide:1,b:[58,60,46,14],col:c(),d:o=>`<polygon points="58,62 104,62 96,74 66,74" fill="${o.col}"/>`},
+  {k:"palm",nohide:1,b:[158,30,34,40],col:"#2b9348",d:o=>`<path d="M168 70q-2-20 4-34" stroke="#8d6748" stroke-width="4" fill="none"/><g fill="${o.col}"><ellipse cx="162" cy="36" rx="12" ry="4" transform="rotate(20 162 36)"/><ellipse cx="182" cy="36" rx="12" ry="4" transform="rotate(-20 182 36)"/><ellipse cx="172" cy="32" rx="4" ry="11"/></g>`},
+  {k:"coco",b:[168,36,12,10],col:"#8d6748",d:o=>`<circle cx="171" cy="41" r="3" fill="${o.col}"/><circle cx="177" cy="41" r="3" fill="${o.col}"/>`},
+  {k:"fish1",b:[22,84,32,16],col:c(),d:o=>fish(36,92,o.col)},
+  {k:"fish2",b:[104,88,32,16],col:c(),d:o=>fish(118,96,o.col,1)},
+  {k:"fish3",b:[150,92,32,16],col:c(),d:o=>fish(164,100,o.col)},
+  {k:"crab",b:[16,114,30,20],col:"#ef476f",d:o=>`<g fill="${o.col}"><ellipse cx="30" cy="124" rx="9" ry="6"/><circle cx="20" cy="118" r="3.5"/><circle cx="40" cy="118" r="3.5"/></g><circle cx="27" cy="121" r="1.4" fill="#1d3557"/><circle cx="33" cy="121" r="1.4" fill="#1d3557"/>`},
+  {k:"shell1",b:[90,118,18,14],col:c(),d:o=>shell(99,124,o.col)},
+  {k:"shell2",b:[138,122,18,14],col:c(),d:o=>shell(147,128,o.col)},
+  {k:"starfish",b:[166,114,22,22],col:"#f78c1f",d:o=>star5(177,125,9,o.col)},
+  {k:"bucket",b:[56,114,18,20],col:c(),d:o=>`<path d="M58 118h14l-2 14h-10z" fill="${o.col}"/><path d="M58 118q7-8 14 0" stroke="${o.col}" stroke-width="1.5" fill="none"/>`}
+ ]};
+ if(th==="night")return {bg:`<rect width="200" height="140" fill="#1d2b53"/><rect y="104" width="200" height="36" fill="#2e5e4e"/>`,items:[
+  {k:"moon",b:[150,8,32,32],col:"#ffd23f",d:o=>`<path d="M172 10a14 14 0 1 0 8 24a11 11 0 1 1-8-24z" fill="${o.col}"/>`},
+  {k:"st1",b:[20,8,16,16],col:"#ffd23f",d:o=>star5(28,16,6,o.col)},
+  {k:"st2",b:[60,22,14,14],col:"#ffd23f",d:o=>star5(67,29,5,o.col)},
+  {k:"st3",b:[104,6,16,16],col:"#ffd23f",d:o=>star5(112,14,6,o.col)},
+  {k:"st4",b:[130,34,14,14],col:"#ffd23f",d:o=>star5(137,41,5,o.col)},
+  {k:"st5",b:[84,40,12,12],col:"#ffd23f",d:o=>star5(90,46,4,o.col)},
+  {k:"house",nohide:1,b:[26,62,52,42],col:c(),d:o=>`<rect x="28" y="64" width="48" height="40" fill="${o.col}"/>`},
+  {k:"roof",b:[20,40,64,26],col:c(),d:o=>`<polygon points="22,66 52,42 82,66" fill="${o.col}"/>`},
+  {k:"w1",b:[32,70,14,14],col:"#ffd23f",d:o=>`<rect x="34" y="72" width="10" height="10" fill="${o.col}"/>`},
+  {k:"w2",b:[58,70,14,14],col:"#ffd23f",d:o=>`<rect x="60" y="72" width="10" height="10" fill="${o.col}"/>`},
+  {k:"door",b:[44,86,16,18],col:c(),d:o=>`<rect x="46" y="88" width="12" height="16" rx="5" fill="${o.col}"/>`},
+  {k:"chimney",b:[66,40,10,16],nocol:1,d:o=>`<rect x="68" y="44" width="7" height="12" fill="#6b3e1e"/>`},
+  {k:"tree",nohide:1,b:[120,52,40,54],col:"#1b6e3a",d:o=>`<rect x="137" y="84" width="6" height="22" fill="#6b3e1e"/><circle cx="140" cy="70" r="18" fill="${o.col}"/>`},
+  {k:"owl",b:[146,58,16,18],col:"#c98a4b",d:o=>`<ellipse cx="154" cy="68" rx="6" ry="8" fill="${o.col}"/><circle cx="152" cy="65" r="2" fill="#fff"/><circle cx="156" cy="65" r="2" fill="#fff"/>`},
+  {k:"lamp",b:[92,62,14,44],col:"#ffd23f",d:o=>`<rect x="98" y="70" width="2.5" height="36" fill="#555"/><circle cx="99" cy="68" r="5" fill="${o.col}"/>`},
+  {k:"cat",b:[168,94,24,16],col:"#1d1d1f",d:o=>`<g fill="${o.col}"><ellipse cx="180" cy="104" rx="9" ry="5"/><circle cx="172" cy="99" r="4.5"/><polygon points="169,96 170,91 173,95"/><polygon points="175,96 174,91 171,95"/></g>`},
+  {k:"fly1",b:[104,90,10,10],col:"#c7f464",d:o=>`<circle cx="109" cy="95" r="2.2" fill="${o.col}"/>`},
+  {k:"fly2",b:[12,110,10,10],col:"#c7f464",d:o=>`<circle cx="17" cy="115" r="2.2" fill="${o.col}"/>`}
+ ]};
+ if(th==="snow")return {bg:`<rect width="200" height="140" fill="#dff1ff"/><path d="M0 96q50-10 100 0t100 0v44H0z" fill="#fff"/>`,items:[
+  {k:"body",b:[66,84,40,40],always:1,d:o=>`<circle cx="86" cy="104" r="19" fill="#fff" stroke="#c8d8e8" stroke-width="1.5"/><circle cx="86" cy="74" r="13" fill="#fff" stroke="#c8d8e8" stroke-width="1.5"/><circle cx="82" cy="72" r="1.6" fill="#1d3557"/><circle cx="90" cy="72" r="1.6" fill="#1d3557"/>`},
+  {k:"hat",b:[72,52,28,14],col:c(),d:o=>`<rect x="78" y="54" width="16" height="9" fill="${o.col}"/><rect x="74" y="62" width="24" height="3" fill="${o.col}"/>`},
+  {k:"nose",b:[84,73,12,8],col:"#f78c1f",d:o=>`<polygon points="86,76 95,77.5 86,79" fill="${o.col}"/>`},
+  {k:"scarf",b:[72,84,28,14],col:c(),d:o=>`<rect x="74" y="85" width="24" height="5" rx="2.5" fill="${o.col}"/><rect x="90" y="88" width="5" height="10" fill="${o.col}"/>`},
+  {k:"btn1",b:[82,96,8,8],col:"#1d3557",d:o=>`<circle cx="86" cy="100" r="2" fill="${o.col}"/>`},
+  {k:"btn2",b:[82,106,8,8],col:"#1d3557",d:o=>`<circle cx="86" cy="110" r="2" fill="${o.col}"/>`},
+  {k:"arm",b:[100,86,18,14],nocol:1,d:o=>`<path d="M104 96l12-8M112 91l3 4" stroke="#6b3e1e" stroke-width="2" stroke-linecap="round"/>`},
+  {k:"pine1",b:[12,52,28,56],col:"#2b9348",d:o=>pine(26,62,o.col)},
+  {k:"pine2",b:[36,64,28,40],col:"#2b9348",d:o=>pine(50,70,o.col)},
+  {k:"house",nohide:1,b:[132,64,44,32],col:c(),d:o=>`<rect x="134" y="70" width="40" height="28" fill="${o.col}"/>`},
+  {k:"roof",b:[126,48,56,24],col:c(),d:o=>`<polygon points="128,72 154,50 180,72" fill="${o.col}"/><path d="M130 70l24-20 24 20" stroke="#fff" stroke-width="3" fill="none"/>`},
+  {k:"hwin",b:[140,76,14,14],col:"#ffd23f",d:o=>`<rect x="142" y="78" width="10" height="10" fill="${o.col}"/>`},
+  {k:"sled",b:[140,110,40,16],col:c(),d:o=>`<rect x="146" y="112" width="28" height="7" rx="2" fill="${o.col}"/><path d="M142 122h34q4 0 4-4" stroke="#6b3e1e" stroke-width="2" fill="none"/>`},
+  {k:"fl1",b:[56,14,10,10],nocol:1,d:o=>`<circle cx="61" cy="19" r="2.6" fill="#fff"/>`},
+  {k:"fl2",b:[110,30,10,10],nocol:1,d:o=>`<circle cx="115" cy="35" r="2.6" fill="#fff"/>`},
+  {k:"fl3",b:[170,22,10,10],nocol:1,d:o=>`<circle cx="175" cy="27" r="2.6" fill="#fff"/>`},
+  {k:"bird",b:[18,120,22,14],col:"#ef476f",d:o=>`<ellipse cx="28" cy="127" rx="7" ry="5" fill="${o.col}"/><circle cx="34" cy="124" r="3.5" fill="${o.col}"/><polygon points="37,124 40,125 37,126" fill="#f78c1f"/>`},
+  {k:"sun",b:[8,4,24,24],col:"#ffd23f",d:o=>`<circle cx="20" cy="16" r="9" fill="${o.col}"/>`}
+ ]};
+ return {bg:`<rect width="200" height="140" fill="#bfe9ff"/><rect y="100" width="200" height="40" fill="#7ed37f"/>`,items:sceneItems()};
+}
+function sceneSvg(items,id,bg){
+ return `<svg id="${id}" class="scene" viewBox="0 0 200 140">${bg}${items.map(o=>o.hide?"":o.d(o)).join("")}<g class="marks"></g></svg>`;
 }
 let df;
 function diffRound(){
- const A=sceneItems(),n=[3,4,5][Math.min(score,2)];
+ if(score===0||!df||!df.themes)df={themes:shuffle(["home","sea","night","snow"])};
+ const TH=sceneTheme(df.themes[score%4]),A=TH.items,n=[3,4,5][Math.min(score,2)];
  const H=A.find(o=>o.k==="house"),D=A.find(o=>o.k==="door"),Rf=A.find(o=>o.k==="roof");
- while(D.col===H.col)D.col=DCOL[rnd(DCOL.length)];while(Rf.col===H.col)Rf.col=DCOL[rnd(DCOL.length)];
+ if(H&&D)while(D.col===H.col)D.col=DCOL[rnd(DCOL.length)];if(H&&Rf)while(Rf.col===H.col)Rf.col=DCOL[rnd(DCOL.length)];
  const B=A.map(o=>Object.assign({},o));
  const cand=shuffle(B.filter(o=>!o.always)).slice(0,n);
  cand.forEach(o=>{
-  if(o.nocol||Math.random()<.4)o.hide=true;
-  else{const hc=B.find(q=>q.k==="house").col,dc=B.find(q=>q.k==="door").col;const others=DCOL.concat(["#2b9348","#ef233c"]).filter(x=>x!==o.col&&!((o.k==="door"||o.k==="roof")&&x===hc)&&!(o.k==="house"&&x===dc));o.col=others[rnd(others.length)];if(o.k==="crown")o.col="#a7c957"}
+  if(o.nocol||(!o.nohide&&Math.random()<.4))o.hide=true;
+  else{const hq=B.find(q=>q.k==="house"),dq=B.find(q=>q.k==="door"),hc=hq&&hq.col,dc=dq&&dq.col;const others=DCOL.concat(["#2b9348","#ef233c"]).filter(x=>x!==o.col&&!((o.k==="door"||o.k==="roof")&&x===hc)&&!(o.k==="house"&&x===dc));o.col=others[rnd(others.length)];if(o.k==="crown")o.col="#a7c957"}
  });
- df={diffs:cand.map(o=>o.b),found:[],wrong:0};
+ df.diffs=cand.map(o=>o.b);df.found=[];df.wrong=0;
  const land=$("#board").clientWidth>$("#board").clientHeight*1.2;
- $("#board").innerHTML=`<div class="dfw ${land?"land":""}">${sceneSvg(A,"scA")}${sceneSvg(B,"scB")}</div>`;
+ $("#board").innerHTML=`<div class="dfw ${land?"land":""}">${sceneSvg(A,"scA",TH.bg)}${sceneSvg(B,"scB",TH.bg)}</div>`;
  diffAsk(land);
 }
 function diffAsk(land){const left=df.diffs.length-df.found.length;
