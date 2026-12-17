@@ -86,9 +86,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="shiri"><svg viewBox="0 0 100 70"><rect x="6" y="10" width="34" height="46" rx="6" fill="#fff" stroke="#c98a4b" stroke-width="3"/><circle cx="23" cy="28" r="9" fill="#ef476f"/><path d="M23 19q2-5 6-6" stroke="#6b3e1e" stroke-width="2.5" fill="none"/><text x="23" y="50" font-size="10" text-anchor="middle" fill="#1d3557" font-weight="900">りんご</text><path d="M44 33h10l-4-4M54 33l-4 4" stroke="#1d3557" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="60" y="10" width="34" height="46" rx="6" fill="#fff" stroke="#ffd23f" stroke-width="3"/><circle cx="77" cy="28" r="10" fill="#5a4a42"/><circle cx="77" cy="30" r="6" fill="#c9b8a8"/><text x="77" y="50" font-size="10" text-anchor="middle" fill="#1d3557" font-weight="900">ごりら</text></svg>しりとり</button>
     <button class="mode" data-m="mole"><svg viewBox="0 0 100 70"><ellipse cx="50" cy="60" rx="36" ry="9" fill="#5a3e2b"/><path d="M28 60V38a22 22 0 0144 0v22z" fill="#8d6748"/><ellipse cx="50" cy="46" rx="13" ry="10" fill="#e0b48a"/><circle cx="42" cy="34" r="3" fill="#1d1d1f"/><circle cx="58" cy="34" r="3" fill="#1d1d1f"/><ellipse cx="50" cy="42" rx="5" ry="3.5" fill="#ff7096"/><rect x="66" y="6" width="26" height="12" rx="4" fill="#ef476f" transform="rotate(25 79 12)"/><rect x="74" y="16" width="5" height="22" rx="2" fill="#9c6644" transform="rotate(25 76 27)"/></svg>もぐら</button>
     <button class="mode" data-m="diff"><svg viewBox="0 0 100 70"><rect x="4" y="10" width="44" height="48" rx="6" fill="#9be0ff"/><rect x="52" y="10" width="44" height="48" rx="6" fill="#9be0ff"/><rect x="4" y="44" width="44" height="14" fill="#5cc46b"/><rect x="52" y="44" width="44" height="14" fill="#5cc46b"/><circle cx="36" cy="22" r="6" fill="#ffd23f"/><circle cx="84" cy="22" r="6" fill="#f78c1f"/><circle cx="18" cy="40" r="7" fill="#ef476f"/><circle cx="66" cy="40" r="7" fill="#ef476f"/><circle cx="84" cy="22" r="11" fill="none" stroke="#ef476f" stroke-width="3"/></svg>まちがいさがし</button>
+    <button class="mode" data-m="treasure"><svg viewBox="0 0 100 70"><rect x="14" y="30" width="56" height="34" rx="4" fill="#b5651d"/><path d="M14 30q28-26 56 0z" fill="#d98a3a" transform="rotate(-14 14 30)"/><rect x="38" y="36" width="8" height="10" rx="2" fill="#ffd23f"/><polygon points="78,22 86,32 78,44 70,32" fill="#4fb8f0"/><circle cx="84" cy="56" r="8" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/></svg>たからさがし</button>
   </div>
   <button class="easybtn" id="easybtn">かんたん モード</button>
-  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v18</small></p>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v19</small></p>
 </section>
 
 <style>
@@ -144,6 +145,27 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .tile:nth-child(3n+2){background:#ff8fc7;box-shadow:0 6px 0 #d1609a}.tile:nth-child(3n){background:#9be0ff;box-shadow:0 6px 0 #4fa8d0}
 .tile:active{transform:translateY(4px)}
 .tile.used{visibility:hidden}
+.trw{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.trbar{display:flex;margin-bottom:10px}
+.slot2{width:44px;height:44px;margin:0 5px;border-radius:12px;border:3px dashed #ffffffcc;background:#ffffff40;padding:4px}
+.slot2.got{border:3px solid #fff;background:#fff;animation:popin .4s}
+.slot2 svg{width:100%;height:100%;display:block}
+.room{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 0 0 6px #fff,0 8px 0 6px #0002;perspective:900px}
+#play.full #board{position:fixed;top:0;right:0;bottom:0;left:0;margin:0;z-index:0}
+#play.full .top{position:relative;z-index:5}#play.full .stars{visibility:hidden}
+.room.full{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:0;box-shadow:none}
+.room.full .trbar{position:absolute;left:0;right:0;justify-content:center;top:max(96px,calc(env(safe-area-inset-top) + 92px));z-index:4}
+.rin{position:absolute;left:0;right:0}
+.slot2{box-shadow:0 3px 0 #0002}
+.rb{position:absolute;top:0;left:0;width:100%;height:100%}
+.spot{position:absolute;cursor:pointer;transition:transform .5s ease-in-out;z-index:2}
+.spot svg,.gem svg{width:100%;height:100%;display:block}
+.door-l{transform-origin:0 50%}.door-r{transform-origin:100% 50%}
+.door-l.open{transform:rotateY(-105deg)}.door-r.open{transform:rotateY(105deg)}
+.slide-l.open{transform:translate(-80%,-6%) rotate(-6deg)}.slide-r.open{transform:translate(80%,-6%) rotate(6deg)}
+.lift{transform-origin:50% 0}.lift.open{transform:translateY(-70%) rotate(-10deg)}
+.gem{position:absolute;z-index:1;opacity:.0;transform:scale(.4);transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.gem.show{opacity:1;transform:scale(1.25)}
 .mw{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
 .mtop{display:flex;align-items:center;width:min(90vw,560px)}
 .tbar{flex:1;height:18px;background:#ffffff66;border-radius:9px;overflow:hidden}.tbar i{display:block;height:100%;width:100%;background:var(--sun);border-radius:9px}
@@ -255,7 +277,7 @@ function onP(el,kind,f){
 }
 function tap(el,f){if(window.PointerEvent){el.addEventListener("click",f);return}let tm=0;el.addEventListener("touchend",e=>{if(e.cancelable)e.preventDefault();tm=Date.now();f(e)},{passive:false});el.addEventListener("click",e=>{if(Date.now()-tm>600)f(e)})}
 const $=s=>document.querySelector(s);
-const GOALS={color:5,count:5,count2:5,shape:5,maze:3,maze2:3,puzzle:3,word:5,qty:6,kata:6,tsumiki:5,shiri:6,mole:1,diff:3};
+const GOALS={color:5,count:5,count2:5,shape:5,maze:3,maze2:3,puzzle:3,word:5,qty:6,kata:6,tsumiki:5,shiri:6,mole:1,diff:3,treasure:3};
 const isMaze=()=>mode==="maze"||mode==="maze2";
 const COLORS=[["あか","#ef476f"],["あお","#118ab2"],["きいろ","#ffd23f"],["みどり","#06a77d"],["ぴんく","#ff8fc7"],["むらさき","#8e5bd6"],["おれんじ","#f78c1f"]];
 const SHAPES={
@@ -899,25 +921,108 @@ function diffTap(e){
  }
 }
 
+/* ---- treasure hunt ---- */
+const GEMS=[
+ ["ほうせき",'<polygon points="50,8 88,38 50,94 12,38" fill="#4fb8f0"/><polygon points="50,8 70,38 50,94 30,38" fill="#9be0ff"/><path d="M12 38h76" stroke="#118ab2" stroke-width="3"/>'],
+ ["きんか",'<circle cx="50" cy="50" r="40" fill="#ffd23f" stroke="#e0a800" stroke-width="6"/><polygon points="50,26 56,44 75,44 60,55 66,73 50,62 34,73 40,55 25,44 44,44" fill="#e0a800"/>'],
+ ["おうかん",'<path d="M12 74L18 30l18 20L50 20l14 30 18-20 6 44z" fill="#ffd23f" stroke="#e0a800" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="60" r="6" fill="#ef476f"/><circle cx="30" cy="62" r="4.5" fill="#4fb8f0"/><circle cx="70" cy="62" r="4.5" fill="#06a77d"/>'],
+ ["ゆびわ",'<circle cx="50" cy="60" r="28" fill="none" stroke="#ffd23f" stroke-width="10"/><polygon points="50,8 64,22 50,36 36,22" fill="#ff8fc7"/>'],
+ ["ほし",'<polygon points="50,6 62,38 96,38 68,58 79,92 50,72 21,92 32,58 4,38 38,38" fill="#ffd23f" stroke="#e0a800" stroke-width="4" stroke-linejoin="round"/>']
+];
+const gemSvg=g=>`<svg viewBox="0 0 100 100">${g[1]}</svg>`;
+/* hiding places: x,y,w,h in % of the room, how it opens, where the treasure sits */
+const SPOTS=[
+ {k:"curtain",x:37,y:7,w:13,h:36,op:"slide-l",t:[45,30]},
+ {k:"doorL",x:4.5,y:14,w:10.5,h:62,op:"door-l",t:[10,62]},
+ {k:"doorR",x:15,y:14,w:10.5,h:62,op:"door-r",t:[20,40]},
+ {k:"frame",x:63,y:12,w:12,h:16,op:"lift",t:[69,20]},
+ {k:"drawer1",x:77,y:47,w:18,h:13,op:"slide-r",t:[83,53.5]},
+ {k:"drawer2",x:77,y:62,w:18,h:13,op:"slide-r",t:[83,68.5]},
+ {k:"cush1",x:34,y:54,w:12,h:12,op:"slide-l",t:[40,62]},
+ {k:"cush2",x:47,y:54,w:12,h:12,op:"slide-r",t:[53,62]},
+ {k:"plant",x:64,y:58,w:9,h:30,op:"slide-r",t:[68.5,82]},
+ {k:"lid",x:7,y:80,w:18,h:7,op:"lift",t:[16,90]},
+ {k:"rug",x:30,y:86,w:28,h:11,op:"slide-r",t:[40,91.5]},
+ {k:"books",x:76,y:84,w:11,h:13,op:"slide-r",t:[81.5,90.5]}
+];
+function coverSvg(k,c){
+ const v=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${b}</svg>`;
+ switch(k){
+  case "curtain":return v(40,100,`<rect width="40" height="100" fill="${c.cur}"/><path d="M8 0v100M18 0v100M28 0v100" stroke="#0002" stroke-width="3"/><rect y="0" width="40" height="6" fill="#0002"/>`);
+  case "doorL":case "doorR":return v(40,100,`<rect width="40" height="100" fill="#d29a5c" stroke="#9c6644" stroke-width="2"/><rect x="6" y="8" width="28" height="38" rx="2" fill="none" stroke="#9c6644" stroke-width="2"/><rect x="6" y="54" width="28" height="38" rx="2" fill="none" stroke="#9c6644" stroke-width="2"/><circle cx="${k==="doorL"?34:6}" cy="50" r="3" fill="#ffd23f"/>`);
+  case "frame":return v(60,80,`<rect width="60" height="80" fill="#9c6644"/><rect x="6" y="6" width="48" height="68" fill="#bfe9ff"/><path d="M6 74L24 44l12 16 8-10 10 24z" fill="#5cc46b"/><circle cx="44" cy="22" r="6" fill="#ffd23f"/>`);
+  case "drawer1":case "drawer2":return v(90,65,`<rect width="90" height="65" rx="4" fill="#c98a4b" stroke="#9c6644" stroke-width="3"/><rect x="33" y="27" width="24" height="9" rx="4.5" fill="#6b3e1e"/>`);
+  case "cush1":case "cush2":return v(60,60,`<rect x="2" y="2" width="56" height="56" rx="14" fill="${c.cush}"/><circle cx="30" cy="30" r="4" fill="#0002"/>`);
+  case "plant":return v(45,150,`<g fill="#2b9348"><ellipse cx="14" cy="40" rx="10" ry="26" transform="rotate(-20 14 40)"/><ellipse cx="31" cy="40" rx="10" ry="26" transform="rotate(20 31 40)"/><ellipse cx="22" cy="32" rx="10" ry="30"/></g><path d="M4 80h37l-5 68H9z" fill="#d1603d"/><rect x="2" y="76" width="41" height="10" rx="3" fill="#b5502f"/>`);
+  case "lid":return v(90,35,`<rect width="90" height="35" rx="6" fill="${c.lid}"/><rect x="38" y="20" width="14" height="10" rx="2" fill="#ffd23f"/>`);
+  case "rug":return v(140,55,`<rect width="140" height="55" rx="10" fill="${c.rug}"/><rect x="10" y="9" width="120" height="37" rx="6" fill="none" stroke="#fff8" stroke-width="4" stroke-dasharray="8 6"/>`);
+  case "books":return v(55,65,`<rect x="2" y="44" width="50" height="19" rx="2" fill="#118ab2"/><rect x="6" y="24" width="44" height="19" rx="2" fill="#ef476f"/><rect x="1" y="4" width="48" height="19" rx="2" fill="#06a77d"/>`);
+ }
+}
+function roomBack(c){
+ return `<svg class="rb" viewBox="0 0 100 100" preserveAspectRatio="none">
+ <rect width="100" height="100" fill="${c.wall}"/><rect y="80" width="100" height="20" fill="#d8b48a"/><path d="M0 80h100" stroke="#b08a5f" stroke-width=".6"/>
+ <rect x="37" y="8" width="24" height="34" fill="#9be0ff" stroke="#fff" stroke-width="1.4"/><path d="M49 8v34M37 25h24" stroke="#fff" stroke-width="1"/><circle cx="55" cy="15" r="3" fill="#ffd23f"/>
+ <rect x="3.5" y="12" width="23" height="66" fill="#9c6644"/><rect x="4.5" y="14" width="21" height="62" fill="#4a3428"/><path d="M4.5 45h21" stroke="#6b4a36" stroke-width="1"/>
+ <rect x="76" y="44" width="20" height="36" fill="#9c6644"/><rect x="77" y="47" width="18" height="13" fill="#4a3428"/><rect x="77" y="62" width="18" height="13" fill="#4a3428"/>
+ <path d="M30 56h32v22H30z" fill="${c.sofa}"/><rect x="28" y="64" width="36" height="16" rx="3" fill="${c.sofa}"/><rect x="26" y="60" width="5" height="20" rx="2.5" fill="${c.sofa}"/><rect x="61" y="60" width="5" height="20" rx="2.5" fill="${c.sofa}"/><path d="M30 66h32" stroke="#0002" stroke-width=".8"/>
+ <rect x="8" y="86" width="16" height="11" rx="1.5" fill="${c.lid}"/><rect x="9" y="86" width="14" height="4" fill="#0002"/>
+ </svg>`;
+}
+const ROOMC=[{wall:"#fff3d6",sofa:"#118ab2",cur:"#ff8fc7",cush:"#ffd23f",lid:"#ef476f",rug:"#8e5bd6"},
+ {wall:"#e3f4ff",sofa:"#ef476f",cur:"#06a77d",cush:"#9be0ff",lid:"#f78c1f",rug:"#118ab2"},
+ {wall:"#f2e8ff",sofa:"#06a77d",cur:"#f78c1f",cush:"#ff8fc7",lid:"#118ab2",rug:"#ef476f"}];
+let tr;
+function treasureRound(){
+ const n=[3,4,5][Math.min(score,2)],c=ROOMC[score%3];
+ const where=pick(SPOTS.map((_,i)=>i),n),gems=shuffle(GEMS.slice());
+ tr={n,found:0,hide:{},open:{},got:[]};where.forEach((i,j)=>tr.hide[i]=gems[j%gems.length]);
+ drawTreasure(c);
+ setAsk(`たからものを ${n}こ さがそう！`);
+ setTimeout(()=>say(`ドアを あけたり、ものを どかしたりして、たからものを ${n}こ さがそう！`),400);
+}
+function drawTreasure(c){
+ c=c||tr.c;tr.c=c;tr.open=tr.open||{};
+ const B=$("#board"),W=B.clientWidth,H=B.clientHeight,top=Math.min(150,H*.17),rw=W,rh=H-top,gw=Math.min(rw*.08,rh*.13);
+ B.innerHTML=`<div class="room full" style="background:${c.wall}"><div class="trbar" id="trbar">${Array.from({length:tr.n},(_,i)=>`<span class="slot2${tr.got&&tr.got[i]?" got":""}" id="ts${i}">${tr.got&&tr.got[i]?gemSvg(tr.got[i]):""}</span>`).join("")}</div>
+ <div class="rin" style="top:${top}px;height:${rh}px">${roomBack(c)}
+ ${SPOTS.map((p,i)=>(tr.hide[i]?`<div class="gem${tr.open[i]?" show":""}" id="g${i}" style="left:${p.t[0]/100*rw-gw/2}px;top:${p.t[1]/100*rh-gw/2}px;width:${gw}px;height:${gw}px">${gemSvg(tr.hide[i])}</div>`:"")+
+  `<div class="spot ${p.op}${tr.open[i]?" open":""}" data-s="${i}" style="left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%">${coverSvg(p.k,c)}</div>`).join("")}
+ </div></div>`;
+}
+function treasureTap(e){
+ const sp=e.target.closest&&e.target.closest(".spot");if(!sp||sp.classList.contains("open"))return;
+ const i=+sp.dataset.s;sp.classList.add("open");tr.open[i]=1;tone(300,0,.12,"triangle",.12);tone(420,.08,.12,"triangle",.1);
+ const g=tr.hide[i];
+ if(g){const el=$("#g"+i);
+  setTimeout(()=>{el.classList.add("show");chime();const r=el.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2,"#ffd23f");
+   tr.got=tr.got||[];tr.got[tr.found]=g;const slot=$("#ts"+tr.found);tr.found++;slot.innerHTML=gemSvg(g);slot.classList.add("got");
+   const left=tr.n-tr.found;
+   if(!left){fanfare();say(`${g[0]}を みつけた！ ぜんぶ みつけたね！`);win(round)}
+   else{say(`${g[0]}を みつけた！ あと ${left}こ`);setAsk(`たからもの あと ${left}こ`)}
+  },380);
+ }else setTimeout(()=>{if(mode==="treasure")say(["なにも ないね","ここには ないみたい","ざんねん、からっぽ"][rnd(3)])},300);
+}
+
 /* ---- board events ---- */
 const B=$("#board");
 onP(B,"down",e=>{if(busy)return;audio();try{if(e.pointerId!=null&&B.setPointerCapture)B.setPointerCapture(e.pointerId)}catch(x){}
- if(isMaze()){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e);else if(mode==="word")wordTap(e);else if(mode==="qty")qtyTap(e);else if(mode==="kata")kataTap(e);else if(mode==="tsumiki")tsumikiTap(e);else if(mode==="shiri")shiriTap(e);else if(mode==="mole")moleTap(e);else if(mode==="diff")diffTap(e)});
+ if(isMaze()){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e);else if(mode==="word")wordTap(e);else if(mode==="qty")qtyTap(e);else if(mode==="kata")kataTap(e);else if(mode==="tsumiki")tsumikiTap(e);else if(mode==="shiri")shiriTap(e);else if(mode==="mole")moleTap(e);else if(mode==="diff")diffTap(e);else if(mode==="treasure")treasureTap(e)});
 onP(B,"move",e=>{if(isMaze()&&drag)mazeMove(e);else if(mode==="puzzle")pzMove(e)});
 const up=()=>{drag=false;if(mode==="puzzle")pzUp()};
 onP(B,"up",up);
-const redraw=()=>{if(!$("#play").classList.contains("on"))return;if(isMaze()&&mz)drawMaze();else if(mode==="puzzle"&&pz)drawPuzzle();else if(mode==="tsumiki"&&tk)drawTsumiki()};
+const redraw=()=>{if(!$("#play").classList.contains("on"))return;if(isMaze()&&mz)drawMaze();else if(mode==="puzzle"&&pz)drawPuzzle();else if(mode==="tsumiki"&&tk)drawTsumiki();else if(mode==="treasure"&&tr)drawTreasure()};
 if("ResizeObserver" in window){const ro=new ResizeObserver(redraw);ro.observe(B)}else window.addEventListener("resize",()=>setTimeout(redraw,300));
 
 /* ---- flow ---- */
 function round(){
  busy=false;streak=0;
- const isB=isMaze()||mode==="puzzle"||mode==="word"||mode==="qty"||mode==="kata"||mode==="tsumiki"||mode==="shiri"||mode==="mole"||mode==="diff";
+ const isB=isMaze()||mode==="puzzle"||mode==="word"||mode==="qty"||mode==="kata"||mode==="tsumiki"||mode==="shiri"||mode==="mole"||mode==="diff"||mode==="treasure";
  $("#field").hidden=isB;$("#board").hidden=!isB;$("#fruit").hidden=true;
  $("#field").style.display=isB?"none":"";
- if(isMaze())mazeRound();else if(mode==="puzzle")puzzleRound();else if(mode==="word")wordRound();else if(mode==="qty")qtyRound();else if(mode==="kata")kataRound();else if(mode==="tsumiki")tsumikiRound();else if(mode==="shiri")shiriRound();else if(mode==="mole")moleRound();else if(mode==="diff")diffRound();else balloonRound();
+ if(isMaze())mazeRound();else if(mode==="puzzle")puzzleRound();else if(mode==="word")wordRound();else if(mode==="qty")qtyRound();else if(mode==="kata")kataRound();else if(mode==="tsumiki")tsumikiRound();else if(mode==="shiri")shiriRound();else if(mode==="mole")moleRound();else if(mode==="diff")diffRound();else if(mode==="treasure")treasureRound();else balloonRound();
 }
-function start(m){audio();$("#stars").style.visibility="";if(ml)ml.on=false;mode=m;goal=GOALS[m];score=0;results=[];streak=0;lastKey=null;mz=pz=null;show("play");stars();requestAnimationFrame(round)}
+function start(m){audio();$("#play").classList.toggle("full",m==="treasure");$("#stars").style.visibility="";if(ml)ml.on=false;mode=m;goal=GOALS[m];score=0;results=[];streak=0;lastKey=null;mz=pz=null;show("play");stars();requestAnimationFrame(round)}
 document.querySelectorAll(".mode").forEach(b=>tap(b,()=>start(b.dataset.m)));
 tap($("#again"),()=>{audio();say($("#ask").dataset.q)});
 tap($("#back"),()=>{try{speechSynthesis.cancel()}catch(e){}busy=true;show("home")});
