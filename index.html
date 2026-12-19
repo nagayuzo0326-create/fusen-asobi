@@ -87,9 +87,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="mole"><svg viewBox="0 0 100 70"><ellipse cx="50" cy="60" rx="36" ry="9" fill="#5a3e2b"/><path d="M28 60V38a22 22 0 0144 0v22z" fill="#8d6748"/><ellipse cx="50" cy="46" rx="13" ry="10" fill="#e0b48a"/><circle cx="42" cy="34" r="3" fill="#1d1d1f"/><circle cx="58" cy="34" r="3" fill="#1d1d1f"/><ellipse cx="50" cy="42" rx="5" ry="3.5" fill="#ff7096"/><rect x="66" y="6" width="26" height="12" rx="4" fill="#ef476f" transform="rotate(25 79 12)"/><rect x="74" y="16" width="5" height="22" rx="2" fill="#9c6644" transform="rotate(25 76 27)"/></svg>もぐら</button>
     <button class="mode" data-m="diff"><svg viewBox="0 0 100 70"><rect x="4" y="10" width="44" height="48" rx="6" fill="#9be0ff"/><rect x="52" y="10" width="44" height="48" rx="6" fill="#9be0ff"/><rect x="4" y="44" width="44" height="14" fill="#5cc46b"/><rect x="52" y="44" width="44" height="14" fill="#5cc46b"/><circle cx="36" cy="22" r="6" fill="#ffd23f"/><circle cx="84" cy="22" r="6" fill="#f78c1f"/><circle cx="18" cy="40" r="7" fill="#ef476f"/><circle cx="66" cy="40" r="7" fill="#ef476f"/><circle cx="84" cy="22" r="11" fill="none" stroke="#ef476f" stroke-width="3"/></svg><span class="two">まちがい<span>さがし</span></span></button>
     <button class="mode" data-m="treasure"><svg viewBox="0 0 100 70"><rect x="14" y="30" width="56" height="34" rx="4" fill="#b5651d"/><path d="M14 30q28-26 56 0z" fill="#d98a3a" transform="rotate(-14 14 30)"/><rect x="38" y="36" width="8" height="10" rx="2" fill="#ffd23f"/><polygon points="78,22 86,32 78,44 70,32" fill="#4fb8f0"/><circle cx="84" cy="56" r="8" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/></svg><span class="two">たから<span>さがし</span></span></button>
+    <button class="mode" data-m="rail"><svg viewBox="0 0 100 70"><path d="M10 50h30q14 0 14-14V24q0-8 8-8h28" stroke="#8d6748" stroke-width="12" fill="none" stroke-dasharray="3 4"/><path d="M10 50h30q14 0 14-14V24q0-8 8-8h28" stroke="#7a8794" stroke-width="9" fill="none"/><path d="M10 50h30q14 0 14-14V24q0-8 8-8h28" stroke="#d9c7a7" stroke-width="5" fill="none"/><g transform="translate(22 44)"><rect x="-9" y="-8" width="18" height="11" rx="2" fill="#ef476f"/><rect x="0" y="-14" width="8" height="8" fill="#ef476f"/><circle cx="-5" cy="4" r="3" fill="#1d3557"/><circle cx="5" cy="4" r="3" fill="#1d3557"/></g><path d="M84 6v12" stroke="#1d3557" stroke-width="2"/><path d="M84 6h10l-3 3 3 3H84z" fill="#ffd23f"/></svg>せんろ</button>
   </div>
   <div class="homerow"><button class="easybtn cardbtn" id="cardbtn"><span class="cb-em">🚒</span>のりもの カード <b id="cardcnt"></b></button><button class="easybtn" id="easybtn">かんたん モード</button></div>
-  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v21</small></p>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v22</small></p>
 </section>
 
 <style>
@@ -145,6 +146,15 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .tile:nth-child(3n+2){background:#ff8fc7;box-shadow:0 6px 0 #d1609a}.tile:nth-child(3n){background:#9be0ff;box-shadow:0 6px 0 #4fa8d0}
 .tile:active{transform:translateY(4px)}
 .tile.used{visibility:hidden}
+.rw{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+#rsvg{display:block;touch-action:none}
+.rbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.tp{width:76px;height:76px;padding:4px;border-radius:14px;background:#fff;box-shadow:0 5px 0 #0002;position:relative;border:4px solid #fff}
+.tp svg{width:100%;height:100%;display:block}
+.tp b{position:absolute;right:-8px;top:-8px;background:#ef476f;color:#fff;border-radius:999px;min-width:26px;height:26px;font-size:16px;line-height:26px}
+.tp.on{border-color:var(--ink);transform:translateY(-6px)}
+.rgo{margin-left:10px}
+
 .trw{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .trbar{display:flex;margin-bottom:10px}
 .slot2{width:44px;height:44px;margin:0 5px;border-radius:12px;border:3px dashed #ffffffcc;background:#ffffff40;padding:4px}
@@ -310,7 +320,7 @@ function onP(el,kind,f){
 }
 function tap(el,f){if(window.PointerEvent){el.addEventListener("click",f);return}let tm=0;el.addEventListener("touchend",e=>{if(e.cancelable)e.preventDefault();tm=Date.now();f(e)},{passive:false});el.addEventListener("click",e=>{if(Date.now()-tm>600)f(e)})}
 const $=s=>document.querySelector(s);
-const GOALS={color:5,count:5,count2:5,shape:5,maze:3,maze2:3,puzzle:3,word:5,qty:6,kata:6,tsumiki:5,shiri:6,mole:1,diff:3,treasure:3};
+const GOALS={color:5,count:5,count2:5,shape:5,maze:3,maze2:3,puzzle:3,word:5,qty:6,kata:6,tsumiki:5,shiri:6,mole:1,diff:3,treasure:3,rail:3};
 const isMaze=()=>mode==="maze"||mode==="maze2";
 const COLORS=[["あか","#ef476f"],["あお","#118ab2"],["きいろ","#ffd23f"],["みどり","#06a77d"],["ぴんく","#ff8fc7"],["むらさき","#8e5bd6"],["おれんじ","#f78c1f"]];
 const SHAPES={
@@ -1106,23 +1116,142 @@ function treasureTap(e){
  }else setTimeout(()=>{if(mode==="treasure")say(["なにも ないね","ここには ないみたい","ざんねん、からっぽ"][rnd(3)])},300);
 }
 
+/* ---- railway panels ---- */
+const DR=[[-1,0],[0,1],[1,0],[0,-1]]; /* N E S W */
+const pkey=(a,b)=>a<b?""+a+b:""+b+a;
+const STRAIGHT=["13","02"],isStraight=k=>STRAIGHT.indexOf(k)>=0;
+const rot=k=>pkey((+k[0]+1)%4,(+k[1]+1)%4);
+let rl;
+function railPath(W,H){
+ for(let t=0;t<400;t++){
+  const r0=rnd(H),path=[],seen={};
+  const dfs=(r,c,inD)=>{seen[r+","+c]=1;
+   if(c===W-1&&Math.random()<.5&&path.length>=W){path.push({r,c,k:pkey(inD,1)});return true}
+   for(const d of shuffle([0,1,2,3].filter(d=>d!==inD))){const nr=r+DR[d][0],nc=c+DR[d][1];
+    if(nr<0||nc<0||nr>=H||nc>=W||seen[nr+","+nc])continue;
+    path.push({r,c,k:pkey(inD,d)});if(dfs(nr,nc,(d+2)%4))return true;path.pop()}
+   if(c===W-1){path.push({r,c,k:pkey(inD,1)});return true}
+   delete seen[r+","+c];return false};
+  if(dfs(r0,0,3)){const turns=path.filter(p=>!isStraight(p.k)).length;
+   if(turns>=2&&path.length<=W*H*.75)return {path,r0,r1:path[path.length-1].r}}
+ }
+}
+function railRound(){
+ const L=Math.min(score,2),[W,H,miss]=[[4,3,2],[5,3,3],[5,4,4]][L];
+ const land=$("#board").clientWidth>=$("#board").clientHeight;
+ const g=railPath(W,H),grid=Array.from({length:H},()=>Array(W).fill(null));
+ const curves=g.path.filter(p=>!isStraight(p.k)),pickM=shuffle(curves).slice(0,Math.ceil(miss/2));
+ shuffle(g.path.filter(p=>pickM.indexOf(p)<0)).slice(0,miss-pickM.length).forEach(p=>pickM.push(p));
+ g.path.forEach(p=>{grid[p.r][p.c]=pickM.indexOf(p)>=0?null:{k:p.k,fixed:1}});
+ const free=[];for(let r=0;r<H;r++)for(let c=0;c<W;c++)if(!g.path.some(p=>p.r===r&&p.c===c))free.push([r,c]);
+ shuffle(free).slice(0,Math.min(free.length,L+1)).forEach(([r,c],i)=>grid[r][c]={obs:i%2?"rock":"tree"});
+ const fam=L>=2;
+ const pal=pickM.map(p=>fam?(isStraight(p.k)?"13":"01"):p.k);
+ rl={W,H,grid,r0:g.r0,r1:g.r1,pal,selK:pal[0],armed:false,fam,run:false,tip:false,sol:g.path};
+ drawRail();
+ setAsk("せんろを つないで ごーるへ！");
+ setTimeout(()=>say(fam?"せんろを おいて、さわって まわして つなごう。できたら しゅっぱつ！":"せんろを はめて つなごう。できたら しゅっぱつ を おしてね"),400);
+}
+function trackD(k,x,y,s){
+ const m=d=>[x+s/2+DR[d][1]*s/2,y+s/2+DR[d][0]*s/2],a=m(+k[0]),b=m(+k[1]),c=[x+s/2,y+s/2];
+ const d=`M${a} Q${c} ${b}`;
+ return `<path d="${d}" stroke="#8d6748" stroke-width="${s*.5}" fill="none" stroke-dasharray="${s*.07} ${s*.1}"/><path d="${d}" stroke="#7a8794" stroke-width="${s*.34}" fill="none"/><path d="${d}" stroke="#d9c7a7" stroke-width="${s*.22}" fill="none"/>`;
+}
+const TRAIN=s=>`<g transform="scale(${s/100})"><rect x="-38" y="-22" width="56" height="34" rx="6" fill="#ef476f"/><rect x="0" y="-40" width="30" height="34" rx="4" fill="#ef476f"/><rect x="6" y="-34" width="18" height="14" rx="2" fill="#9be0ff"/><rect x="-30" y="-36" width="10" height="16" fill="#1d3557"/><polygon points="18,-6 40,-6 40,12 30,12" fill="#ffd23f"/><circle cx="-24" cy="14" r="9" fill="#1d3557"/><circle cx="2" cy="14" r="9" fill="#1d3557"/><circle cx="26" cy="14" r="7" fill="#1d3557"/><circle cx="-24" cy="14" r="3" fill="#adb5bd"/><circle cx="2" cy="14" r="3" fill="#adb5bd"/></g>`;
+function drawRail(){
+ const B=$("#board"),BW=B.clientWidth,BH=B.clientHeight-130,{W,H}=rl;
+ const s=Math.floor(Math.min(BW/(W+2.2),BH/H)),gw=s*(W+2),gh=s*H,ox=s;
+ rl.geo={s,ox};
+ let h=`<rect x="${ox}" y="0" width="${W*s}" height="${gh}" rx="${s*.12}" fill="#9ad97f" stroke="#fff" stroke-width="4"/>`;
+ for(let r=0;r<H;r++)for(let c=0;c<W;c++){const x=ox+c*s,y=r*s,t=rl.grid[r][c];
+  h+=`<g data-c="${r},${c}"><rect x="${x+2}" y="${y+2}" width="${s-4}" height="${s-4}" rx="${s*.1}" fill="${t&&t.fixed?"#b9e3a3":t&&t.k?"#fff6d6":"#8ccf70"}" stroke="#ffffff88" stroke-width="2" ${!t?'stroke-dasharray="6 5"':""}/>`;
+  if(t&&t.k)h+=trackD(t.k,x,y,s);
+  if(t&&t.obs==="tree")h+=`<rect x="${x+s*.45}" y="${y+s*.55}" width="${s*.1}" height="${s*.3}" fill="#8d6748"/><circle cx="${x+s/2}" cy="${y+s*.42}" r="${s*.26}" fill="#2b9348"/>`;
+  if(t&&t.obs==="rock")h+=`<ellipse cx="${x+s/2}" cy="${y+s*.58}" rx="${s*.3}" ry="${s*.2}" fill="#8a8f99"/><ellipse cx="${x+s*.42}" cy="${y+s*.52}" rx="${s*.1}" ry="${s*.05}" fill="#fff6"/>`;
+  h+=`</g>`;
+ }
+ const sy=rl.r0*s+s/2,gy=rl.r1*s+s/2,gx=ox+W*s;
+ h+=trackD("13",0,rl.r0*s,s)+trackD("13",gx,rl.r1*s,s);
+ h+=`<g transform="translate(${gx+s*.62} ${gy-s*.5})"><path d="M0 0v${s*.42}" stroke="#1d3557" stroke-width="3"/><path d="M0 0h${s*.3}l-${s*.08} ${s*.08} ${s*.08} ${s*.08}H0z" fill="#ffd23f"/></g><text x="${gx+s/2}" y="${gy+s*.46}" font-size="${s*.2}" text-anchor="middle" font-weight="900" fill="#1d3557">ごーる</text>`;
+ h+=`<g id="train" transform="translate(${s*.45} ${sy})">${TRAIN(s*.62)}</g>`;
+ const counts={};rl.pal.forEach(k=>counts[k]=(counts[k]||0)+1);const kinds=Object.keys(counts);
+ if(kinds.indexOf(rl.selK)<0)rl.selK=kinds[0];
+ B.innerHTML=`<div class="rw"><svg id="rsvg" width="${gw}" height="${gh}" viewBox="0 0 ${gw} ${gh}">${h}</svg>
+ <div class="rbar">${kinds.map((k,i)=>`<button class="tp${k===rl.selK?" on":""}" data-k="${k}"><svg viewBox="0 0 60 60"><rect width="60" height="60" rx="8" fill="#fff6d6"/>${trackD(k,0,0,60)}</svg><b>${counts[k]}</b></button>`).join("")}
+ <button class="pill rgo" id="rreset">やりなおし</button><button class="pill go rgo" id="rgo">しゅっぱつ！</button></div></div>`;
+ rl.kinds=kinds;
+}
+function railTap(e){
+ if(rl.run)return;
+ if(e.target.closest&&e.target.closest("#rgo")){railGo();return}
+ if(e.target.closest&&e.target.closest("#rreset")){rl.grid.forEach(row=>row.forEach((t,c)=>{if(t&&t.k&&!t.fixed){rl.pal.push(rl.fam?(isStraight(t.k)?"13":"01"):t.k);row[c]=null}}));tick(2);say("せんろを もどしたよ");drawRail();return}
+ const tp=e.target.closest&&e.target.closest(".tp");
+ if(tp){rl.selK=tp.dataset.k;rl.armed=true;document.querySelectorAll(".tp").forEach(x=>x.classList.toggle("on",x===tp));tick(3);return}
+ const cell=e.target.closest&&e.target.closest("#rsvg [data-c]");if(!cell)return;
+ const [r,c]=cell.dataset.c.split(",").map(Number),t=rl.grid[r][c];
+ if(t&&(t.fixed||t.obs)){boop();return}
+ const selK=rl.pal.indexOf(rl.selK)>=0?rl.selK:null;
+ if(t&&t.k){
+  const differs=selK&&(rl.fam?isStraight(selK)!==isStraight(t.k):selK!==t.k);
+  if(!(rl.armed&&differs)){t.k=rot(t.k);tick(5)}
+  else{rl.armed=false;rl.pal.push(rl.fam?(isStraight(t.k)?"13":"01"):t.k);rl.pal.splice(rl.pal.indexOf(selK),1);t.k=selK;tick(4)}
+ }else{
+  if(!selK){say("せんろが もう ないよ。おいた せんろを さわると まわるよ");return}
+  rl.pal.splice(rl.pal.indexOf(selK),1);rl.grid[r][c]={k:selK};rl.armed=false;tick(4);
+  if(rl.fam&&!rl.tip){rl.tip=true;setTimeout(()=>say("おいた せんろは、さわると くるっと まわるよ"),200)}
+ }
+ drawRail();
+}
+function railGo(){
+ const {W,H,grid}=rl,{s,ox}=rl.geo;rl.run=true;
+ const segs=[];const C=(r,c)=>[ox+c*s+s/2,r*s+s/2],E=(r,c,d)=>[ox+c*s+s/2+DR[d][1]*s/2,r*s+s/2+DR[d][0]*s/2];
+ let r=rl.r0,c=0,inD=3,ok=false;
+ segs.push([[s*.45,r*s+s/2],null,E(r,c,3)]);
+ for(let n=0;n<W*H+2;n++){
+  if(c>=W&&r===rl.r1){ok=true;break}
+  if(r<0||c<0||r>=H||c>=W)break;
+  const t=grid[r][c];if(!t||!t.k||t.k.indexOf(""+inD)<0)break;
+  const out=+t.k.replace(""+inD,"");segs.push([E(r,c,inD),C(r,c),E(r,c,out)]);
+  r+=DR[out][0];c+=DR[out][1];inD=(out+2)%4;
+ }
+ if(ok)segs.push([[ox+W*s,rl.r1*s+s/2],null,[ox+W*s+s*.5,rl.r1*s+s/2]]);
+ const tr=$("#train");let i=0,t0=performance.now();const dur=420;
+ tone(523,0,.15,"square",.06);tone(659,.15,.2,"square",.06);
+ const step=now=>{
+  if(mode!=="rail"||!$("#play").classList.contains("on"))return;
+  const sg=segs[i];let u=Math.min(1,(now-t0)/dur);
+  const [a,cc,b]=sg,q=cc||[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  const x=(1-u)**2*a[0]+2*(1-u)*u*q[0]+u*u*b[0],y=(1-u)**2*a[1]+2*(1-u)*u*q[1]+u*u*b[1];
+  const dx=2*(1-u)*(q[0]-a[0])+2*u*(b[0]-q[0]),dy=2*(1-u)*(q[1]-a[1])+2*u*(b[1]-q[1]);
+  const ang=Math.atan2(dy,dx)*180/Math.PI,flip=Math.abs(ang)>90?` scale(1 -1)`:"";
+  tr.setAttribute("transform",`translate(${x} ${y}) rotate(${ang})${flip}`);
+  if(u>=1){i++;t0=now;tick(i);
+   if(i>=segs.length){
+    if(ok){fanfare();const rc=tr.getBoundingClientRect();burstAt(rc.left+rc.width/2,rc.top,"#ffd23f");say(`とうちゃく！ ${PRAISE[rnd(5)]}`);win(round)}
+    else{boop();say("あれれ？ せんろが つながって ないよ");
+     setTimeout(()=>{if(mode==="rail"){rl.run=false;drawRail()}},1600)}
+    return}}
+  requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+}
+
 /* ---- board events ---- */
 const B=$("#board");
 onP(B,"down",e=>{if(busy)return;audio();try{if(e.pointerId!=null&&B.setPointerCapture)B.setPointerCapture(e.pointerId)}catch(x){}
- if(isMaze()){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e);else if(mode==="word")wordTap(e);else if(mode==="qty")qtyTap(e);else if(mode==="kata")kataTap(e);else if(mode==="tsumiki")tsumikiTap(e);else if(mode==="shiri")shiriTap(e);else if(mode==="mole")moleTap(e);else if(mode==="diff")diffTap(e);else if(mode==="treasure")treasureTap(e)});
+ if(isMaze()){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e);else if(mode==="word")wordTap(e);else if(mode==="qty")qtyTap(e);else if(mode==="kata")kataTap(e);else if(mode==="tsumiki")tsumikiTap(e);else if(mode==="shiri")shiriTap(e);else if(mode==="mole")moleTap(e);else if(mode==="diff")diffTap(e);else if(mode==="treasure")treasureTap(e);else if(mode==="rail")railTap(e)});
 onP(B,"move",e=>{if(isMaze()&&drag)mazeMove(e);else if(mode==="puzzle")pzMove(e)});
 const up=()=>{drag=false;if(mode==="puzzle")pzUp()};
 onP(B,"up",up);
-const redraw=()=>{if(!$("#play").classList.contains("on"))return;if(isMaze()&&mz)drawMaze();else if(mode==="puzzle"&&pz)drawPuzzle();else if(mode==="tsumiki"&&tk)drawTsumiki();else if(mode==="treasure"&&tr)drawTreasure()};
+const redraw=()=>{if(!$("#play").classList.contains("on"))return;if(isMaze()&&mz)drawMaze();else if(mode==="puzzle"&&pz)drawPuzzle();else if(mode==="tsumiki"&&tk)drawTsumiki();else if(mode==="treasure"&&tr)drawTreasure();else if(mode==="rail"&&rl&&!rl.run)drawRail()};
 if("ResizeObserver" in window){const ro=new ResizeObserver(redraw);ro.observe(B)}else window.addEventListener("resize",()=>setTimeout(redraw,300));
 
 /* ---- flow ---- */
 function round(){
  busy=false;streak=0;
- const isB=isMaze()||mode==="puzzle"||mode==="word"||mode==="qty"||mode==="kata"||mode==="tsumiki"||mode==="shiri"||mode==="mole"||mode==="diff"||mode==="treasure";
+ const isB=isMaze()||mode==="puzzle"||mode==="word"||mode==="qty"||mode==="kata"||mode==="tsumiki"||mode==="shiri"||mode==="mole"||mode==="diff"||mode==="treasure"||mode==="rail";
  $("#field").hidden=isB;$("#board").hidden=!isB;$("#fruit").hidden=true;
  $("#field").style.display=isB?"none":"";
- if(isMaze())mazeRound();else if(mode==="puzzle")puzzleRound();else if(mode==="word")wordRound();else if(mode==="qty")qtyRound();else if(mode==="kata")kataRound();else if(mode==="tsumiki")tsumikiRound();else if(mode==="shiri")shiriRound();else if(mode==="mole")moleRound();else if(mode==="diff")diffRound();else if(mode==="treasure")treasureRound();else balloonRound();
+ if(isMaze())mazeRound();else if(mode==="puzzle")puzzleRound();else if(mode==="word")wordRound();else if(mode==="qty")qtyRound();else if(mode==="kata")kataRound();else if(mode==="tsumiki")tsumikiRound();else if(mode==="shiri")shiriRound();else if(mode==="mole")moleRound();else if(mode==="diff")diffRound();else if(mode==="treasure")treasureRound();else if(mode==="rail")railRound();else balloonRound();
 }
 function start(m){audio();$("#play").classList.toggle("full",m==="treasure");$("#stars").style.visibility="";if(ml)ml.on=false;mode=m;goal=GOALS[m];score=0;results=[];streak=0;lastKey=null;mz=pz=null;show("play");stars();requestAnimationFrame(round)}
 document.querySelectorAll(".mode").forEach(b=>tap(b,()=>start(b.dataset.m)));
@@ -1146,10 +1275,11 @@ const VCARDS={
  shiri:[["🛶","かぬー"],["⛵","よっと"],["🚤","もーたーぼーと"]],
  mole:[["🛥️","くるーざー"],["⛴️","ふぇりー"],["🛳️","きゃくせん"]],
  diff:[["🛫","りりく"],["🛬","ちゃくりく"],["🚢","おおきな ふね"]],
+ rail:[["🚊","とらむ"],["🚈","らいとれーる"],["🚘","まいかー"]],
  treasure:[["🛰️","じんこうえいせい"],["🛸","ゆーふぉー"],["🚀","ろけっと"]]
 };
 const NEED=[1,3,5];
-const GNAME={color:"いろ",count:"かず",count2:"おおきい かず",shape:"かたち",maze:"めいろ",maze2:"むずかしい めいろ",puzzle:"ぱずる",word:"ことば",qty:"くらべる",kata:"かたかな",tsumiki:"つみき",shiri:"しりとり",mole:"もぐら",diff:"まちがいさがし",treasure:"たからさがし"};
+const GNAME={color:"いろ",count:"かず",count2:"おおきい かず",shape:"かたち",maze:"めいろ",maze2:"むずかしい めいろ",puzzle:"ぱずる",word:"ことば",qty:"くらべる",kata:"かたかな",tsumiki:"つみき",shiri:"しりとり",mole:"もぐら",diff:"まちがいさがし",treasure:"たからさがし",rail:"せんろ"};
 let clears={};try{clears=JSON.parse(localStorage.getItem("fusen-clears")||"{}")||{}}catch(x){}
 const owned=()=>Object.keys(VCARDS).reduce((n,m)=>n+NEED.filter(k=>(clears[m]||0)>=k).length,0);
 const TOTAL=Object.keys(VCARDS).length*3;
