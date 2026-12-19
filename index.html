@@ -90,7 +90,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="rail"><svg viewBox="0 0 100 70"><path d="M10 50h30q14 0 14-14V24q0-8 8-8h28" stroke="#8d6748" stroke-width="12" fill="none" stroke-dasharray="3 4"/><path d="M10 50h30q14 0 14-14V24q0-8 8-8h28" stroke="#7a8794" stroke-width="9" fill="none"/><path d="M10 50h30q14 0 14-14V24q0-8 8-8h28" stroke="#d9c7a7" stroke-width="5" fill="none"/><g transform="translate(22 44)"><rect x="-9" y="-8" width="18" height="11" rx="2" fill="#ef476f"/><rect x="0" y="-14" width="8" height="8" fill="#ef476f"/><circle cx="-5" cy="4" r="3" fill="#1d3557"/><circle cx="5" cy="4" r="3" fill="#1d3557"/></g><path d="M84 6v12" stroke="#1d3557" stroke-width="2"/><path d="M84 6h10l-3 3 3 3H84z" fill="#ffd23f"/></svg>せんろ</button>
   </div>
   <div class="homerow"><button class="easybtn cardbtn" id="cardbtn"><span class="cb-em">🚒</span>のりもの カード <b id="cardcnt"></b></button><button class="easybtn" id="easybtn">かんたん モード</button></div>
-  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v22</small></p>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v23</small></p>
 </section>
 
 <style>
@@ -1145,12 +1145,12 @@ function railRound(){
  g.path.forEach(p=>{grid[p.r][p.c]=pickM.indexOf(p)>=0?null:{k:p.k,fixed:1}});
  const free=[];for(let r=0;r<H;r++)for(let c=0;c<W;c++)if(!g.path.some(p=>p.r===r&&p.c===c))free.push([r,c]);
  shuffle(free).slice(0,Math.min(free.length,L+1)).forEach(([r,c],i)=>grid[r][c]={obs:i%2?"rock":"tree"});
- const fam=L>=2;
- const pal=pickM.map(p=>fam?(isStraight(p.k)?"13":"01"):p.k);
+ const fam=false,ALLK=["13","02","01","12","23","03"];
+ const pal=pickM.map(p=>p.k);if(L>=2)pal.push(...pick(ALLK,2));
  rl={W,H,grid,r0:g.r0,r1:g.r1,pal,selK:pal[0],armed:false,fam,run:false,tip:false,sol:g.path};
  drawRail();
  setAsk("せんろを つないで ごーるへ！");
- setTimeout(()=>say(fam?"せんろを おいて、さわって まわして つなごう。できたら しゅっぱつ！":"せんろを はめて つなごう。できたら しゅっぱつ を おしてね"),400);
+ setTimeout(()=>say(L>=2?"つかわない せんろも まざってるよ。よく みて はめてね。できたら しゅっぱつ！":"せんろを はめて つなごう。できたら しゅっぱつ を おしてね"),400);
 }
 function trackD(k,x,y,s){
  const m=d=>[x+s/2+DR[d][1]*s/2,y+s/2+DR[d][0]*s/2],a=m(+k[0]),b=m(+k[1]),c=[x+s/2,y+s/2];
@@ -1192,13 +1192,12 @@ function railTap(e){
  if(t&&(t.fixed||t.obs)){boop();return}
  const selK=rl.pal.indexOf(rl.selK)>=0?rl.selK:null;
  if(t&&t.k){
-  const differs=selK&&(rl.fam?isStraight(selK)!==isStraight(t.k):selK!==t.k);
-  if(!(rl.armed&&differs)){t.k=rot(t.k);tick(5)}
+  const differs=selK&&selK!==t.k;
+  if(!(rl.armed&&differs)){rl.pal.push(t.k);rl.grid[r][c]=null;rl.selK=t.k;tick(2)}
   else{rl.armed=false;rl.pal.push(rl.fam?(isStraight(t.k)?"13":"01"):t.k);rl.pal.splice(rl.pal.indexOf(selK),1);t.k=selK;tick(4)}
  }else{
-  if(!selK){say("せんろが もう ないよ。おいた せんろを さわると まわるよ");return}
+  if(!selK){say("せんろが もう ないよ。おいた せんろを さわると もどせるよ");return}
   rl.pal.splice(rl.pal.indexOf(selK),1);rl.grid[r][c]={k:selK};rl.armed=false;tick(4);
-  if(rl.fam&&!rl.tip){rl.tip=true;setTimeout(()=>say("おいた せんろは、さわると くるっと まわるよ"),200)}
  }
  drawRail();
 }
