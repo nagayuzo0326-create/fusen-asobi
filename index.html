@@ -88,9 +88,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="diff"><svg viewBox="0 0 100 70"><rect x="4" y="10" width="44" height="48" rx="6" fill="#9be0ff"/><rect x="52" y="10" width="44" height="48" rx="6" fill="#9be0ff"/><rect x="4" y="44" width="44" height="14" fill="#5cc46b"/><rect x="52" y="44" width="44" height="14" fill="#5cc46b"/><circle cx="36" cy="22" r="6" fill="#ffd23f"/><circle cx="84" cy="22" r="6" fill="#f78c1f"/><circle cx="18" cy="40" r="7" fill="#ef476f"/><circle cx="66" cy="40" r="7" fill="#ef476f"/><circle cx="84" cy="22" r="11" fill="none" stroke="#ef476f" stroke-width="3"/></svg><span class="two">まちがい<span>さがし</span></span></button>
     <button class="mode" data-m="treasure"><svg viewBox="0 0 100 70"><rect x="14" y="30" width="56" height="34" rx="4" fill="#b5651d"/><path d="M14 30q28-26 56 0z" fill="#d98a3a" transform="rotate(-14 14 30)"/><rect x="38" y="36" width="8" height="10" rx="2" fill="#ffd23f"/><polygon points="78,22 86,32 78,44 70,32" fill="#4fb8f0"/><circle cx="84" cy="56" r="8" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/></svg><span class="two">たから<span>さがし</span></span></button>
     <button class="mode" data-m="rail"><svg viewBox="0 0 100 70"><path d="M10 50h30q14 0 14-14V24q0-8 8-8h28" stroke="#8d6748" stroke-width="12" fill="none" stroke-dasharray="3 4"/><path d="M10 50h30q14 0 14-14V24q0-8 8-8h28" stroke="#7a8794" stroke-width="9" fill="none"/><path d="M10 50h30q14 0 14-14V24q0-8 8-8h28" stroke="#d9c7a7" stroke-width="5" fill="none"/><g transform="translate(22 44)"><rect x="-9" y="-8" width="18" height="11" rx="2" fill="#ef476f"/><rect x="0" y="-14" width="8" height="8" fill="#ef476f"/><circle cx="-5" cy="4" r="3" fill="#1d3557"/><circle cx="5" cy="4" r="3" fill="#1d3557"/></g><path d="M84 6v12" stroke="#1d3557" stroke-width="2"/><path d="M84 6h10l-3 3 3 3H84z" fill="#ffd23f"/></svg>せんろ</button>
+    <button class="mode" data-m="town"><svg viewBox="0 0 100 70"><rect x="4" y="6" width="92" height="58" rx="8" fill="#8fd16f"/><rect x="4" y="30" width="92" height="14" fill="#7d8590"/><rect x="58" y="6" width="12" height="58" fill="#4fb8f0"/><rect x="58" y="30" width="12" height="14" fill="#7d8590"/><path d="M10 37h44" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/><rect x="16" y="26" width="22" height="10" rx="3" fill="#ffd23f"/><circle cx="21" cy="37" r="3" fill="#1d3557"/><circle cx="33" cy="37" r="3" fill="#1d3557"/><polygon points="80,10 96,22 80,22" fill="#ef476f"/><rect x="76" y="48" width="16" height="12" fill="#fff3d6"/><polygon points="74,50 84,42 94,50" fill="#118ab2"/></svg>まち</button>
   </div>
   <div class="homerow"><button class="easybtn cardbtn" id="cardbtn"><span class="cb-em">🚒</span>のりもの カード <b id="cardcnt"></b></button><button class="easybtn" id="easybtn">かんたん モード</button></div>
-  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v23</small></p>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v24</small></p>
 </section>
 
 <style>
@@ -146,6 +147,27 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .tile:nth-child(3n+2){background:#ff8fc7;box-shadow:0 6px 0 #d1609a}.tile:nth-child(3n){background:#9be0ff;box-shadow:0 6px 0 #4fa8d0}
 .tile:active{transform:translateY(4px)}
 .tile.used{visibility:hidden}
+.twv{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;background:#8fd16f;touch-action:none}
+.tww{position:absolute;top:0;left:0;will-change:transform}
+.tww>svg{display:block}
+.tv{position:absolute;top:0;left:0;width:96px;height:67px;z-index:3;cursor:pointer}
+.tvi{width:100%;height:100%;transition:transform .15s}
+.tv.left .tvi{transform:scaleX(-1)}
+.tv svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 0 #0003)}
+.tv.sel::before{content:"";position:absolute;left:-8px;right:-8px;top:-8px;bottom:-8px;border-radius:50%;background:#ffffffaa;box-shadow:0 0 0 4px #ffd23f;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.tv .sand{display:none}.tv.loaded .sand{display:inline}
+.tv .arm{transform-box:fill-box;transform-origin:0 100%}.tv.dig .arm{animation:digarm .4s 4 alternate}
+@keyframes digarm{to{transform:rotate(22deg)}}
+.tgoal{position:absolute;top:0;left:0;width:80px;height:80px;z-index:2;pointer-events:none}
+.tring{position:absolute;left:4px;top:4px;width:72px;height:72px;border-radius:50%;border:6px solid #ef476f;animation:pulse 1s infinite}
+.tlab{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);background:#fff;border:3px solid #ef476f;border-radius:16px;padding:2px 10px 2px 4px;white-space:nowrap;font-size:20px;display:flex;align-items:center;gap:2px;animation:bob 1.4s ease-in-out infinite}
+.tlab svg{width:34px;height:34px}
+.hole{position:absolute;top:0;left:0;width:40px;height:20px;border-radius:50%;background:#5a3e2b;z-index:1}
+.tarrow{position:absolute;width:68px;height:68px;border-radius:50%;background:#ef476f;border:4px solid #fff;box-shadow:0 4px 0 #0003;z-index:6;padding:0}
+.tarrow span{display:block;width:100%;height:100%;background:no-repeat center/60% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h14M12 5l7 7-7 7' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.tfind{position:absolute;left:16px;bottom:max(16px,env(safe-area-inset-bottom));width:96px;height:80px;border-radius:20px;background:#fff;border:4px solid var(--sun);box-shadow:0 4px 0 #0003;z-index:6;padding:6px}
+.tfind svg{width:100%;height:100%}
 .rw{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
 #rsvg{display:block;touch-action:none}
 .rbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
@@ -320,7 +342,7 @@ function onP(el,kind,f){
 }
 function tap(el,f){if(window.PointerEvent){el.addEventListener("click",f);return}let tm=0;el.addEventListener("touchend",e=>{if(e.cancelable)e.preventDefault();tm=Date.now();f(e)},{passive:false});el.addEventListener("click",e=>{if(Date.now()-tm>600)f(e)})}
 const $=s=>document.querySelector(s);
-const GOALS={color:5,count:5,count2:5,shape:5,maze:3,maze2:3,puzzle:3,word:5,qty:6,kata:6,tsumiki:5,shiri:6,mole:1,diff:3,treasure:3,rail:3};
+const GOALS={color:5,count:5,count2:5,shape:5,maze:3,maze2:3,puzzle:3,word:5,qty:6,kata:6,tsumiki:5,shiri:6,mole:1,diff:3,treasure:3,rail:3,town:3};
 const isMaze=()=>mode==="maze"||mode==="maze2";
 const COLORS=[["あか","#ef476f"],["あお","#118ab2"],["きいろ","#ffd23f"],["みどり","#06a77d"],["ぴんく","#ff8fc7"],["むらさき","#8e5bd6"],["おれんじ","#f78c1f"]];
 const SHAPES={
@@ -1234,25 +1256,189 @@ function railGo(){
  requestAnimationFrame(step);
 }
 
+/* ---- town: working vehicles on a big map ---- */
+const TS=80,TW=24,THt=16;
+const NET={road:"RBXSY",rail:"=TX",water:"WBT"};
+function buildTown(){
+ const g=Array.from({length:THt},()=>Array(TW).fill("."));
+ for(let r=0;r<THt;r++){g[r][15]="W";g[r][16]="W"}
+ for(let r=0;r<2;r++)for(let c=13;c<=18;c++)g[r][c]="W";
+ for(let r=14;r<16;r++)for(let c=13;c<=18;c++)g[r][c]="W";
+ [3,9,13].forEach(r=>{for(let c=0;c<TW;c++)g[r][c]=g[r][c]==="W"?"B":"R"});
+ [2,10,20].forEach(c=>{for(let r=1;r<=14;r++)if(g[r][c]===".")g[r][c]="R"});
+ for(let c=0;c<TW;c++)g[6][c]=g[6][c]==="W"?"T":g[6][c]==="R"?"X":"=";
+ for(let r=4;r<6;r++){for(let c=4;c<=6;c++)g[r][c]="E";for(let c=21;c<=23;c++)g[r][c]="E"}
+ for(let r=10;r<=12;r++)for(let c=4;c<=8;c++)g[r][c]="S";
+ for(let r=10;r<=12;r++)for(let c=21;c<=23;c++)g[r][c]="Y";
+ for(let r=14;r<16;r++)for(let c=11;c<=12;c++)g[r][c]="D";
+ for(let r=0;r<THt;r++)for(let c=0;c<TW;c++)if(g[r][c]==="."){
+  const h=(r*7+c*13)%11;g[r][c]=h<3?"H":h<5?"P":h===5?"K":"."}
+ return g;
+}
+const TOWNG=buildTown();
+const STOPS=[[3,8],[9,13],[13,22],[3,18],[13,6]];
+const onNet=(net,r,c)=>r>=0&&c>=0&&r<THt&&c<TW&&NET[net].indexOf(TOWNG[r][c])>=0;
+function townPath(net,a,b){
+ const k=(r,c)=>r*TW+c,prev={},q=[a];prev[k(a[0],a[1])]=-1;
+ while(q.length){const [r,c]=q.shift();if(r===b[0]&&c===b[1])break;
+  for(const [dr,dc] of [[0,1],[1,0],[0,-1],[-1,0]]){const nr=r+dr,nc=c+dc;if(!onNet(net,nr,nc)||k(nr,nc) in prev)continue;prev[k(nr,nc)]=[r,c];q.push([nr,nc])}}
+ if(!(k(b[0],b[1]) in prev))return null;
+ const out=[];let p=b;while(p!==-1){out.unshift(p);p=prev[k(p[0],p[1])]}return out;
+}
+function townSvg(){
+ const g=TOWNG;let h=`<rect width="${TW*TS}" height="${THt*TS}" fill="#8fd16f"/>`;
+ const at=(r,c)=>r>=0&&c>=0&&r<THt&&c<TW?g[r][c]:"";
+ for(let r=0;r<THt;r++)for(let c=0;c<TW;c++){const t=g[r][c],x=c*TS,y=r*TS;
+  if("WBT".indexOf(t)>=0)h+=`<rect x="${x}" y="${y}" width="${TS}" height="${TS}" fill="#4fb8f0"/><path d="M${x+10} ${y+30}q8-6 16 0t16 0M${x+36} ${y+58}q8-6 16 0t16 0" stroke="#bfe9ff" stroke-width="3" fill="none"/>`;
+  if("RXB".indexOf(t)>=0){const hz=NET.road.indexOf(at(r,c-1))>=0||NET.road.indexOf(at(r,c+1))>=0,vt=NET.road.indexOf(at(r-1,c))>=0||NET.road.indexOf(at(r+1,c))>=0;
+   if(t==="B")h+=`<rect x="${x}" y="${y+8}" width="${TS}" height="${TS-16}" fill="#7d8590"/><path d="M${x} ${y+8}h${TS}M${x} ${y+TS-8}h${TS}" stroke="#d64545" stroke-width="5"/>`;
+   else h+=`<rect x="${x}" y="${y}" width="${TS}" height="${TS}" fill="#7d8590"/>`;
+   if(hz&&!vt)h+=`<path d="M${x+6} ${y+TS/2}h${TS-12}" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/>`;
+   if(vt&&!hz)h+=`<path d="M${x+TS/2} ${y+6}v${TS-12}" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/>`;}
+  if("=TX".indexOf(t)>=0){
+   if(t!=="X")h+=`<rect x="${x}" y="${y+18}" width="${TS}" height="${TS-36}" fill="${t==="T"?"#8d6748":"#c8b38a"}"/>`;
+   for(let i=0;i<4;i++)h+=`<rect x="${x+6+i*20}" y="${y+22}" width="8" height="${TS-44}" fill="#6b4a36"/>`;
+   h+=`<path d="M${x} ${y+30}h${TS}M${x} ${y+TS-30}h${TS}" stroke="#555" stroke-width="4"/>`;
+   if(t==="X")h+=`<path d="M${x+4} ${y+4}h10M${x+TS-14} ${y+4}h10M${x+4} ${y+TS-4}h10M${x+TS-14} ${y+TS-4}h10" stroke="#ffd23f" stroke-width="5"/>`;}
+  if(t==="S")h+=`<rect x="${x}" y="${y}" width="${TS}" height="${TS}" fill="#e3c27a"/><circle cx="${x+20}" cy="${y+24}" r="3" fill="#c9a45c"/><circle cx="${x+56}" cy="${y+50}" r="3" fill="#c9a45c"/>`;
+  if(t==="Y")h+=`<rect x="${x}" y="${y}" width="${TS}" height="${TS}" fill="#d9b36a"/><circle cx="${x+30}" cy="${y+40}" r="3" fill="#b8924a"/>`;
+  if(t==="E")h+=`<rect x="${x}" y="${y}" width="${TS}" height="${TS}" fill="#cfd5dc"/>`;
+  if(t==="D")h+=`<rect x="${x}" y="${y}" width="${TS}" height="${TS}" fill="#b07d4f"/><path d="M${x} ${y+20}h${TS}M${x} ${y+40}h${TS}M${x} ${y+60}h${TS}" stroke="#8a5d36" stroke-width="3"/>`;
+  if(t==="H"){const col=["#ef476f","#118ab2","#f78c1f","#8e5bd6"][(r+c)%4];h+=`<rect x="${x+16}" y="${y+34}" width="48" height="36" fill="#fff3d6"/><polygon points="${x+10},${y+36} ${x+40},${y+12} ${x+70},${y+36}" fill="${col}"/><rect x="${x+34}" y="${y+50}" width="12" height="20" fill="#8d6748"/>`}
+  if(t==="P")h+=`<rect x="${x+37}" y="${y+46}" width="6" height="20" fill="#8d6748"/><circle cx="${x+40}" cy="${y+38}" r="20" fill="#2b9348"/>`;
+  if(t==="K")h+=`<rect x="${x+12}" y="${y+26}" width="56" height="44" fill="#fff"/><path d="M${x+10} ${y+26}h60l-4 12H${x+14}z" fill="#ef476f"/><rect x="${x+20}" y="${y+46}" width="16" height="14" fill="#9be0ff"/><rect x="${x+44}" y="${y+46}" width="14" height="24" fill="#8d6748"/>`;
+ }
+ /* buildings, labels, props */
+ const lab=(x,y,t)=>`<g transform="translate(${x} ${y})"><rect x="${-t.length*13-14}" y="-22" width="${t.length*26+28}" height="40" rx="20" fill="#fff" stroke="#1d3557" stroke-width="3"/><text y="9" font-size="26" text-anchor="middle" font-weight="900" fill="#1d3557">${t}</text></g>`;
+ [[4,21]].concat([[4,4]]).forEach(([r,c])=>{const x=c*TS,y=r*TS;h+=`<rect x="${x+6}" y="${y+10}" width="${TS*3-12}" height="${TS-10}" fill="#fff3d6"/><path d="M${x} ${y+14}h${TS*3}l-14-14H${x+14}z" fill="#d64545"/><rect x="${x}" y="${y+TS*2-26}" width="${TS*3}" height="18" fill="#9aa3ad"/>`});
+ h+=lab(5*TS+TS/2,4*TS+44,"えき")+lab(22*TS+TS/2,4*TS+44,"えき");
+ h+=`<path d="M${4*TS+20} ${10*TS+8}h${5*TS-40}" stroke="#f78c1f" stroke-width="6" stroke-dasharray="16 10"/>`;
+ [[10,4],[10,8],[12,4],[12,8]].forEach(([r,c])=>h+=`<polygon points="${c*TS+40},${r*TS+20} ${c*TS+52},${r*TS+60} ${c*TS+28},${r*TS+60}" fill="#f78c1f"/><rect x="${c*TS+31}" y="${r*TS+40}" width="18" height="6" fill="#fff"/>`);
+ h+=lab(6*TS+TS/2,10*TS-4,"こうじげんば");
+ h+=`<path d="M${21*TS+10} ${12*TS+60}q${TS*1.5-10}-${TS*1.6} ${TS*3-20} 0z" fill="#b8924a"/>`+lab(22*TS+TS/2,10*TS-4,"すなの やま");
+ h+=lab(15.5*TS+TS/2,1*TS+10,"みずうみ")+lab(12*TS,15*TS+30,"みなと");
+ STOPS.forEach(([r,c])=>{const x=c*TS+TS-14,y=r*TS+10;h+=`<rect x="${x-2}" y="${y}" width="4" height="34" fill="#555"/><circle cx="${x}" cy="${y}" r="10" fill="#118ab2" stroke="#fff" stroke-width="3"/>`});
+ return h;
+}
+const TVS={
+ taxi:{n:"たくしー",net:"road",start:[9,1],svg:'<svg viewBox="0 0 100 70"><rect x="6" y="32" width="88" height="24" rx="10" fill="#ffd23f"/><path d="M24 34l10-16h34l12 16z" fill="#ffd23f"/><path d="M30 33l7-11h12v11zM53 33V22h13l8 11z" fill="#9be0ff"/><rect x="40" y="10" width="20" height="9" rx="3" fill="#ef476f"/><path d="M6 44h88" stroke="#1d3557" stroke-width="2" stroke-dasharray="6 5"/><circle cx="26" cy="58" r="9" fill="#1d3557"/><circle cx="74" cy="58" r="9" fill="#1d3557"/><circle cx="26" cy="58" r="3.5" fill="#adb5bd"/><circle cx="74" cy="58" r="3.5" fill="#adb5bd"/></svg>'},
+ bus:{n:"ばす",net:"road",start:[13,1],svg:'<svg viewBox="0 0 100 70"><rect x="2" y="12" width="96" height="44" rx="9" fill="#06a77d"/><rect x="2" y="40" width="96" height="6" fill="#fff"/><g fill="#9be0ff"><rect x="10" y="18" width="14" height="14" rx="2"/><rect x="28" y="18" width="14" height="14" rx="2"/><rect x="46" y="18" width="14" height="14" rx="2"/><rect x="64" y="18" width="12" height="26" rx="2"/><rect x="80" y="18" width="14" height="16" rx="2"/></g><circle cx="22" cy="58" r="9" fill="#1d3557"/><circle cx="78" cy="58" r="9" fill="#1d3557"/><circle cx="22" cy="58" r="3.5" fill="#adb5bd"/><circle cx="78" cy="58" r="3.5" fill="#adb5bd"/></svg>'},
+ dump:{n:"だんぷかー",net:"road",start:[9,17],svg:'<svg viewBox="0 0 100 70"><rect x="64" y="20" width="30" height="36" rx="5" fill="#f78c1f"/><rect x="72" y="26" width="16" height="12" rx="2" fill="#9be0ff"/><path d="M4 22h58v30H10z" fill="#7d8590"/><path class="sand" d="M8 24q26-22 52 0z" fill="#c9a45c"/><circle cx="18" cy="58" r="9" fill="#1d3557"/><circle cx="40" cy="58" r="9" fill="#1d3557"/><circle cx="80" cy="58" r="9" fill="#1d3557"/><circle cx="18" cy="58" r="3.5" fill="#adb5bd"/><circle cx="40" cy="58" r="3.5" fill="#adb5bd"/><circle cx="80" cy="58" r="3.5" fill="#adb5bd"/></svg>'},
+ digger:{n:"しょべるかー",net:"road",start:[3,12],svg:'<svg viewBox="0 0 100 70"><rect x="8" y="50" width="62" height="16" rx="8" fill="#3a3a3a"/><g fill="#777"><circle cx="18" cy="58" r="4"/><circle cx="39" cy="58" r="4"/><circle cx="60" cy="58" r="4"/></g><rect x="12" y="28" width="50" height="22" rx="4" fill="#ffd23f"/><rect x="16" y="12" width="24" height="18" rx="3" fill="#ffd23f"/><rect x="20" y="15" width="16" height="11" rx="2" fill="#9be0ff"/><g class="arm"><path d="M58 34L80 12l14 26" stroke="#f2b100" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M88 36h12l-4 14H86z" fill="#555"/></g></svg>'},
+ train:{n:"でんしゃ",net:"rail",start:[6,1],svg:'<svg viewBox="0 0 100 70"><path d="M44 4l8 8M56 4l-8 8M40 4h20" stroke="#555" stroke-width="2.5"/><rect x="2" y="12" width="96" height="44" rx="12" fill="#118ab2"/><rect x="2" y="40" width="96" height="5" fill="#ffd23f"/><g fill="#e3f4ff"><rect x="10" y="18" width="16" height="16" rx="3"/><rect x="32" y="18" width="16" height="16" rx="3"/><rect x="54" y="18" width="16" height="16" rx="3"/><rect x="76" y="18" width="16" height="16" rx="3"/></g><circle cx="20" cy="60" r="7" fill="#1d3557"/><circle cx="80" cy="60" r="7" fill="#1d3557"/></svg>'},
+ boat:{n:"ふね",net:"water",start:[15,14],svg:'<svg viewBox="0 0 100 70"><path d="M4 40h92l-12 22H16z" fill="#ef476f"/><path d="M4 40h92" stroke="#fff" stroke-width="3"/><rect x="28" y="20" width="42" height="20" rx="3" fill="#fff"/><g fill="#9be0ff"><circle cx="38" cy="30" r="4"/><circle cx="50" cy="30" r="4"/><circle cx="62" cy="30" r="4"/></g><rect x="56" y="8" width="9" height="13" fill="#1d3557"/></svg>'}
+};
+const ICON={
+ person:'<circle cx="25" cy="13" r="9" fill="#f6c9a0"/><path d="M12 46q0-24 13-24t13 24z" fill="#ef476f"/>',
+ station:'<rect x="8" y="16" width="34" height="26" fill="#fff3d6"/><path d="M4 18h42l-6-10H10z" fill="#d64545"/><rect x="20" y="28" width="10" height="14" fill="#8d6748"/>',
+ stop:'<rect x="23" y="18" width="4" height="28" fill="#555"/><circle cx="25" cy="16" r="12" fill="#118ab2" stroke="#fff" stroke-width="3"/>',
+ sand:'<path d="M4 44q21-40 42 0z" fill="#c9a45c"/>',
+ dig:'<path d="M8 40l20-26 8 6-14 24z" fill="#555"/><ellipse cx="25" cy="42" rx="18" ry="5" fill="#6b4a36"/>',
+ flag:'<rect x="14" y="6" width="4" height="40" fill="#1d3557"/><path d="M18 6h24l-6 8 6 8H18z" fill="#ffd23f"/>'
+};
+function missionList(){
+ const st=shuffle(STOPS.slice()),home=[[3,8],[9,12],[13,7],[9,4]][rnd(4)];
+ return [
+  {v:"taxi",intro:"たくしーで おきゃくさんを むかえに いこう",steps:[{at:home,l:"おきゃくさん",i:"person",ok:"おきゃくさんが のったよ！ つぎは えきまで おくろう"},{at:[3,5],l:"えき",i:"station"}]},
+  {v:"bus",intro:"ばすで ばすていを じゅんばんに まわろう",steps:[{at:st[0],l:"ばすてい 1",i:"stop",ok:"ばすていに ついた！ つぎの ばすていへ"},{at:st[1],l:"ばすてい 2",i:"stop"}]},
+  {v:"dump",intro:"だんぷかーで こうじげんばの すなを はこぼう",steps:[{at:[11,6],l:"すなを つむ",i:"sand",ok:"すなを つんだよ！ すなの やまへ はこぼう",fx:"load"},{at:[11,22],l:"すなを おろす",i:"sand",fx:"unload"}]},
+  {v:"digger",intro:"しょべるかーで こうじげんばへ いって あなを ほろう",steps:[{at:[11,7],l:"ここを ほる",i:"dig",fx:"dig"}]},
+  {v:"train",intro:"でんしゃで えきから えきへ はしろう",steps:[{at:[6,5],l:"えき",i:"station",ok:"えきに ついた！ つぎは むこうの えきへ"},{at:[6,22],l:"えき",i:"station"}]},
+  {v:"boat",intro:"ふねで みずうみまで いって、みなとに もどろう",steps:[{at:[1,15],l:"みずうみ",i:"flag",ok:"みずうみに ついた！ みなとに もどろう"},{at:[15,14],l:"みなと",i:"flag"}]}
+ ];
+}
+let tw;
+function townRound(){
+ if(score===0||!tw||!tw.queue){tw={queue:shuffle(missionList()).slice(0,goal),pos:{},cam:[0,0]};Object.keys(TVS).forEach(k=>tw.pos[k]=TVS[k].start.slice())}
+ const m=tw.queue[score];tw.m=m;tw.step=0;tw.sel=m.v;tw.moving=0;tw.pos[m.v]=TVS[m.v].start.slice();tw.loaded=false;
+ const B=$("#board");
+ B.innerHTML=`<div class="twv" id="twv"><div class="tww" id="tww" style="width:${TW*TS}px;height:${THt*TS}px"><svg width="${TW*TS}" height="${THt*TS}">${townSvg()}</svg><div class="hole" id="thole" hidden></div><div id="tgoal" class="tgoal"></div><div class="tv sel" id="tv-${m.v}" data-v="${m.v}"><div class="tvi">${TVS[m.v].svg}</div></div></div>
+ <button class="tarrow" id="tarrow" hidden><span></span></button><button class="tfind" id="tfind">${TVS[m.v].svg}</button></div>`;
+ placeTV(m.v,false);
+ showGoal();
+ const [r,c]=tw.pos[m.v];centerOn(c*TS+TS/2,r*TS+TS/2,false);
+ setAsk(m.intro);
+ setTimeout(()=>say(`${m.intro}。${score===0?"いきたい ところを さわってね。ゆびで うごかすと まちが みられるよ":""}`),400);
+}
+function placeTV(k,anim){const el=$("#tv-"+k);if(!el)return;const [r,c]=tw.pos[k];el.style.transition=anim?"":"none";el.style.transform=`translate(${c*TS-TS*.1}px,${r*TS+TS*.12}px)`}
+function showGoal(){const st=tw.m.steps[tw.step],g=$("#tgoal");if(!st){g.hidden=true;return}
+ g.hidden=false;g.style.transform=`translate(${st.at[1]*TS}px,${st.at[0]*TS}px)`;
+ g.innerHTML=`<div class="tring"></div><div class="tlab"><svg viewBox="0 0 50 50">${ICON[st.i]}</svg>${st.l}</div>`;updArrow()}
+function vsize(){const v=$("#twv");return [v.clientWidth,v.clientHeight]}
+function setCam(x,y,anim){const [vw,vh]=vsize();x=Math.max(-40,Math.min(TW*TS-vw+40,x));y=Math.max(-150,Math.min(THt*TS-vh+110,y));tw.cam=[x,y];
+ const w=$("#tww");w.style.transition=anim?"transform .5s ease":"none";w.style.transform=`translate(${-x}px,${-y}px)`;updArrow()}
+function centerOn(x,y,anim){const [vw,vh]=vsize();setCam(x-vw/2,y-vh/2+40,anim)}
+function updArrow(){const st=tw.m&&tw.m.steps[tw.step],a=$("#tarrow");if(!a)return;if(!st){a.hidden=true;return}
+ const [vw,vh]=vsize(),gx=st.at[1]*TS+TS/2-tw.cam[0],gy=st.at[0]*TS+TS/2-tw.cam[1];
+ if(gx>30&&gx<vw-30&&gy>120&&gy<vh-110){a.hidden=true;return}
+ let cx=Math.max(50,Math.min(vw-50,gx));const cy=Math.max(150,Math.min(vh-50,gy));if(cy>vh-140)cx=Math.max(160,cx);const ang=Math.atan2(gy-cy,gx-cx)*180/Math.PI;
+ a.hidden=false;a.style.left=(cx-34)+"px";a.style.top=(cy-34)+"px";a.firstChild.style.transform=`rotate(${ang}deg)`;
+ a.title=st.l}
+let tp=null;
+function townDown(e){
+ const t=e.target;
+ if(t.closest&&t.closest("#tarrow")){const st=tw.m.steps[tw.step];if(st){centerOn(st.at[1]*TS+TS/2,st.at[0]*TS+TS/2,true);tick(3)}tp=null;return}
+ if(t.closest&&t.closest("#tfind")){const [r,c]=tw.pos[tw.sel];centerOn(c*TS+TS/2,r*TS+TS/2,true);tick(3);tp=null;return}
+ tp={x:e.clientX,y:e.clientY,cam:tw.cam.slice(),moved:false,target:t};
+}
+function townMove(e){if(!tp)return;const dx=e.clientX-tp.x,dy=e.clientY-tp.y;
+ if(!tp.moved&&Math.hypot(dx,dy)>12)tp.moved=true;
+ if(tp.moved)setCam(tp.cam[0]-dx,tp.cam[1]-dy,false)}
+function townUp(e){if(!tp)return;const p=tp;tp=null;if(p.moved)return;
+ const tv=p.target.closest&&p.target.closest(".tv");
+ if(tv){tw.sel=tv.dataset.v;document.querySelectorAll(".tv").forEach(x=>x.classList.toggle("sel",x===tv));$("#tfind").innerHTML=TVS[tw.sel].svg;chime();say(TVS[tw.sel].n);return}
+ const rc=$("#twv").getBoundingClientRect(),wx=p.x-rc.left+tw.cam[0],wy=p.y-rc.top+tw.cam[1];
+ let r=Math.floor(wy/TS),c=Math.floor(wx/TS);const V=TVS[tw.sel];
+ if(!onNet(V.net,r,c)){let best=null,bd=9;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(onNet(V.net,r+dr,c+dc)){const d=Math.abs(dr)+Math.abs(dc);if(d<bd){bd=d;best=[r+dr,c+dc]}}
+  if(!best){boop();say(`${V.n}は ${V.net==="road"?"みち":V.net==="rail"?"せんろ":"かわ"}しか すすめないよ`);return}[r,c]=best}
+ const path=townPath(V.net,tw.pos[tw.sel],[r,c]);if(!path||path.length<2){tick(1);return}
+ driveTV(tw.sel,path);
+}
+function driveTV(k,path){
+ const id=++tw.moving,el=$("#tv-"+k),V=TVS[k],ms=k==="boat"?230:k==="train"?150:180;let i=1;
+ tone(392,0,.1,"square",.05);
+ const step=()=>{
+  if(id!==tw.moving||mode!=="town"||!$("#play").classList.contains("on"))return;
+  const [r,c]=path[i],[pr,pc]=tw.pos[k];
+  if(c<pc)el.classList.add("left");else if(c>pc)el.classList.remove("left");
+  tw.pos[k]=[r,c];el.style.transition=`transform ${ms}ms linear`;placeTV(k,true);
+  const [vw,vh]=vsize(),sx=c*TS-tw.cam[0],sy=r*TS-tw.cam[1];
+  if(sx<60||sx>vw-140||sy<140||sy>vh-120)centerOn(c*TS+TS/2,r*TS+TS/2,true);
+  const st=tw.m.steps[tw.step];
+  if(st&&k===tw.m.v&&st.at[0]===r&&st.at[1]===c){setTimeout(()=>stepDone(k),ms);return}
+  i++;if(i<path.length)setTimeout(step,ms);
+ };
+ step();
+}
+function stepDone(k){
+ const st=tw.m.steps[tw.step],el=$("#tv-"+k);tw.step++;chime();
+ const r=el.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2,"#ffd23f");
+ if(st.fx==="load")el.classList.add("loaded");
+ if(st.fx==="unload")el.classList.remove("loaded");
+ if(st.fx==="dig"){el.classList.add("dig");const h=$("#thole");h.hidden=false;h.style.transform=`translate(${st.at[1]*TS+TS*.55}px,${st.at[0]*TS+TS*.35}px)`;setTimeout(()=>el.classList.remove("dig"),1600)}
+ if(tw.step>=tw.m.steps.length){showGoal();fanfare();say(`みっしょん くりあ！ ${PRAISE[rnd(5)]}`);setTimeout(()=>win(round),st.fx==="dig"?900:0)}
+ else{showGoal();say(st.ok||PRAISE[rnd(5)]);const n=tw.m.steps[tw.step];setAsk(n.l+" へ いこう")}
+}
+
 /* ---- board events ---- */
 const B=$("#board");
 onP(B,"down",e=>{if(busy)return;audio();try{if(e.pointerId!=null&&B.setPointerCapture)B.setPointerCapture(e.pointerId)}catch(x){}
- if(isMaze()){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e);else if(mode==="word")wordTap(e);else if(mode==="qty")qtyTap(e);else if(mode==="kata")kataTap(e);else if(mode==="tsumiki")tsumikiTap(e);else if(mode==="shiri")shiriTap(e);else if(mode==="mole")moleTap(e);else if(mode==="diff")diffTap(e);else if(mode==="treasure")treasureTap(e);else if(mode==="rail")railTap(e)});
-onP(B,"move",e=>{if(isMaze()&&drag)mazeMove(e);else if(mode==="puzzle")pzMove(e)});
-const up=()=>{drag=false;if(mode==="puzzle")pzUp()};
+ if(isMaze()){drag=true;mazeMove(e)}else if(mode==="puzzle")pzDown(e);else if(mode==="word")wordTap(e);else if(mode==="qty")qtyTap(e);else if(mode==="kata")kataTap(e);else if(mode==="tsumiki")tsumikiTap(e);else if(mode==="shiri")shiriTap(e);else if(mode==="mole")moleTap(e);else if(mode==="diff")diffTap(e);else if(mode==="treasure")treasureTap(e);else if(mode==="rail")railTap(e);else if(mode==="town")townDown(e)});
+onP(B,"move",e=>{if(isMaze()&&drag)mazeMove(e);else if(mode==="puzzle")pzMove(e);else if(mode==="town")townMove(e)});
+const up=e=>{drag=false;if(mode==="puzzle")pzUp();else if(mode==="town")townUp(e)};
 onP(B,"up",up);
-const redraw=()=>{if(!$("#play").classList.contains("on"))return;if(isMaze()&&mz)drawMaze();else if(mode==="puzzle"&&pz)drawPuzzle();else if(mode==="tsumiki"&&tk)drawTsumiki();else if(mode==="treasure"&&tr)drawTreasure();else if(mode==="rail"&&rl&&!rl.run)drawRail()};
+const redraw=()=>{if(!$("#play").classList.contains("on"))return;if(isMaze()&&mz)drawMaze();else if(mode==="puzzle"&&pz)drawPuzzle();else if(mode==="tsumiki"&&tk)drawTsumiki();else if(mode==="treasure"&&tr)drawTreasure();else if(mode==="rail"&&rl&&!rl.run)drawRail();else if(mode==="town"&&tw&&tw.m){const [r,c]=tw.pos[tw.sel];centerOn(c*TS+TS/2,r*TS+TS/2,false)}};
 if("ResizeObserver" in window){const ro=new ResizeObserver(redraw);ro.observe(B)}else window.addEventListener("resize",()=>setTimeout(redraw,300));
 
 /* ---- flow ---- */
 function round(){
  busy=false;streak=0;
- const isB=isMaze()||mode==="puzzle"||mode==="word"||mode==="qty"||mode==="kata"||mode==="tsumiki"||mode==="shiri"||mode==="mole"||mode==="diff"||mode==="treasure"||mode==="rail";
+ const isB=isMaze()||mode==="puzzle"||mode==="word"||mode==="qty"||mode==="kata"||mode==="tsumiki"||mode==="shiri"||mode==="mole"||mode==="diff"||mode==="treasure"||mode==="rail"||mode==="town";
  $("#field").hidden=isB;$("#board").hidden=!isB;$("#fruit").hidden=true;
  $("#field").style.display=isB?"none":"";
- if(isMaze())mazeRound();else if(mode==="puzzle")puzzleRound();else if(mode==="word")wordRound();else if(mode==="qty")qtyRound();else if(mode==="kata")kataRound();else if(mode==="tsumiki")tsumikiRound();else if(mode==="shiri")shiriRound();else if(mode==="mole")moleRound();else if(mode==="diff")diffRound();else if(mode==="treasure")treasureRound();else if(mode==="rail")railRound();else balloonRound();
+ if(isMaze())mazeRound();else if(mode==="puzzle")puzzleRound();else if(mode==="word")wordRound();else if(mode==="qty")qtyRound();else if(mode==="kata")kataRound();else if(mode==="tsumiki")tsumikiRound();else if(mode==="shiri")shiriRound();else if(mode==="mole")moleRound();else if(mode==="diff")diffRound();else if(mode==="treasure")treasureRound();else if(mode==="rail")railRound();else if(mode==="town")townRound();else balloonRound();
 }
-function start(m){audio();$("#play").classList.toggle("full",m==="treasure");$("#stars").style.visibility="";if(ml)ml.on=false;mode=m;goal=GOALS[m];score=0;results=[];streak=0;lastKey=null;mz=pz=null;show("play");stars();requestAnimationFrame(round)}
+function start(m){audio();$("#play").classList.toggle("full",m==="treasure"||m==="town");$("#stars").style.visibility="";if(ml)ml.on=false;mode=m;goal=GOALS[m];score=0;results=[];streak=0;lastKey=null;mz=pz=null;show("play");stars();requestAnimationFrame(round)}
 document.querySelectorAll(".mode").forEach(b=>tap(b,()=>start(b.dataset.m)));
 tap($("#again"),()=>{audio();say($("#ask").dataset.q)});
 tap($("#back"),()=>{try{speechSynthesis.cancel()}catch(e){}busy=true;show("home")});
@@ -1275,10 +1461,11 @@ const VCARDS={
  mole:[["🛥️","くるーざー"],["⛴️","ふぇりー"],["🛳️","きゃくせん"]],
  diff:[["🛫","りりく"],["🛬","ちゃくりく"],["🚢","おおきな ふね"]],
  rail:[["🚊","とらむ"],["🚈","らいとれーる"],["🚘","まいかー"]],
+ town:[["🚖","たくしー（まえ）"],["🚔","ぱとかー（まえ）"],["🏗️","くれーんしゃ"]],
  treasure:[["🛰️","じんこうえいせい"],["🛸","ゆーふぉー"],["🚀","ろけっと"]]
 };
 const NEED=[1,3,5];
-const GNAME={color:"いろ",count:"かず",count2:"おおきい かず",shape:"かたち",maze:"めいろ",maze2:"むずかしい めいろ",puzzle:"ぱずる",word:"ことば",qty:"くらべる",kata:"かたかな",tsumiki:"つみき",shiri:"しりとり",mole:"もぐら",diff:"まちがいさがし",treasure:"たからさがし",rail:"せんろ"};
+const GNAME={color:"いろ",count:"かず",count2:"おおきい かず",shape:"かたち",maze:"めいろ",maze2:"むずかしい めいろ",puzzle:"ぱずる",word:"ことば",qty:"くらべる",kata:"かたかな",tsumiki:"つみき",shiri:"しりとり",mole:"もぐら",diff:"まちがいさがし",treasure:"たからさがし",rail:"せんろ",town:"まち"};
 let clears={};try{clears=JSON.parse(localStorage.getItem("fusen-clears")||"{}")||{}}catch(x){}
 const owned=()=>Object.keys(VCARDS).reduce((n,m)=>n+NEED.filter(k=>(clears[m]||0)>=k).length,0);
 const TOTAL=Object.keys(VCARDS).length*3;
