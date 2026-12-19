@@ -85,11 +85,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
     <button class="mode" data-m="tsumiki"><svg viewBox="0 0 100 70"><g transform="translate(22 4)"><rect width="56" height="56" fill="#fff" stroke="#1d355733" stroke-width="2"/><polygon points="0,0 28,0 28,28" fill="#d64545"/><polygon points="0,0 0,28 28,28" fill="#fff"/><polygon points="28,0 56,0 56,28" fill="#1f7ac9"/><polygon points="28,0 28,28 56,28" fill="#f2d000"/><rect x="0" y="28" width="28" height="28" fill="#f2d000"/><polygon points="28,28 56,28 56,56" fill="#d64545"/><path d="M0 28h56M28 0v56" stroke="#1d355722" stroke-width="1.5"/></g></svg>つみき</button>
     <button class="mode" data-m="shiri"><svg viewBox="0 0 100 70"><rect x="6" y="10" width="34" height="46" rx="6" fill="#fff" stroke="#c98a4b" stroke-width="3"/><circle cx="23" cy="28" r="9" fill="#ef476f"/><path d="M23 19q2-5 6-6" stroke="#6b3e1e" stroke-width="2.5" fill="none"/><text x="23" y="50" font-size="10" text-anchor="middle" fill="#1d3557" font-weight="900">りんご</text><path d="M44 33h10l-4-4M54 33l-4 4" stroke="#1d3557" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="60" y="10" width="34" height="46" rx="6" fill="#fff" stroke="#ffd23f" stroke-width="3"/><circle cx="77" cy="28" r="10" fill="#5a4a42"/><circle cx="77" cy="30" r="6" fill="#c9b8a8"/><text x="77" y="50" font-size="10" text-anchor="middle" fill="#1d3557" font-weight="900">ごりら</text></svg>しりとり</button>
     <button class="mode" data-m="mole"><svg viewBox="0 0 100 70"><ellipse cx="50" cy="60" rx="36" ry="9" fill="#5a3e2b"/><path d="M28 60V38a22 22 0 0144 0v22z" fill="#8d6748"/><ellipse cx="50" cy="46" rx="13" ry="10" fill="#e0b48a"/><circle cx="42" cy="34" r="3" fill="#1d1d1f"/><circle cx="58" cy="34" r="3" fill="#1d1d1f"/><ellipse cx="50" cy="42" rx="5" ry="3.5" fill="#ff7096"/><rect x="66" y="6" width="26" height="12" rx="4" fill="#ef476f" transform="rotate(25 79 12)"/><rect x="74" y="16" width="5" height="22" rx="2" fill="#9c6644" transform="rotate(25 76 27)"/></svg>もぐら</button>
-    <button class="mode" data-m="diff"><svg viewBox="0 0 100 70"><rect x="4" y="10" width="44" height="48" rx="6" fill="#9be0ff"/><rect x="52" y="10" width="44" height="48" rx="6" fill="#9be0ff"/><rect x="4" y="44" width="44" height="14" fill="#5cc46b"/><rect x="52" y="44" width="44" height="14" fill="#5cc46b"/><circle cx="36" cy="22" r="6" fill="#ffd23f"/><circle cx="84" cy="22" r="6" fill="#f78c1f"/><circle cx="18" cy="40" r="7" fill="#ef476f"/><circle cx="66" cy="40" r="7" fill="#ef476f"/><circle cx="84" cy="22" r="11" fill="none" stroke="#ef476f" stroke-width="3"/></svg>まちがいさがし</button>
-    <button class="mode" data-m="treasure"><svg viewBox="0 0 100 70"><rect x="14" y="30" width="56" height="34" rx="4" fill="#b5651d"/><path d="M14 30q28-26 56 0z" fill="#d98a3a" transform="rotate(-14 14 30)"/><rect x="38" y="36" width="8" height="10" rx="2" fill="#ffd23f"/><polygon points="78,22 86,32 78,44 70,32" fill="#4fb8f0"/><circle cx="84" cy="56" r="8" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/></svg>たからさがし</button>
+    <button class="mode" data-m="diff"><svg viewBox="0 0 100 70"><rect x="4" y="10" width="44" height="48" rx="6" fill="#9be0ff"/><rect x="52" y="10" width="44" height="48" rx="6" fill="#9be0ff"/><rect x="4" y="44" width="44" height="14" fill="#5cc46b"/><rect x="52" y="44" width="44" height="14" fill="#5cc46b"/><circle cx="36" cy="22" r="6" fill="#ffd23f"/><circle cx="84" cy="22" r="6" fill="#f78c1f"/><circle cx="18" cy="40" r="7" fill="#ef476f"/><circle cx="66" cy="40" r="7" fill="#ef476f"/><circle cx="84" cy="22" r="11" fill="none" stroke="#ef476f" stroke-width="3"/></svg><span class="two">まちがい<span>さがし</span></span></button>
+    <button class="mode" data-m="treasure"><svg viewBox="0 0 100 70"><rect x="14" y="30" width="56" height="34" rx="4" fill="#b5651d"/><path d="M14 30q28-26 56 0z" fill="#d98a3a" transform="rotate(-14 14 30)"/><rect x="38" y="36" width="8" height="10" rx="2" fill="#ffd23f"/><polygon points="78,22 86,32 78,44 70,32" fill="#4fb8f0"/><circle cx="84" cy="56" r="8" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/></svg><span class="two">たから<span>さがし</span></span></button>
   </div>
-  <button class="easybtn" id="easybtn">かんたん モード</button>
-  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v20</small></p>
+  <div class="homerow"><button class="easybtn cardbtn" id="cardbtn"><span class="cb-em">🚒</span>のりもの カード <b id="cardcnt"></b></button><button class="easybtn" id="easybtn">かんたん モード</button></div>
+  <p class="note">おとが でます。ipadの おとを オンにしてね<br><small style="opacity:.7">v21</small></p>
 </section>
 
 <style>
@@ -249,14 +249,47 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .rate b{display:block;font-size:clamp(22px,4vmin,34px)}.rate span{display:block;font-size:clamp(30px,6vmin,56px);color:#ef476f;font-weight:900}
 .ans{animation:glow .5s 4 alternate!important}
 @keyframes glow{to{transform:scale(1.15);filter:drop-shadow(0 0 14px #fff) drop-shadow(0 0 6px #ffd23f)}}
+.homerow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:3vmin}.homerow .easybtn{margin-top:0}
+.cardbtn{background:var(--sun);display:flex;align-items:center;gap:8px}.cardbtn b{background:#fff;border-radius:999px;padding:0 10px;font-size:15px}
+.cb-em,.vc .em2{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.cb-em{font-size:24px;line-height:1}
+#cards{justify-content:flex-start}
+.cbook{flex:1;width:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:12px;padding:4px 4px 30px;touch-action:pan-y}
+.cgrp{display:flex;align-items:center;background:#ffffff55;border-radius:20px;padding:8px 12px;margin:0 auto 10px;max-width:760px}
+.cgl{width:7.5em;flex:none;font-size:clamp(15px,2.4vmin,20px);color:var(--ink)}
+.cgl small{display:block;font-size:12px;opacity:.75}
+.cgc{display:flex;gap:10px;flex:1;justify-content:flex-start}
+.vc{width:clamp(76px,13vmin,120px);height:clamp(96px,16.5vmin,150px);border-radius:14px;background:#fff;border:5px solid #c9d6e2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;box-shadow:0 4px 0 #0002;flex:none}
+.vc.t1{border-color:#c98a4b}.vc.t2{border-color:#b8c4d0;background:linear-gradient(#fff,#eef3f8)}.vc.t3{border-color:#ffd23f;background:linear-gradient(#fffbe6,#fff1b3)}
+.vc .em2{font-size:clamp(36px,7vmin,64px);line-height:1.1}
+.vc .vn{font-size:clamp(10px,1.7vmin,14px);color:var(--ink);white-space:nowrap}
+.vc.lock{background:#1d355722;border-color:#ffffff88;box-shadow:none}
+.vc.lock .em2{filter:brightness(0) opacity(.25)}
+.vc.lock .vn{opacity:.8}
+.cbig{position:fixed;top:0;right:0;bottom:0;left:0;background:#1d3557aa;display:flex;align-items:center;justify-content:center;z-index:20}
+.cbig[hidden]{display:none!important}
+.cbig .vc{width:min(60vw,46vh);height:min(76vw,60vh);border-width:10px;animation:flipin .6s}
+.cbig .vc .em2{font-size:min(34vw,26vh)}.cbig .vc .vn{font-size:min(6vw,4.6vh);font-weight:900}
+@keyframes flipin{from{transform:rotateY(90deg) scale(.6)}}
+.newcard{display:flex;align-items:center;gap:16px;margin-top:2vmin;background:#fff;border-radius:24px;padding:10px 20px;box-shadow:0 5px 0 #0002}
+.newcard[hidden]{display:none!important}
+.newcard .vc{animation:flipin .7s .5s backwards;box-shadow:none}
+.newcard b{display:block;color:#ef476f;font-size:clamp(20px,3.6vmin,30px)}.newcard span{font-size:clamp(15px,2.6vmin,20px)}
 .pill{padding:18px 34px;border-radius:999px;background:#fff;font-size:clamp(22px,4vmin,32px);box-shadow:0 6px 0 #0002}
 .pill.go{background:var(--sun)}
 .pill:active{transform:translateY(5px);box-shadow:0 1px 0 #0002}
 </style>
+<section id="cards" class="scr">
+  <div class="top"><button class="ib" id="cback" aria-label="もどる"><svg viewBox="0 0 24 24" fill="none" stroke="#1d3557" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ask" id="ctitle">のりもの カード</div><div style="width:64px"></div></div>
+  <div class="cbook" id="cbook"></div>
+  <div class="cbig" id="cbig" hidden></div>
+</section>
+
 <section id="done" class="scr">
   <h2 id="donettl">すごーい！</h2>
   <div class="big" id="bigstars"></div>
   <div class="rate" id="rate" hidden></div>
+  <div class="newcard" id="newcard" hidden></div>
   <div class="row">
     <button class="pill go" id="more">もういっかい</button>
     <button class="pill" id="home2">ほかの あそび</button>
@@ -354,8 +387,8 @@ function finish(){
  $("#donettl").textContent=all?"すごーい！":"よく がんばったね！";
  if(isChoice()){const pc=Math.round(ok/goal*100);
   $("#rate").innerHTML=`<b>${goal}もん ちゅう ${ok}もん せいかい</b><span>せいかいりつ ${pc}%</span>`;$("#rate").hidden=false;
-  fanfare();say(all?"すごーい！ ぜんぶ せいかい！":`${goal}もん ちゅう ${ok}もん せいかい！ よく がんばったね`);
- }else{$("#rate").hidden=true;fanfare();say("すごーい！ ぜんぶ できたね！")}
+  fanfare();reward(all?"すごーい！ ぜんぶ せいかい！":`${goal}もん ちゅう ${ok}もん せいかい！ よく がんばったね`);
+ }else{$("#rate").hidden=true;fanfare();reward("すごーい！ ぜんぶ できたね！")}
 }
 
 /* ---- balloon games ---- */
@@ -852,7 +885,7 @@ function moleEnd(){
  const rec=ml.hits>best;
  show("done");$("#donettl").textContent="おしまい！";$("#bigstars").textContent="";
  $("#rate").innerHTML=`<b>もぐらを ${ml.hits}ひき たたいたよ</b><span>${rec?"しんきろく！":"きろく "+Math.max(best,ml.hits)+"ひき"}</span>`;$("#rate").hidden=false;
- fanfare();say(`もぐらを ${ml.hits}ひき たたいたよ！${rec?" しんきろく！":""}`);
+ fanfare();reward(`もぐらを ${ml.hits}ひき たたいたよ！${rec?" しんきろく！":""}`);
 }
 
 /* ---- spot the difference ---- */
@@ -1097,6 +1130,53 @@ tap($("#again"),()=>{audio();say($("#ask").dataset.q)});
 tap($("#back"),()=>{try{speechSynthesis.cancel()}catch(e){}busy=true;show("home")});
 tap($("#more"),()=>start(mode));
 tap($("#home2"),()=>show("home"));
+/* ---- vehicle card collection ---- */
+const VCARDS={
+ color:[["🚗","くるま"],["🚕","たくしー"],["🏎️","れーしんぐかー"]],
+ count:[["🚌","ばす"],["🚎","とろりーばす"],["🚐","わごんしゃ"]],
+ count2:[["🚓","ぱとかー"],["🚑","きゅうきゅうしゃ"],["🚒","しょうぼうしゃ"]],
+ shape:[["🚲","じてんしゃ"],["🛴","きっくぼーど"],["🛵","すくーたー"]],
+ maze:[["🚜","とらくたー"],["🚚","とらっく"],["🚛","とれーらー"]],
+ maze2:[["🏍️","おーとばい"],["🚙","じーぷ"],["🚍","ろせんばす"]],
+ puzzle:[["🚂","きかんしゃ"],["🚃","でんしゃ"],["🚋","ろめんでんしゃ"]],
+ word:[["🚆","でんしゃ（まえ）"],["🚅","とっきゅう"],["🚄","しんかんせん"]],
+ qty:[["🚇","ちかてつ"],["🚝","ものれーる"],["🚞","とざんでんしゃ"]],
+ kata:[["🚠","ごんどら"],["🚡","ろーぷうぇい"],["🚟","けんすいでんしゃ"]],
+ tsumiki:[["🛩️","こがたき"],["🚁","へりこぷたー"],["✈️","ひこうき"]],
+ shiri:[["🛶","かぬー"],["⛵","よっと"],["🚤","もーたーぼーと"]],
+ mole:[["🛥️","くるーざー"],["⛴️","ふぇりー"],["🛳️","きゃくせん"]],
+ diff:[["🛫","りりく"],["🛬","ちゃくりく"],["🚢","おおきな ふね"]],
+ treasure:[["🛰️","じんこうえいせい"],["🛸","ゆーふぉー"],["🚀","ろけっと"]]
+};
+const NEED=[1,3,5];
+const GNAME={color:"いろ",count:"かず",count2:"おおきい かず",shape:"かたち",maze:"めいろ",maze2:"むずかしい めいろ",puzzle:"ぱずる",word:"ことば",qty:"くらべる",kata:"かたかな",tsumiki:"つみき",shiri:"しりとり",mole:"もぐら",diff:"まちがいさがし",treasure:"たからさがし"};
+let clears={};try{clears=JSON.parse(localStorage.getItem("fusen-clears")||"{}")||{}}catch(x){}
+const owned=()=>Object.keys(VCARDS).reduce((n,m)=>n+NEED.filter(k=>(clears[m]||0)>=k).length,0);
+const TOTAL=Object.keys(VCARDS).length*3;
+function cardCount(){$("#cardcnt").textContent=owned()+" / "+TOTAL}
+const vcHtml=(c,t,lock,sub)=>`<button class="vc t${t+1}${lock?" lock":""}"><span class="em2">${c[0]}</span><span class="vn">${lock?sub:c[1]}</span></button>`;
+function reward(msg){
+ const m=mode;let got=null;
+ if(VCARDS[m]){const before=clears[m]||0;clears[m]=before+1;try{localStorage.setItem("fusen-clears",JSON.stringify(clears))}catch(x){}
+  const t=NEED.indexOf(clears[m]);if(t>=0)got={c:VCARDS[m][t],t}}
+ const nc=$("#newcard");cardCount();
+ if(got){nc.innerHTML=`${vcHtml(got.c,got.t)}<div><b>あたらしい カード！</b><span>「${got.c[1]}」を ゲット</span></div>`;nc.hidden=false;
+  say(`${msg} あたらしい カード、${got.c[1]}を ゲット！`);setTimeout(()=>tone(1319,0,.15,"triangle",.15),900)}
+ else{const nx=NEED.find(k=>k>(clears[m]||0));
+  if(nx){nc.innerHTML=`<div><span>あと ${nx-clears[m]}かい クリアで つぎの カード！</span></div>`;nc.hidden=false}else nc.hidden=true;
+  say(msg)}
+}
+function drawBook(){
+ $("#ctitle").textContent=`のりもの カード ${owned()} / ${TOTAL}`;
+ $("#cbook").innerHTML=Object.keys(VCARDS).map(m=>{const n=clears[m]||0;
+  return `<div class="cgrp"><div class="cgl">${GNAME[m]}<small>${n}かい クリア</small></div><div class="cgc">${VCARDS[m].map((c,t)=>vcHtml(c,t,n<NEED[t],`あと ${NEED[t]-n}かい`).replace('<button class="vc',`<button data-m="${m}" data-t="${t}" class="vc`)).join("")}</div></div>`}).join("");
+}
+tap($("#cardbtn"),()=>{audio();drawBook();show("cards");say("のりもの カード")});
+tap($("#cback"),()=>{show("home");cardCount()});
+$("#cbook").addEventListener("click",e=>{const b=e.target.closest(".vc");if(!b||b.classList.contains("lock")){if(b){boop();say(`${GNAME[b.dataset.m]}を クリアすると もらえるよ`)}return}
+ const c=VCARDS[b.dataset.m][b.dataset.t];$("#cbig").innerHTML=vcHtml(c,+b.dataset.t);$("#cbig").hidden=false;chime();say(c[1])});
+$("#cbig").addEventListener("click",()=>{$("#cbig").hidden=true});
+cardCount();
 function setEasy(on){document.body.classList.toggle("showeasy",on);$("#easybtn").textContent=on?"かんたんを かくす":"かんたん モード";try{localStorage.setItem("fusen-easy",on?"1":"0")}catch(x){}}
 let easyOn=false;try{easyOn=localStorage.getItem("fusen-easy")==="1"}catch(x){}
 setEasy(easyOn);
